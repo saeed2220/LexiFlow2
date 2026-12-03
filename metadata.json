@@ -1,0 +1,6 @@
+{
+  "name": "LexiFlow2",
+  "description": "اپلیکیشن پیشرونده (PWA) و محلی‌محور یادگیری واژگان انگلیسی با حریم خصوصی بالا و رابط کاربری فارسی",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

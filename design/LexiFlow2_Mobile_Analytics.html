@@ -1,0 +1,503 @@
+<!DOCTYPE html><html dir="rtl" lang="fa"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport">
+<meta content="mobile_tab" name="shell-type">
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;family=Vazirmatn:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<style>
+    @layer base {
+      html, body { width: 100vw; margin: 0; padding: 0; min-height: 100vh; }
+      body {
+        overscroll-behavior: none;
+        font-family: 'Vazirmatn', 'Inter', sans-serif;
+        background-color: #F8F4EC;
+        color: #1C1C17;
+      }
+      .pb-safe { padding-bottom: env(safe-area-inset-bottom, 0px); }
+      .pt-safe { padding-top: env(safe-area-inset-top, 0px); }
+      main > :first-child { margin-top: 0 !important; }
+      main > :last-child { margin-bottom: 0 !important; }
+    }
+    ::-webkit-scrollbar { display: none; }
+    .font-mono-tabular {
+      font-family: 'JetBrains Mono', monospace;
+      font-variant-numeric: tabular-nums;
+    }
+    .font-en {
+      font-family: 'Inter', sans-serif;
+    }
+    body { min-height: max(884px, 100dvh); }
+  </style>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary": "#654936",
+            "primary-deep": "#493326",
+            "on-primary": "#FFFFFF",
+            "primary-fixed": "#F3E8DC",
+            "on-primary-fixed": "#493326",
+            "secondary": "#815529",
+            "secondary-fixed": "#F5E6D3",
+            "tertiary": "#5E280F",
+            "tertiary-fixed": "#EAF2E8",
+            "on-tertiary-fixed": "#2E5233",
+            "surface": "#F8F4EC",
+            "surface-card": "#FFFCF6",
+            "surface-container": "#F1ECE2",
+            "surface-container-high": "#EAE2D4",
+            "on-surface": "#1C1C17",
+            "on-surface-variant": "#5C5147",
+            "outline": "#81756D",
+            "border-warm": "#E5D9C8",
+            "error": "#BA1A1A",
+            "error-container": "#FFDAD6",
+            "on-error-container": "#93000A"
+          },
+          fontFamily: {
+            "sans": ["Vazirmatn", "Inter", "sans-serif"],
+            "en": ["Inter", "sans-serif"],
+            "mono": ["JetBrains Mono", "monospace"]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface flex flex-col min-h-screen">
+<!-- Top App Bar -->
+<header class="fixed top-0 w-full z-50 bg-surface/90 backdrop-blur-xl border-b border-border-warm pt-safe">
+<div class="h-16 px-4 flex items-center justify-between">
+<div class="flex items-center gap-2.5">
+<div class="w-9 h-9 rounded-xl bg-primary flex items-center justify-center text-on-primary shadow-sm">
+<span class="material-symbols-outlined text-[20px]">menu_book</span>
+</div>
+<div class="flex flex-col">
+<span class="font-en text-base font-bold text-primary-deep leading-none">LexiFlow2</span>
+<span class="text-[11px] font-medium text-on-surface-variant leading-none mt-1">پیشرفت و تحلیل یادگیری</span>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<div class="flex items-center gap-1 bg-surface-container px-2.5 py-1 rounded-full border border-border-warm">
+<span class="text-[13px]">🔥</span>
+<span class="font-mono-tabular text-xs font-semibold text-primary-deep" dir="ltr" style="unicode-bidi: isolate;">14d</span>
+</div>
+<div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center flex-shrink-0 text-on-primary">
+<span class="material-symbols-outlined text-[18px]">person</span>
+</div>
+</div>
+</div>
+</header>
+<!-- Main Content -->
+<main class="flex flex-col relative w-full pt-16 pb-24 bg-surface min-h-screen"><div class="flex flex-col w-full px-4 pb-6 gap-4">
+<div class="w-full rounded-xl bg-secondary-container text-on-secondary-container p-3.5 shadow-sm flex items-center justify-between gap-3">
+<div class="flex items-center gap-3 min-w-0">
+<div class="w-9 h-9 rounded-lg bg-surface-container-lowest/70 flex items-center justify-center shrink-0 text-on-secondary-container">
+<span class="material-symbols-outlined text-[20px]">smartphone</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-label-md text-label-md font-semibold truncate">ذخیره‌سازی محلی (حالت مهمان)</span>
+<span class="font-label-sm text-label-sm opacity-90 truncate">داده‌ها فقط در این دستگاه نگهداری می‌شوند</span>
+</div>
+</div>
+<button class="shrink-0 px-3 py-1.5 rounded-lg bg-primary text-on-primary font-label-sm text-label-sm shadow-sm active:scale-95 transition-transform" id="backup-trigger" type="button">
+      پشتیبان‌گیری
+    </button>
+</div>
+<div class="grid grid-cols-2 gap-3 w-full">
+<div class="w-full rounded-xl bg-surface-container-lowest p-3.5 shadow-sm flex flex-col justify-between gap-2 min-w-0">
+<div class="flex items-center justify-between gap-1">
+<span class="font-label-sm text-label-sm text-on-surface-variant truncate">واژگان یکتا</span>
+<span class="material-symbols-outlined text-[18px] text-primary">library_books</span>
+</div>
+<div class="flex items-baseline gap-1.5 min-w-0">
+<span class="font-headline-md text-headline-md text-on-surface font-ipa-mono" dir="ltr" style="unicode-bidi: isolate;">1,248</span>
+</div>
+<div class="flex items-center justify-between pt-1 bg-surface-container-low rounded-lg px-2 py-1">
+<span class="font-label-sm text-label-sm text-on-surface-variant">کل رخدادها</span>
+<span class="font-label-sm text-label-sm text-primary font-ipa-mono" dir="ltr" style="unicode-bidi: isolate;">4,890</span>
+</div>
+</div>
+<div class="w-full rounded-xl bg-surface-container-lowest p-3.5 shadow-sm flex flex-col justify-between gap-2 min-w-0">
+<div class="flex items-center justify-between gap-1">
+<span class="font-label-sm text-label-sm text-on-surface-variant truncate">آموخته‌شده</span>
+<span class="material-symbols-outlined text-[18px] text-secondary">school</span>
+</div>
+<div class="flex items-baseline gap-1.5 min-w-0">
+<span class="font-headline-md text-headline-md text-on-surface font-ipa-mono" dir="ltr" style="unicode-bidi: isolate;">842</span>
+</div>
+<div class="flex items-center justify-between pt-1 bg-surface-container-low rounded-lg px-2 py-1">
+<span class="font-label-sm text-label-sm text-on-surface-variant">واژگان جدید</span>
+<span class="font-label-sm text-label-sm text-secondary font-ipa-mono" dir="ltr" style="unicode-bidi: isolate;">406</span>
+</div>
+</div>
+<div class="w-full rounded-xl bg-surface-container-lowest p-3.5 shadow-sm flex flex-col justify-between gap-2 min-w-0">
+<div class="flex items-center justify-between gap-1">
+<span class="font-label-sm text-label-sm text-on-surface-variant truncate">مرورهای امروز</span>
+<span class="material-symbols-outlined text-[18px] text-tertiary">style</span>
+</div>
+<div class="flex items-baseline gap-1.5 min-w-0">
+<span class="font-headline-md text-headline-md text-on-surface font-ipa-mono" dir="ltr" style="unicode-bidi: isolate;">28</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">کارت</span>
+</div>
+<div class="flex items-center justify-between pt-1 bg-tertiary-fixed text-on-tertiary-fixed rounded-lg px-2 py-1">
+<span class="font-label-sm text-label-sm">الگوریتم</span>
+<span class="font-label-sm text-label-sm font-ipa-mono" dir="ltr" style="unicode-bidi: isolate;">FSRS-6</span>
+</div>
+</div>
+<div class="w-full rounded-xl bg-surface-container-lowest p-3.5 shadow-sm flex flex-col justify-between gap-2 min-w-0">
+<div class="flex items-center justify-between gap-1">
+<span class="font-label-sm text-label-sm text-on-surface-variant truncate">زنجیره یادگیری</span>
+<span class="material-symbols-outlined text-[18px] text-secondary" style="font-variation-settings: 'FILL' 1;">local_fire_department</span>
+</div>
+<div class="flex items-baseline gap-1.5 min-w-0">
+<span class="font-headline-md text-headline-md text-on-surface font-ipa-mono" dir="ltr" style="unicode-bidi: isolate;">14</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">روز متوالی</span>
+</div>
+<div class="flex items-center justify-between pt-1 bg-surface-container-low rounded-lg px-2 py-1">
+<span class="font-label-sm text-label-sm text-on-surface-variant">رکورد شما</span>
+<span class="font-label-sm text-label-sm text-primary font-ipa-mono" dir="ltr" style="unicode-bidi: isolate;">21d</span>
+</div>
+</div>
+</div>
+<section class="w-full rounded-xl bg-surface-container-lowest p-4 shadow-sm flex flex-col gap-3">
+<div class="flex items-center justify-between gap-2">
+<div class="flex flex-col">
+<h2 class="font-title-md text-title-md text-on-surface">فعالیت هفتگی</h2>
+<span class="font-label-sm text-label-sm text-on-surface-variant" id="weekly-subtitle">میانگین روزانه: ۳۴ مرور</span>
+</div>
+<div class="flex items-center bg-surface-container rounded-lg p-0.5 gap-0.5">
+<button class="weekly-toggle px-2.5 py-1 rounded-md bg-primary text-on-primary font-label-sm text-label-sm transition-colors" data-metric="reviews" type="button">مرورها</button>
+<button class="weekly-toggle px-2.5 py-1 rounded-md text-on-surface-variant font-label-sm text-label-sm transition-colors" data-metric="words" type="button">واژگان</button>
+</div>
+</div>
+<div class="grid grid-cols-7 gap-2 items-end h-32 pt-4 pb-1 px-1" id="weekly-bars">
+<button class="day-bar flex flex-col items-center gap-1.5 h-full justify-end group" data-day="شنبه" data-reviews="24" data-words="12" type="button">
+<div class="w-full max-w-[24px] rounded-t-md bg-surface-container-high group-hover:bg-secondary transition-all bar-fill" style="height: 45%;"></div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">ش</span>
+</button>
+<button class="day-bar flex flex-col items-center gap-1.5 h-full justify-end group" data-day="یکشنبه" data-reviews="38" data-words="18" type="button">
+<div class="w-full max-w-[24px] rounded-t-md bg-surface-container-high group-hover:bg-secondary transition-all bar-fill" style="height: 70%;"></div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">ی</span>
+</button>
+<button class="day-bar flex flex-col items-center gap-1.5 h-full justify-end group" data-day="دوشنبه" data-reviews="30" data-words="15" type="button">
+<div class="w-full max-w-[24px] rounded-t-md bg-surface-container-high group-hover:bg-secondary transition-all bar-fill" style="height: 55%;"></div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">د</span>
+</button>
+<button class="day-bar flex flex-col items-center gap-1.5 h-full justify-end group" data-day="سه‌شنبه" data-reviews="52" data-words="24" type="button">
+<div class="w-full max-w-[24px] rounded-t-md bg-primary transition-all bar-fill" style="height: 95%;"></div>
+<span class="font-label-sm text-label-sm text-primary font-semibold">س</span>
+</button>
+<button class="day-bar flex flex-col items-center gap-1.5 h-full justify-end group" data-day="چهارشنبه" data-reviews="41" data-words="19" type="button">
+<div class="w-full max-w-[24px] rounded-t-md bg-surface-container-high group-hover:bg-secondary transition-all bar-fill" style="height: 75%;"></div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">چ</span>
+</button>
+<button class="day-bar flex flex-col items-center gap-1.5 h-full justify-end group" data-day="پنج‌شنبه" data-reviews="28" data-words="10" type="button">
+<div class="w-full max-w-[24px] rounded-t-md bg-surface-container-high group-hover:bg-secondary transition-all bar-fill" style="height: 50%;"></div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">پ</span>
+</button>
+<button class="day-bar flex flex-col items-center gap-1.5 h-full justify-end group" data-day="جمعه" data-reviews="25" data-words="14" type="button">
+<div class="w-full max-w-[24px] rounded-t-md bg-secondary-container transition-all bar-fill" style="height: 48%;"></div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">ج</span>
+</button>
+</div>
+<div class="w-full rounded-lg bg-surface-container-low px-3 py-2 flex items-center justify-between" id="day-detail">
+<span class="font-label-sm text-label-sm text-on-surface-variant">سه‌شنبه (بیشترین فعالیت)</span>
+<span class="font-label-sm text-label-sm text-primary font-ipa-mono" dir="ltr" style="unicode-bidi: isolate;">۵۲ مرور</span>
+</div>
+</section>
+<section class="w-full rounded-xl bg-surface-container-lowest p-4 shadow-sm flex flex-col gap-3">
+<div class="flex items-center justify-between">
+<h2 class="font-title-md text-title-md text-on-surface">توزیع سطح <span dir="ltr" style="unicode-bidi: isolate;">CEFR</span></h2>
+<span class="font-label-sm text-label-sm text-on-surface-variant font-ipa-mono" dir="ltr" style="unicode-bidi: isolate;">۱,۲۴۸ واژه</span>
+</div>
+<div class="w-full h-3 rounded-full overflow-hidden flex gap-0.5 bg-surface-container">
+<div class="bg-primary-fixed-dim h-full" style="width: 14%;"></div>
+<div class="bg-secondary-fixed-dim h-full" style="width: 22%;"></div>
+<div class="bg-secondary h-full" style="width: 31%;"></div>
+<div class="bg-primary h-full" style="width: 21%;"></div>
+<div class="bg-tertiary h-full" style="width: 9%;"></div>
+<div class="bg-on-surface-variant h-full" style="width: 3%;"></div>
+</div>
+<div class="grid grid-cols-3 gap-2 pt-1">
+<div class="flex items-center justify-between bg-surface-container-low rounded-lg px-2.5 py-1.5">
+<div class="flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-primary-fixed-dim"></span>
+<span class="font-label-sm text-label-sm text-on-surface font-ipa-mono" dir="ltr" style="unicode-bidi: isolate;">A1</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant font-ipa-mono" dir="ltr" style="unicode-bidi: isolate;">175</span>
+</div>
+<div class="flex items-center justify-between bg-surface-container-low rounded-lg px-2.5 py-1.5">
+<div class="flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-secondary-fixed-dim"></span>
+<span class="font-label-sm text-label-sm text-on-surface font-ipa-mono" dir="ltr" style="unicode-bidi: isolate;">A2</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant font-ipa-mono" dir="ltr" style="unicode-bidi: isolate;">274</span>
+</div>
+<div class="flex items-center justify-between bg-surface-container-low rounded-lg px-2.5 py-1.5">
+<div class="flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+<span class="font-label-sm text-label-sm text-on-surface font-ipa-mono" dir="ltr" style="unicode-bidi: isolate;">B1</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant font-ipa-mono" dir="ltr" style="unicode-bidi: isolate;">387</span>
+</div>
+<div class="flex items-center justify-between bg-surface-container-low rounded-lg px-2.5 py-1.5">
+<div class="flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-primary"></span>
+<span class="font-label-sm text-label-sm text-on-surface font-ipa-mono" dir="ltr" style="unicode-bidi: isolate;">B2</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant font-ipa-mono" dir="ltr" style="unicode-bidi: isolate;">262</span>
+</div>
+<div class="flex items-center justify-between bg-surface-container-low rounded-lg px-2.5 py-1.5">
+<div class="flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-tertiary"></span>
+<span class="font-label-sm text-label-sm text-on-surface font-ipa-mono" dir="ltr" style="unicode-bidi: isolate;">C1</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant font-ipa-mono" dir="ltr" style="unicode-bidi: isolate;">112</span>
+</div>
+<div class="flex items-center justify-between bg-surface-container-low rounded-lg px-2.5 py-1.5">
+<div class="flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-on-surface-variant"></span>
+<span class="font-label-sm text-label-sm text-on-surface font-ipa-mono" dir="ltr" style="unicode-bidi: isolate;">C2</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant font-ipa-mono" dir="ltr" style="unicode-bidi: isolate;">38</span>
+</div>
+</div>
+</section>
+<section class="w-full rounded-xl bg-surface-container-lowest p-4 shadow-sm flex flex-col gap-3">
+<div class="flex items-center justify-between">
+<div class="flex flex-col">
+<h2 class="font-title-md text-title-md text-on-surface">تاریخچه مرور</h2>
+<span class="font-label-sm text-label-sm text-on-surface-variant">نرخ یادآوری ۱۴ روز اخیر</span>
+</div>
+<div class="px-2.5 py-1 rounded-lg bg-tertiary-fixed text-on-tertiary-fixed font-label-md text-label-md font-ipa-mono" dir="ltr" style="unicode-bidi: isolate;">
+        91.4%
+      </div>
+</div>
+<div class="w-full h-24 rounded-lg bg-surface-container-low p-2 flex items-end overflow-hidden">
+<svg class="w-full h-full overflow-visible" preserveAspectRatio="none" viewBox="0 0 300 80">
+<defs>
+<linearGradient id="warmArea" x1="0" x2="0" y1="0" y2="1">
+<stop offset="0%" stop-color="#815529" stop-opacity="0.28"></stop>
+<stop offset="100%" stop-color="#815529" stop-opacity="0.02"></stop>
+</linearGradient>
+</defs>
+<path d="M0,62 L23,54 L46,58 L69,42 L92,46 L115,34 L138,38 L161,26 L184,30 L207,20 L230,24 L253,16 L276,18 L300,12 L300,80 L0,80 Z" fill="url(#warmArea)"></path>
+<path d="M0,62 L23,54 L46,58 L69,42 L92,46 L115,34 L138,38 L161,26 L184,30 L207,20 L230,24 L253,16 L276,18 L300,12" fill="none" stroke="#654936" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"></path>
+<circle cx="300" cy="12" fill="#4c3321" r="4"></circle>
+</svg>
+</div>
+<div class="flex items-center justify-between text-on-surface-variant font-label-sm text-label-sm px-1">
+<span>۱۴ روز پیش</span>
+<span>۷ روز پیش</span>
+<span class="text-primary font-semibold">امروز</span>
+</div>
+</section>
+<section class="w-full rounded-xl bg-surface-container-lowest p-4 shadow-sm flex flex-col gap-3">
+<div class="flex items-center justify-between">
+<h2 class="font-title-md text-title-md text-on-surface">پیشرفت دسته‌ها</h2>
+<span class="font-label-sm text-label-sm text-on-surface-variant">۴ دسته فعال</span>
+</div>
+<div class="flex flex-col gap-2.5">
+<div class="w-full rounded-lg bg-surface-container-low p-3 flex flex-col gap-2">
+<div class="flex items-center justify-between gap-2">
+<span class="font-body-md text-body-md text-on-surface font-medium truncate">مقالات فناوری و هوش مصنوعی</span>
+<span class="font-label-sm text-label-sm text-primary font-ipa-mono shrink-0" dir="ltr" style="unicode-bidi: isolate;">78%</span>
+</div>
+<div class="w-full h-2 rounded-full bg-surface-container-high overflow-hidden">
+<div class="h-full rounded-full bg-primary" style="width: 78%;"></div>
+</div>
+<div class="flex items-center justify-between font-label-sm text-label-sm text-on-surface-variant">
+<span>۳۱۲ از ۴۰۰ واژه</span>
+<span class="text-secondary">۱۲ مرور امروز</span>
+</div>
+</div>
+<div class="w-full rounded-lg bg-surface-container-low p-3 flex flex-col gap-2">
+<div class="flex items-center justify-between gap-2">
+<span class="font-body-md text-body-md text-on-surface font-medium truncate">ادبیات کلاسیک انگلیسی</span>
+<span class="font-label-sm text-label-sm text-primary font-ipa-mono shrink-0" dir="ltr" style="unicode-bidi: isolate;">54%</span>
+</div>
+<div class="w-full h-2 rounded-full bg-surface-container-high overflow-hidden">
+<div class="h-full rounded-full bg-secondary" style="width: 54%;"></div>
+</div>
+<div class="flex items-center justify-between font-label-sm text-label-sm text-on-surface-variant">
+<span>۲۱۶ از ۴۰۰ واژه</span>
+<span class="text-secondary">۹ مرور امروز</span>
+</div>
+</div>
+<div class="w-full rounded-lg bg-surface-container-low p-3 flex flex-col gap-2">
+<div class="flex items-center justify-between gap-2">
+<span class="font-body-md text-body-md text-on-surface font-medium truncate">پادکست‌های علمی روزانه</span>
+<span class="font-label-sm text-label-sm text-primary font-ipa-mono shrink-0" dir="ltr" style="unicode-bidi: isolate;">92%</span>
+</div>
+<div class="w-full h-2 rounded-full bg-surface-container-high overflow-hidden">
+<div class="h-full rounded-full bg-primary" style="width: 92%;"></div>
+</div>
+<div class="flex items-center justify-between font-label-sm text-label-sm text-on-surface-variant">
+<span>۲۳۰ از ۲۵۰ واژه</span>
+<span class="text-secondary">۷ مرور امروز</span>
+</div>
+</div>
+</div>
+</section>
+</div>
+<script>
+  (function () {
+    const toggles = document.querySelectorAll('.weekly-toggle');
+    const bars = document.querySelectorAll('.day-bar');
+    const subtitle = document.getElementById('weekly-subtitle');
+    const dayDetail = document.getElementById('day-detail');
+    let activeMetric = 'reviews';
+
+    function updateBars() {
+      let maxVal = 0;
+      bars.forEach(b => {
+        const val = parseInt(b.getAttribute('data-' + activeMetric), 10);
+        if (val > maxVal) maxVal = val;
+      });
+
+      bars.forEach(b => {
+        const val = parseInt(b.getAttribute('data-' + activeMetric), 10);
+        const pct = Math.max(15, Math.round((val / maxVal) * 95));
+        const fill = b.querySelector('.bar-fill');
+        fill.style.height = pct + '%';
+      });
+
+      subtitle.textContent = activeMetric === 'reviews'
+        ? 'میانگین روزانه: ۳۴ مرور'
+        : 'میانگین روزانه: ۱۶ واژه جدید';
+    }
+
+    toggles.forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeMetric = btn.getAttribute('data-metric');
+        toggles.forEach(t => {
+          t.classList.remove('bg-primary', 'text-on-primary');
+          t.classList.add('text-on-surface-variant');
+        });
+        btn.classList.add('bg-primary', 'text-on-primary');
+        btn.classList.remove('text-on-surface-variant');
+        updateBars();
+      });
+    });
+
+    bars.forEach(bar => {
+      bar.addEventListener('click', () => {
+        const day = bar.getAttribute('data-day');
+        const val = bar.getAttribute('data-' + activeMetric);
+        const unit = activeMetric === 'reviews' ? 'reviews' : 'words';
+        dayDetail.innerHTML = `
+          <span class="font-label-sm text-label-sm text-on-surface-variant">${day}</span>
+          <span class="font-label-sm text-label-sm text-primary font-ipa-mono" dir="ltr">${val} ${unit}</span>
+        `;
+      });
+    });
+
+    const backupBtn = document.getElementById('backup-trigger');
+    if (backupBtn) {
+      backupBtn.addEventListener('click', () => {
+        backupBtn.textContent = 'ذخیره شد ✓';
+        setTimeout(() => {
+          backupBtn.textContent = 'پشتیبان‌گیری';
+        }, 1800);
+      });
+    }
+  })();
+</script></main>
+<!-- Mobile Bottom Tab Navigation -->
+<nav class="fixed bottom-0 w-full z-50 pb-safe bg-surface-card/95 backdrop-blur-xl border-t border-border-warm">
+<div class="flex items-center justify-around h-16 px-2 relative">
+<a class="flex flex-col items-center justify-center min-w-[56px] min-h-[44px] text-on-surface-variant hover:text-primary transition-colors" data-path="dashboard" href="#">
+<span class="material-symbols-outlined text-[22px]">home</span>
+<span class="text-[11px] font-medium mt-0.5">داشبورد</span>
+</a>
+<a class="flex flex-col items-center justify-center min-w-[56px] min-h-[44px] text-on-surface-variant hover:text-primary transition-colors" data-path="library" href="#">
+<span class="material-symbols-outlined text-[22px]">menu_book</span>
+<span class="text-[11px] font-medium mt-0.5">کتابخانه</span>
+</a>
+<div class="flex items-center justify-center min-w-[56px] min-h-[44px]">
+<a aria-label="مرکز ورود متن" class="w-11 h-11 rounded-full bg-primary text-on-primary flex items-center justify-center shadow-sm active:scale-95 transition-transform" data-path="import-center" href="#">
+<span class="material-symbols-outlined text-[24px]">add</span>
+</a>
+</div>
+<a class="flex flex-col items-center justify-center min-w-[56px] min-h-[44px] text-on-surface-variant hover:text-primary transition-colors" data-path="practice" href="#">
+<span class="material-symbols-outlined text-[22px]">style</span>
+<span class="text-[11px] font-medium mt-0.5">تمرین</span>
+</a>
+<a class="flex flex-col items-center justify-center min-w-[56px] min-h-[44px] text-on-surface-variant hover:text-primary transition-colors" data-path="progress" href="#">
+<span class="material-symbols-outlined text-[22px]">bar_chart</span>
+<span class="text-[11px] font-medium mt-0.5">پیشرفت</span>
+</a>
+</div>
+</nav>
+<script>
+    // Filter tabs interactive behavior
+    const tabs = document.querySelectorAll('.filter-tab');
+    const items = document.querySelectorAll('.queue-item');
+
+    tabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        tabs.forEach(t => {
+          t.classList.remove('bg-primary', 'text-on-primary', 'shadow-sm', 'font-semibold');
+          t.classList.add('bg-surface-card', 'border', 'border-border-warm', 'text-on-surface-variant', 'font-medium');
+        });
+        tab.classList.remove('bg-surface-card', 'border', 'border-border-warm', 'text-on-surface-variant', 'font-medium');
+        tab.classList.add('bg-primary', 'text-on-primary', 'shadow-sm', 'font-semibold');
+
+        const filter = tab.getAttribute('data-filter');
+        items.forEach(item => {
+          if (filter === 'all' || item.classList.contains(filter)) {
+            item.style.display = 'flex';
+          } else {
+            item.style.display = 'none';
+          }
+        });
+      });
+    });
+
+    // Toggle Pause All interaction
+    const pauseBtn = document.getElementById('btn-pause-all');
+    const pauseIcon = document.getElementById('icon-pause-all');
+    const pauseText = document.getElementById('text-pause-all');
+    let isPaused = false;
+
+    pauseBtn.addEventListener('click', () => {
+      isPaused = !isPaused;
+      if (isPaused) {
+        pauseIcon.textContent = 'play_circle';
+        pauseText.textContent = 'ادامه همه';
+        pauseBtn.classList.add('text-primary');
+      } else {
+        pauseIcon.textContent = 'pause_circle';
+        pauseText.textContent = 'توقف همه';
+        pauseBtn.classList.remove('text-primary');
+      }
+    });
+
+    // Clear completed interaction
+    const clearBtn = document.getElementById('btn-clear-done');
+    clearBtn.addEventListener('click', () => {
+      const doneItems = document.querySelectorAll('.queue-item.completed');
+      doneItems.forEach(el => {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(-6px)';
+        setTimeout(() => {
+          el.style.display = 'none';
+        }, 200);
+      });
+    });
+  </script>
+
+
+</body></html>

@@ -1,0 +1,2856 @@
+<!-- LexiFlow2 Mobile Auth & Guest Entry -->
+<!DOCTYPE html>
+
+<html dir="rtl" lang="fa"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="mobile_stack" name="shell-type"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;family=Vazirmatn:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{width:100vw;margin:0;padding:0;}body{overscroll-behavior:none;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{"colors":{"secondary":"#815529","error-container":"#ffdad6","on-background":"#1c1c17","on-tertiary-fixed":"#360f00","outline":"#81756d","tertiary-fixed-dim":"#ffb597","surface-container-low":"#f7f3eb","on-tertiary":"#ffffff","surface-container-lowest":"#ffffff","background":"#fdf9f1","surface":"#fdf9f1","on-primary-container":"#e0b9a1","on-secondary-fixed-variant":"#663d14","tertiary-fixed":"#ffdbcd","on-primary-fixed-variant":"#5c412e","on-tertiary-fixed-variant":"#71361c","on-tertiary-container":"#ffad8c","surface-bright":"#fdf9f1","on-surface":"#1c1c17","surface-container":"#f1ede6","surface-dim":"#dddad2","on-secondary-container":"#794e23","on-primary":"#ffffff","surface-container-highest":"#e6e2da","primary-fixed":"#ffdcc6","outline-variant":"#d3c3bb","inverse-surface":"#31302b","tertiary-container":"#7b3e23","on-secondary-fixed":"#2d1600","on-primary-fixed":"#2b1707","on-error":"#ffffff","secondary-fixed-dim":"#f6bb86","surface-variant":"#e6e2da","primary-container":"#654936","on-error-container":"#93000a","primary-fixed-dim":"#e6bfa6","secondary-fixed":"#ffdcc0","surface-container-high":"#ece8e0","error":"#ba1a1a","tertiary":"#5e280f","surface-tint":"#765844","inverse-on-surface":"#f4f0e8","primary":"#4c3321","on-secondary":"#ffffff","inverse-primary":"#e6bfa6","secondary-container":"#ffc38e","on-surface-variant":"#4f453e"},"borderRadius":{"DEFAULT":"0.25rem","lg":"0.5rem","xl":"0.75rem","full":"9999px"},"spacing":{"space-xl":"2rem","gutter":"1rem","space-sm":"0.5rem","space-lg":"1.5rem","space-xs":"0.25rem","margin":"1.5rem","space-md":"1rem"},"fontFamily":{"headline-sm":["Vazirmatn"],"headline-lg":["Vazirmatn"],"headline-lg-mobile":["Vazirmatn"],"body-lg":["Vazirmatn"],"headline-md":["Vazirmatn"],"ipa-mono":["JetBrains Mono"],"label-sm":["Vazirmatn"],"body-md":["Vazirmatn"],"body-en":["Inter"],"title-md":["Vazirmatn"],"label-md":["Vazirmatn"]},"fontSize":{"headline-sm":["20px",{"lineHeight":"28px","fontWeight":"600"}],"headline-lg":["36px",{"lineHeight":"48px","fontWeight":"700"}],"headline-lg-mobile":["28px",{"lineHeight":"38px","fontWeight":"700"}],"body-lg":["16px",{"lineHeight":"28px","fontWeight":"400"}],"headline-md":["24px",{"lineHeight":"34px","fontWeight":"600"}],"ipa-mono":["14px",{"lineHeight":"22px","fontWeight":"400"}],"label-sm":["11px",{"lineHeight":"16px","fontWeight":"500"}],"body-md":["14px",{"lineHeight":"24px","fontWeight":"400"}],"body-en":["16px",{"lineHeight":"26px","fontWeight":"400"}],"title-md":["18px",{"lineHeight":"26px","fontWeight":"500"}],"label-md":["13px",{"lineHeight":"18px","fontWeight":"500"}]}}}};</script><style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head><body class="bg-surface font-body-md text-body-md text-on-surface flex flex-col min-h-screen"><header class="fixed top-0 w-full z-50 bg-surface/80 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] pt-safe"><div class="h-16 px-gutter flex items-center justify-between"><div class="flex items-center gap-space-sm"><button aria-label="بازگشت" class="w-11 h-11 rounded-full flex items-center justify-center text-on-surface hover:bg-surface-container transition-colors" onclick="history.back()" type="button"><span class="material-symbols-outlined text-[20px]">arrow_forward</span></button><div class="flex items-center gap-space-sm"><span class="font-body-en text-title-md font-bold text-primary tracking-tight" dir="ltr">LexiFlow2</span><span class="text-outline-variant">•</span><h1 class="font-headline-sm text-headline-sm text-on-surface truncate">Sign In</h1></div></div><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></header><main class="flex flex-col relative w-full px-gutter pt-16 pb-safe bg-surface flex-1"><div class="flex flex-col w-full gap-space-md pb-space-lg">
+<!-- Guest-to-Account Conversion Banner (Interactive States) -->
+<section class="w-full rounded-xl bg-secondary-container/45 p-space-md shadow-sm transition-all duration-300" id="conversion-banner">
+<!-- State 1: Local Data Detected -->
+<div class="flex flex-col gap-space-sm" id="conv-state-idle">
+<div class="flex items-start gap-space-sm">
+<div class="w-10 h-10 rounded-lg bg-secondary-container flex items-center justify-center shrink-0 text-on-secondary-container">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">cloud_sync</span>
+</div>
+<div class="flex flex-col min-w-0 flex-1">
+<div class="flex items-center justify-between gap-space-xs">
+<h2 class="font-title-md text-title-md text-on-surface truncate">داده‌های مهمان شناسایی شد</h2>
+<span class="px-2 py-0.5 rounded-full bg-surface-container-lowest text-primary font-label-sm text-label-sm shrink-0">۴۲ واژه</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant mt-0.5">
+            پیشرفت یادگیری و مرورهای اخیر شما روی این دستگاه ذخیره شده است. با ورود یا ثبت‌نام، آن‌ها را به حساب ابری خود منتقل کنید.
+          </p>
+</div>
+</div>
+<div class="flex items-center gap-space-sm mt-1">
+<button class="flex-1 min-h-[48px] px-space-md rounded-lg bg-primary text-on-primary font-label-md text-label-md flex items-center justify-center gap-space-xs shadow-sm active:scale-[0.98] transition-transform" onclick="startConversion()" type="button">
+<span class="material-symbols-outlined text-[18px]">drive_file_move</span>
+<span>انتقال به حساب کاربری</span>
+</button>
+<button aria-label="بستن اعلان" class="w-12 h-12 rounded-lg bg-surface-container-lowest/80 text-on-surface-variant flex items-center justify-center active:scale-[0.96] transition-transform" onclick="dismissBanner()" type="button">
+<span class="material-symbols-outlined text-[20px]">close</span>
+</button>
+</div>
+</div>
+<!-- State 2: Loading / Transferring -->
+<div class="hidden flex-col gap-space-sm py-1" id="conv-state-loading">
+<div class="flex items-center gap-space-sm">
+<div class="w-10 h-10 rounded-lg bg-primary-fixed flex items-center justify-center shrink-0 text-on-primary-fixed">
+<span class="material-symbols-outlined text-[20px] animate-spin">progress_activity</span>
+</div>
+<div class="flex flex-col min-w-0 flex-1">
+<h2 class="font-title-md text-title-md text-on-surface">در حال همگام‌سازی داده‌ها...</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">انتقال ۴۲ واژه و تاریخچه مرور به فضای ابری</p>
+</div>
+</div>
+<div class="w-full h-2 rounded-full bg-surface-container-lowest overflow-hidden mt-1">
+<div class="h-full bg-primary rounded-full transition-all duration-700 w-1/3" id="conv-progress-bar"></div>
+</div>
+</div>
+<!-- State 3: Success -->
+<div class="hidden flex-col gap-space-sm" id="conv-state-success">
+<div class="flex items-center gap-space-sm">
+<div class="w-10 h-10 rounded-lg bg-primary text-on-primary flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+<div class="flex flex-col min-w-0 flex-1">
+<h2 class="font-title-md text-title-md text-on-surface">انتقال با موفقیت انجام شد</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">تمامی واژگان و پیشرفت شما اکنون در حساب ابری امن هستند.</p>
+</div>
+</div>
+</div>
+<!-- State 4: Error / Retry -->
+<div class="hidden flex-col gap-space-sm" id="conv-state-error">
+<div class="flex items-start gap-space-sm">
+<div class="w-10 h-10 rounded-lg bg-error-container text-on-error-container flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[20px]">wifi_off</span>
+</div>
+<div class="flex flex-col min-w-0 flex-1">
+<h2 class="font-title-md text-title-md text-on-error-container">خطا در انتقال داده‌ها</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">اتصال اینترنت برقرار نشد. داده‌های شما همچنان روی دستگاه محفوظ است.</p>
+</div>
+</div>
+<button class="w-full min-h-[48px] px-space-md rounded-lg bg-error text-on-error font-label-md text-label-md flex items-center justify-center gap-space-xs active:scale-[0.98] transition-transform" onclick="retryConversion()" type="button">
+<span class="material-symbols-outlined text-[18px]">refresh</span>
+<span>تلاش مجدد</span>
+</button>
+</div>
+</section>
+<!-- Warm Editorial Welcome Card -->
+<section class="w-full rounded-xl bg-surface-container-lowest p-space-md shadow-sm flex items-center gap-space-md">
+<div class="w-20 h-20 rounded-xl overflow-hidden shrink-0 bg-surface-container">
+<img class="w-full h-full object-cover" data-alt="Warm editorial illustration of an open linen-bound notebook with a brass fountain pen and a steaming ceramic cup of tea on a cream paper desk, soft morning sunlight, warm brown and ivory palette, minimalist calm educational aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAvlayw59-eWqwW1n6MD_Mz6SN_jGHJvgvM7TifwRFNo_aYNsVsw3KruNpy-XCeHH2O106GRfwNnVst-4eHay9MHpDnIk4TJ5eOG94MoZZBi_LRzZZuCl1ceY-suB9_qNjUguIOWh3GiNCmlKg9-tDRH_zk2rsKjJDfkpmb1drwL5_yZWnAHD5yNQiy7Kc4B7y1DpQByB1n9kP0amXsMM8tvs3o1LvEv1nF4vUNrGU"/>
+</div>
+<div class="flex flex-col min-w-0 flex-1">
+<div class="flex items-center gap-space-xs">
+<span class="font-body-en text-label-md font-semibold text-secondary" dir="ltr">LexiFlow2</span>
+<span class="w-1 h-1 rounded-full bg-outline-variant"></span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">همراه هوشمند زبان</span>
+</div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface mt-0.5">به فضای یادگیری خود خوش آمدید</h2>
+<p class="font-body-md text-body-md text-on-surface-variant line-clamp-2 mt-0.5">
+        واژگان را عمیق‌تر بیاموزید و پیشرفت خود را در تمام دستگاه‌ها همراه داشته باشید.
+      </p>
+</div>
+</section>
+<!-- Authentication Card with Tabs -->
+<section class="w-full rounded-xl bg-surface-container-lowest p-space-md shadow-md flex flex-col gap-space-md">
+<!-- Segmented Tab Control (48px+ touch target) -->
+<div aria-label="انتخاب نوع احراز هویت" class="grid grid-cols-3 gap-1 p-1 rounded-xl bg-surface-container" role="tablist">
+<button aria-selected="true" class="min-h-[48px] rounded-lg bg-surface-container-lowest text-primary font-label-md text-label-md shadow-sm transition-all flex items-center justify-center" id="tab-signin" onclick="switchAuthTab('signin')" role="tab" type="button">
+        ورود
+      </button>
+<button aria-selected="false" class="min-h-[48px] rounded-lg text-on-surface-variant font-label-md text-label-md transition-all flex items-center justify-center" id="tab-signup" onclick="switchAuthTab('signup')" role="tab" type="button">
+        ثبت‌نام
+      </button>
+<button aria-selected="false" class="min-h-[48px] rounded-lg text-on-surface-variant font-label-md text-label-md transition-all flex items-center justify-center" id="tab-forgot" onclick="switchAuthTab('forgot')" role="tab" type="button">
+        بازیابی رمز
+      </button>
+</div>
+<!-- Form: Sign In -->
+<form class="flex flex-col gap-space-md" id="form-signin" onsubmit="handleAuthSubmit(event, 'ورود')">
+<div class="flex flex-col gap-space-xs">
+<label class="font-label-md text-label-md text-on-surface" for="signin-email">ایمیل</label>
+<div class="relative flex items-center">
+<span class="material-symbols-outlined text-[20px] text-outline absolute right-3 pointer-events-none">mail</span>
+<input class="w-full min-h-[48px] pr-10 pl-3 rounded-lg bg-surface-container-low text-on-surface font-body-en text-body-en placeholder:text-outline focus:outline-none focus:bg-surface-container transition-colors" dir="ltr" id="signin-email" placeholder="name@example.com" required="" type="email"/>
+</div>
+</div>
+<div class="flex flex-col gap-space-xs">
+<div class="flex items-center justify-between">
+<label class="font-label-md text-label-md text-on-surface" for="signin-pass">رمز عبور</label>
+<button class="font-label-sm text-label-sm text-secondary py-1" onclick="switchAuthTab('forgot')" type="button">فراموش کرده‌اید؟</button>
+</div>
+<div class="relative flex items-center">
+<span class="material-symbols-outlined text-[20px] text-outline absolute right-3 pointer-events-none">lock</span>
+<input class="w-full min-h-[48px] pr-10 pl-12 rounded-lg bg-surface-container-low text-on-surface font-body-en text-body-en placeholder:text-outline focus:outline-none focus:bg-surface-container transition-colors" dir="ltr" id="signin-pass" placeholder="••••••••" required="" type="password"/>
+<button aria-label="نمایش رمز عبور" class="w-11 h-11 absolute left-1 flex items-center justify-center text-outline" onclick="togglePassword('signin-pass', this)" type="button">
+<span class="material-symbols-outlined text-[20px]">visibility</span>
+</button>
+</div>
+</div>
+<button class="w-full min-h-[52px] rounded-xl bg-primary text-on-primary font-title-md text-title-md flex items-center justify-center gap-space-xs shadow-sm active:scale-[0.98] transition-transform mt-1" type="submit">
+<span>ورود به حساب</span>
+<span class="material-symbols-outlined text-[20px]">arrow_back</span>
+</button>
+</form>
+<!-- Form: Sign Up -->
+<form class="hidden flex-col gap-space-md" id="form-signup" onsubmit="handleAuthSubmit(event, 'ثبت‌نام')">
+<div class="flex flex-col gap-space-xs">
+<label class="font-label-md text-label-md text-on-surface" for="signup-name">نام نمایشی</label>
+<div class="relative flex items-center">
+<span class="material-symbols-outlined text-[20px] text-outline absolute right-3 pointer-events-none">person</span>
+<input class="w-full min-h-[48px] pr-10 pl-3 rounded-lg bg-surface-container-low text-on-surface font-body-md text-body-md placeholder:text-outline focus:outline-none focus:bg-surface-container transition-colors" id="signup-name" placeholder="مثلاً: سارا" required="" type="text"/>
+</div>
+</div>
+<div class="flex flex-col gap-space-xs">
+<label class="font-label-md text-label-md text-on-surface" for="signup-email">ایمیل</label>
+<div class="relative flex items-center">
+<span class="material-symbols-outlined text-[20px] text-outline absolute right-3 pointer-events-none">mail</span>
+<input class="w-full min-h-[48px] pr-10 pl-3 rounded-lg bg-surface-container-low text-on-surface font-body-en text-body-en placeholder:text-outline focus:outline-none focus:bg-surface-container transition-colors" dir="ltr" id="signup-email" placeholder="name@example.com" required="" type="email"/>
+</div>
+</div>
+<div class="flex flex-col gap-space-xs">
+<label class="font-label-md text-label-md text-on-surface" for="signup-pass">رمز عبور (حداقل ۸ کاراکتر)</label>
+<div class="relative flex items-center">
+<span class="material-symbols-outlined text-[20px] text-outline absolute right-3 pointer-events-none">lock</span>
+<input class="w-full min-h-[48px] pr-10 pl-12 rounded-lg bg-surface-container-low text-on-surface font-body-en text-body-en placeholder:text-outline focus:outline-none focus:bg-surface-container transition-colors" dir="ltr" id="signup-pass" minlength="8" placeholder="••••••••" required="" type="password"/>
+<button aria-label="نمایش رمز عبور" class="w-11 h-11 absolute left-1 flex items-center justify-center text-outline" onclick="togglePassword('signup-pass', this)" type="button">
+<span class="material-symbols-outlined text-[20px]">visibility</span>
+</button>
+</div>
+</div>
+<button class="w-full min-h-[52px] rounded-xl bg-primary text-on-primary font-title-md text-title-md flex items-center justify-center gap-space-xs shadow-sm active:scale-[0.98] transition-transform mt-1" type="submit">
+<span>ساخت حساب کاربری</span>
+<span class="material-symbols-outlined text-[20px]">person_add</span>
+</button>
+</form>
+<!-- Form: Forgot Password -->
+<form class="hidden flex-col gap-space-md" id="form-forgot" onsubmit="handleAuthSubmit(event, 'بازیابی رمز')">
+<p class="font-body-md text-body-md text-on-surface-variant">
+        ایمیل خود را وارد کنید تا لینک تنظیم مجدد رمز عبور برایتان ارسال شود.
+      </p>
+<div class="flex flex-col gap-space-xs">
+<label class="font-label-md text-label-md text-on-surface" for="forgot-email">ایمیل ثبت‌شده</label>
+<div class="relative flex items-center">
+<span class="material-symbols-outlined text-[20px] text-outline absolute right-3 pointer-events-none">mail</span>
+<input class="w-full min-h-[48px] pr-10 pl-3 rounded-lg bg-surface-container-low text-on-surface font-body-en text-body-en placeholder:text-outline focus:outline-none focus:bg-surface-container transition-colors" dir="ltr" id="forgot-email" placeholder="name@example.com" required="" type="email"/>
+</div>
+</div>
+<button class="w-full min-h-[52px] rounded-xl bg-primary text-on-primary font-title-md text-title-md flex items-center justify-center gap-space-xs shadow-sm active:scale-[0.98] transition-transform mt-1" type="submit">
+<span>ارسال لینک بازیابی</span>
+<span class="material-symbols-outlined text-[20px]">send</span>
+</button>
+</form>
+<!-- Inline Feedback Toast -->
+<div class="hidden rounded-lg bg-primary-fixed text-on-primary-fixed p-space-sm font-body-md text-body-md flex items-center gap-space-xs" id="auth-feedback">
+<span class="material-symbols-outlined text-[18px]">info</span>
+<span id="auth-feedback-text"></span>
+</div>
+</section>
+<!-- Prominent Guest Entry Card -->
+<section class="w-full rounded-xl bg-surface-container-low p-space-md flex flex-col gap-space-sm">
+<button class="w-full min-h-[52px] rounded-xl bg-surface-container-lowest text-primary font-title-md text-title-md flex items-center justify-center gap-space-sm shadow-sm active:scale-[0.98] transition-transform" onclick="enterAsGuest()" type="button">
+<span class="material-symbols-outlined text-[22px]">explore</span>
+<span>ادامه به عنوان مهمان</span>
+</button>
+<div class="flex items-start gap-space-xs px-1">
+<span class="material-symbols-outlined text-[16px] text-on-surface-variant shrink-0 mt-0.5">smartphone</span>
+<p class="font-label-sm text-label-sm text-on-surface-variant leading-relaxed">
+        ذخیره‌سازی محلی: تمام پیشرفت و واژگان شما بدون نیاز به ثبت‌نام و فقط در حافظه همین دستگاه نگهداری می‌شود. هر زمان بخواهید می‌توانید به حساب ابری متصل شوید.
+      </p>
+</div>
+</section>
+</div>
+<script>
+  function switchAuthTab(tab) {
+    const tabs = ['signin', 'signup', 'forgot'];
+    tabs.forEach(t => {
+      const btn = document.getElementById('tab-' + t);
+      const form = document.getElementById('form-' + t);
+      const isActive = t === tab;
+      btn.setAttribute('aria-selected', isActive ? 'true' : 'false');
+      if (isActive) {
+        btn.classList.add('bg-surface-container-lowest', 'text-primary', 'shadow-sm');
+        btn.classList.remove('text-on-surface-variant');
+        form.classList.remove('hidden');
+        form.classList.add('flex');
+      } else {
+        btn.classList.remove('bg-surface-container-lowest', 'text-primary', 'shadow-sm');
+        btn.classList.add('text-on-surface-variant');
+        form.classList.add('hidden');
+        form.classList.remove('flex');
+      }
+    });
+    document.getElementById('auth-feedback').classList.add('hidden');
+  }
+
+  function togglePassword(inputId, btn) {
+    const input = document.getElementById(inputId);
+    const icon = btn.querySelector('.material-symbols-outlined');
+    if (input.type === 'password') {
+      input.type = 'text';
+      icon.textContent = 'visibility_off';
+    } else {
+      input.type = 'password';
+      icon.textContent = 'visibility';
+    }
+  }
+
+  function showAuthFeedback(msg) {
+    const box = document.getElementById('auth-feedback');
+    document.getElementById('auth-feedback-text').textContent = msg;
+    box.classList.remove('hidden');
+  }
+
+  function handleAuthSubmit(e, actionName) {
+    e.preventDefault();
+    showAuthFeedback('درخواست «' + actionName + '» با موفقیت ثبت شد. در حال هدایت...');
+  }
+
+  function enterAsGuest() {
+    showAuthFeedback('ورود به عنوان مهمان فعال شد. داده‌ها روی دستگاه ذخیره می‌شوند.');
+  }
+
+  let attemptCount = 0;
+  function setConvState(state) {
+    ['idle', 'loading', 'success', 'error'].forEach(s => {
+      const el = document.getElementById('conv-state-' + s);
+      if (s === state) {
+        el.classList.remove('hidden');
+        el.classList.add('flex');
+      } else {
+        el.classList.add('hidden');
+        el.classList.remove('flex');
+      }
+    });
+  }
+
+  function startConversion() {
+    attemptCount++;
+    setConvState('loading');
+    const bar = document.getElementById('conv-progress-bar');
+    bar.style.width = '30%';
+    setTimeout(() => { bar.style.width = '85%'; }, 150);
+    setTimeout(() => {
+      if (attemptCount === 1) {
+        setConvState('error');
+      } else {
+        setConvState('success');
+      }
+    }, 1100);
+  }
+
+  function retryConversion() {
+    startConversion();
+  }
+
+  function dismissBanner() {
+    document.getElementById('conversion-banner').classList.add('hidden');
+  }
+</script></main></body></html>
+
+<!-- LexiFlow2 Mobile Privacy & AI Consent -->
+<!DOCTYPE html><html dir="rtl" lang="fa"><head><meta charset="utf-8"><meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"><meta content="mobile_stack" name="shell-type"><link href="https://fonts.googleapis.com" rel="preconnect"><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;family=Vazirmatn:wght@400;500;600;700&amp;display=swap" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"><style>@layer base{html,body{width:100vw;margin:0;padding:0;}body{overscroll-behavior:none;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{"colors":{"secondary":"#815529","error-container":"#ffdad6","on-background":"#1c1c17","on-tertiary-fixed":"#360f00","outline":"#81756d","tertiary-fixed-dim":"#ffb597","surface-container-low":"#f7f3eb","on-tertiary":"#ffffff","surface-container-lowest":"#ffffff","background":"#fdf9f1","surface":"#fdf9f1","on-primary-container":"#e0b9a1","on-secondary-fixed-variant":"#663d14","tertiary-fixed":"#ffdbcd","on-primary-fixed-variant":"#5c412e","on-tertiary-fixed-variant":"#71361c","on-tertiary-container":"#ffad8c","surface-bright":"#fdf9f1","on-surface":"#1c1c17","surface-container":"#f1ede6","surface-dim":"#dddad2","on-secondary-container":"#794e23","on-primary":"#ffffff","surface-container-highest":"#e6e2da","primary-fixed":"#ffdcc6","outline-variant":"#d3c3bb","inverse-surface":"#31302b","tertiary-container":"#7b3e23","on-secondary-fixed":"#2d1600","on-primary-fixed":"#2b1707","on-error":"#ffffff","secondary-fixed-dim":"#f6bb86","surface-variant":"#e6e2da","primary-container":"#654936","on-error-container":"#93000a","primary-fixed-dim":"#e6bfa6","secondary-fixed":"#ffdcc0","surface-container-high":"#ece8e0","error":"#ba1a1a","tertiary":"#5e280f","surface-tint":"#765844","inverse-on-surface":"#f4f0e8","primary":"#4c3321","on-secondary":"#ffffff","inverse-primary":"#e6bfa6","secondary-container":"#ffc38e","on-surface-variant":"#4f453e"},"borderRadius":{"DEFAULT":"0.25rem","lg":"0.5rem","xl":"0.75rem","full":"9999px"},"spacing":{"space-xl":"2rem","gutter":"1rem","space-sm":"0.5rem","space-lg":"1.5rem","space-xs":"0.25rem","margin":"1.5rem","space-md":"1rem"},"fontFamily":{"headline-sm":["Vazirmatn"],"headline-lg":["Vazirmatn"],"headline-lg-mobile":["Vazirmatn"],"body-lg":["Vazirmatn"],"headline-md":["Vazirmatn"],"ipa-mono":["JetBrains Mono"],"label-sm":["Vazirmatn"],"body-md":["Vazirmatn"],"body-en":["Inter"],"title-md":["Vazirmatn"],"label-md":["Vazirmatn"]},"fontSize":{"headline-sm":["20px",{"lineHeight":"28px","fontWeight":"600"}],"headline-lg":["36px",{"lineHeight":"48px","fontWeight":"700"}],"headline-lg-mobile":["28px",{"lineHeight":"38px","fontWeight":"700"}],"body-lg":["16px",{"lineHeight":"28px","fontWeight":"400"}],"headline-md":["24px",{"lineHeight":"34px","fontWeight":"600"}],"ipa-mono":["14px",{"lineHeight":"22px","fontWeight":"400"}],"label-sm":["11px",{"lineHeight":"16px","fontWeight":"500"}],"body-md":["14px",{"lineHeight":"24px","fontWeight":"400"}],"body-en":["16px",{"lineHeight":"26px","fontWeight":"400"}],"title-md":["18px",{"lineHeight":"26px","fontWeight":"500"}],"label-md":["13px",{"lineHeight":"18px","fontWeight":"500"}]}}}};</script></head><body class="bg-surface font-body-md text-body-md text-on-surface flex flex-col min-h-screen"><header class="fixed top-0 w-full z-50 bg-surface/80 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] pt-safe"><div class="h-16 px-gutter flex items-center justify-between"><div class="flex items-center gap-space-sm"><button aria-label="بازگشت" class="w-11 h-11 rounded-full flex items-center justify-center text-on-surface hover:bg-surface-container transition-colors" onclick="history.back()" type="button"><span class="material-symbols-outlined text-[20px]">arrow_forward</span></button><div class="flex items-center gap-space-sm"><span class="font-body-en text-title-md font-bold text-primary tracking-tight" dir="ltr">LexiFlow2</span><span class="text-outline-variant">•</span><h1 class="font-headline-sm text-headline-sm text-on-surface truncate">حریم خصوصی</h1></div></div><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></header><main class="flex flex-col relative w-full px-gutter pt-16 pb-safe bg-surface flex-1"><div class="flex flex-col w-full gap-space-lg pb-space-xl">
+<section class="bg-surface-container-lowest rounded-xl p-space-lg shadow-sm flex flex-col gap-space-md">
+<div class="flex items-center gap-space-md">
+<div class="w-16 h-16 rounded-xl overflow-hidden shrink-0 bg-surface-container-low">
+<img class="w-full h-full object-cover" data-alt="Warm editorial illustration of a calm study desk with an open linen-bound notebook, a brass fountain pen, and a softly glowing shield icon representing privacy and trust, bathed in warm cream and ivory tones with subtle espresso brown accents, minimalist flat vector aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCZRIYyH4qXhLF4yxP_1fb4OkAwMFu15RxOyREtccZrRXIJDV3N18U4I3TA37Qd728FWMb8aZ6wR4ro7_R8qaWA89UETpIvdqBY45hregiggnXSatKhBRZH6hcC69L6Pgx-fxeoaXZz-Cwy1C5VssOnsUjIQNxaRrc657b0zzTOgpD0XtbJ47iXJuvRIdZKgZaYW_ZaVA27sSKo-2eDFHAFybglnt7tDIlqsi90Lqg">
+</div>
+<div class="flex flex-col gap-space-xs min-w-0">
+<span class="font-label-sm text-label-sm text-secondary bg-secondary-container/40 px-space-sm py-space-xs rounded-full w-fit">شفافیت و اعتماد</span>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">حریم خصوصی شما در لکسی‌فلو</h2>
+</div>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant">
+      ما باور داریم یادگیری زبان زمانی لذت‌بخش است که با خیال راحت انجام شود. در اینجا به زبان ساده توضیح داده‌ایم که اطلاعات شما کجا ذخیره می‌شود و چه زمانی پردازش می‌گردد.
+    </p>
+</section>
+<section class="flex flex-col gap-space-md">
+<article class="bg-surface-container-lowest rounded-xl p-space-lg shadow-sm flex flex-col gap-space-sm">
+<div class="flex items-center gap-space-sm">
+<div class="w-10 h-10 rounded-lg bg-surface-container-low flex items-center justify-center text-primary shrink-0">
+<span class="material-symbols-outlined text-[20px]">smartphone</span>
+</div>
+<h3 class="font-title-md text-title-md text-on-surface">۱. داده‌های محلی روی دستگاه</h3>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant">
+        فایل‌های صوتی و ویدیویی که وارد برنامه می‌کنید و همچنین تمام پیشرفت‌های شما در <strong class="font-label-md text-on-surface">حالت مهمان</strong>، فقط در حافظه همین دستگاه باقی می‌مانند و هرگز به سرورهای ما ارسال نمی‌شوند.
+      </p>
+</article>
+<article class="bg-surface-container-lowest rounded-xl p-space-lg shadow-sm flex flex-col gap-space-sm">
+<div class="flex items-center gap-space-sm">
+<div class="w-10 h-10 rounded-lg bg-surface-container-low flex items-center justify-center text-primary shrink-0">
+<span class="material-symbols-outlined text-[20px]">cloud_done</span>
+</div>
+<h3 class="font-title-md text-title-md text-on-surface">۲. داده‌های ابری (کاربران احراز هویت‌شده)</h3>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant">
+        اگر وارد حساب کاربری خود شوید، فقط فهرست واژگان، فلش‌کارت‌ها و پیشرفت یادگیری شما به‌صورت رمزنگاری‌شده در فضای ابری ذخیره می‌شود تا در دستگاه‌های دیگر هم به آن‌ها دسترسی داشته باشید.
+      </p>
+</article>
+<article class="bg-surface-container-low rounded-xl p-space-lg shadow-sm flex flex-col gap-space-md">
+<div class="flex items-center justify-between gap-space-sm">
+<div class="flex items-center gap-space-sm min-w-0">
+<div class="w-10 h-10 rounded-lg bg-primary-container flex items-center justify-center text-on-primary-container shrink-0">
+<span class="material-symbols-outlined text-[20px]">auto_awesome</span>
+</div>
+<h3 class="font-title-md text-title-md text-on-surface truncate">۳. پردازش متنی هوش مصنوعی</h3>
+</div>
+<span class="font-label-sm text-label-sm px-space-sm py-space-xs rounded-full bg-secondary-container text-on-secondary-container shrink-0" id="ai-status-badge">فعال</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant">
+        برای ساخت مثال، ترجمه و توضیح نکات گرامری، <strong class="font-label-md text-on-surface">فقط متن رونوشت</strong> (و نه فایل صوتی یا ویدیویی شما) با رضایت صریح شما به هوش مصنوعی ارسال می‌شود.
+      </p>
+<div class="bg-surface-container-lowest rounded-lg p-space-md flex items-center justify-between gap-space-md">
+<div class="flex flex-col min-w-0">
+<span class="font-label-md text-label-md text-on-surface">رضایت برای پردازش متنی هوش مصنوعی</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">هر زمان بخواهید می‌توانید این گزینه را تغییر دهید</span>
+</div>
+<button aria-checked="true" aria-label="رضایت برای پردازش متنی هوش مصنوعی" class="relative w-12 h-7 rounded-full bg-primary transition-colors duration-200 shrink-0 flex items-center px-1" id="ai-consent-toggle" role="switch" type="button">
+<span class="w-5 h-5 rounded-full bg-on-primary shadow-sm transition-transform duration-200 -translate-x-5" id="ai-toggle-knob"></span>
+</button>
+</div>
+</article>
+</section>
+<section class="bg-surface-container-lowest rounded-xl p-space-lg shadow-sm flex flex-col gap-space-md">
+<div class="flex flex-col gap-space-xs">
+<h3 class="font-title-md text-title-md text-on-surface">مدیریت و کنترل داده‌ها</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">
+        شما مالک کامل اطلاعات خود هستید و می‌توانید نسخه پشتیبان بگیرید یا همه داده‌ها را پاک کنید.
+      </p>
+</div>
+<div class="flex flex-col gap-space-sm">
+<button class="w-full min-h-[48px] rounded-lg bg-surface-container text-on-surface font-label-md text-label-md px-space-md py-space-sm flex items-center justify-between hover:bg-surface-container-high active:scale-[0.99] transition-all" id="export-data-btn" type="button">
+<span class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-[20px] text-primary">download</span>
+<span>خروجی گرفتن از داده‌ها <span dir="ltr" style="unicode-bidi: isolate;">(JSON)</span></span>
+</span>
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant">chevron_left</span>
+</button>
+<button class="w-full min-h-[48px] rounded-lg bg-error-container text-on-error-container font-label-md text-label-md px-space-md py-space-sm flex items-center justify-between hover:opacity-90 active:scale-[0.99] transition-all" id="open-delete-modal-btn" type="button">
+<span class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-[20px]">delete_forever</span>
+<span>حذف کامل داده‌های ذخیره شده</span>
+</span>
+<span class="material-symbols-outlined text-[18px]">chevron_left</span>
+</button>
+</div>
+</section>
+<div class="fixed bottom-6 left-4 right-4 z-50 bg-inverse-surface text-inverse-on-surface rounded-xl px-space-md py-space-sm shadow-lg flex items-center gap-space-sm opacity-0 pointer-events-none transition-opacity duration-200" id="toast-banner">
+<span class="material-symbols-outlined text-[20px] text-inverse-primary">check_circle</span>
+<span class="font-body-md text-body-md" id="toast-message">فایل پشتیبان داده‌های شما آماده شد.</span>
+</div>
+<div aria-labelledby="delete-modal-title" aria-modal="true" class="fixed inset-0 z-50 bg-on-surface/40 backdrop-blur-sm hidden items-center justify-center p-space-md" id="delete-modal" role="dialog">
+<div class="bg-surface-container-lowest rounded-xl p-space-lg shadow-xl w-full max-w-sm flex flex-col gap-space-md">
+<div class="flex items-center gap-space-sm text-error">
+<span class="material-symbols-outlined text-[24px]">warning</span>
+<h4 class="font-headline-sm text-headline-sm text-on-surface" id="delete-modal-title">تایید حذف داده‌ها</h4>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant">
+        آیا مطمئن هستید؟ با تایید این مورد، تمام واژگان ذخیره‌شده، تاریخچه مطالعه و تنظیمات محلی شما برای همیشه پاک می‌شوند و قابل بازیابی نخواهند بود.
+      </p>
+<div class="flex items-center gap-space-sm pt-space-xs">
+<button class="flex-1 min-h-[44px] rounded-lg bg-surface-container text-on-surface font-label-md text-label-md px-space-md py-space-sm hover:bg-surface-container-high transition-colors" id="cancel-delete-btn" type="button">
+          انصراف
+        </button>
+<button class="flex-1 min-h-[44px] rounded-lg bg-error text-on-error font-label-md text-label-md px-space-md py-space-sm hover:opacity-90 transition-opacity" id="confirm-delete-btn" type="button">
+          بله، حذف شود
+        </button>
+</div>
+</div>
+</div>
+</div>
+<script>
+  (function () {
+    const toggleBtn = document.getElementById('ai-consent-toggle');
+    const toggleKnob = document.getElementById('ai-toggle-knob');
+    const statusBadge = document.getElementById('ai-status-badge');
+    const exportBtn = document.getElementById('export-data-btn');
+    const openDeleteBtn = document.getElementById('open-delete-modal-btn');
+    const deleteModal = document.getElementById('delete-modal');
+    const cancelDeleteBtn = document.getElementById('cancel-delete-btn');
+    const confirmDeleteBtn = document.getElementById('confirm-delete-btn');
+    const toastBanner = document.getElementById('toast-banner');
+    const toastMessage = document.getElementById('toast-message');
+
+    let toastTimer = null;
+
+    function showToast(msg) {
+      toastMessage.textContent = msg;
+      toastBanner.classList.remove('opacity-0', 'pointer-events-none');
+      toastBanner.classList.add('opacity-100');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(function () {
+        toastBanner.classList.remove('opacity-100');
+        toastBanner.classList.add('opacity-0', 'pointer-events-none');
+      }, 2800);
+    }
+
+    toggleBtn.addEventListener('click', function () {
+      const isChecked = toggleBtn.getAttribute('aria-checked') === 'true';
+      const nextState = !isChecked;
+      toggleBtn.setAttribute('aria-checked', String(nextState));
+
+      if (nextState) {
+        toggleBtn.classList.remove('bg-surface-container-highest');
+        toggleBtn.classList.add('bg-primary');
+        toggleKnob.classList.add('-translate-x-5');
+        toggleKnob.classList.remove('translate-x-0');
+        statusBadge.textContent = 'فعال';
+        statusBadge.classList.remove('bg-surface-container-highest', 'text-on-surface-variant');
+        statusBadge.classList.add('bg-secondary-container', 'text-on-secondary-container');
+        showToast('پردازش متنی هوش مصنوعی فعال شد.');
+      } else {
+        toggleBtn.classList.remove('bg-primary');
+        toggleBtn.classList.add('bg-surface-container-highest');
+        toggleKnob.classList.remove('-translate-x-5');
+        toggleKnob.classList.add('translate-x-0');
+        statusBadge.textContent = 'غیرفعال';
+        statusBadge.classList.remove('bg-secondary-container', 'text-on-secondary-container');
+        statusBadge.classList.add('bg-surface-container-highest', 'text-on-surface-variant');
+        showToast('پردازش متنی هوش مصنوعی غیرفعال شد.');
+      }
+    });
+
+    exportBtn.addEventListener('click', function () {
+      showToast('فایل پشتیبان داده‌های شما آماده و دانلود شد.');
+    });
+
+    openDeleteBtn.addEventListener('click', function () {
+      deleteModal.classList.remove('hidden');
+      deleteModal.classList.add('flex');
+    });
+
+    function closeModal() {
+      deleteModal.classList.add('hidden');
+      deleteModal.classList.remove('flex');
+    }
+
+    cancelDeleteBtn.addEventListener('click', closeModal);
+
+    deleteModal.addEventListener('click', function (e) {
+      if (e.target === deleteModal) {
+        closeModal();
+      }
+    });
+
+    confirmDeleteBtn.addEventListener('click', function () {
+      closeModal();
+      showToast('تمام داده‌های محلی و تنظیمات با موفقیت حذف شدند.');
+    });
+  })();
+</script></main>
+
+</body></html>
+
+<!-- LexiFlow Mobile Processing Queue -->
+<!DOCTYPE html><html dir="rtl" lang="fa"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport">
+<meta content="mobile_tab" name="shell-type">
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;family=Vazirmatn:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<style>
+    @layer base {
+      html, body { width: 100vw; margin: 0; padding: 0; min-height: 100vh; }
+      body {
+        overscroll-behavior: none;
+        font-family: 'Vazirmatn', 'Inter', sans-serif;
+        background-color: #F8F4EC;
+        color: #1C1C17;
+      }
+      .pb-safe { padding-bottom: env(safe-area-inset-bottom, 0px); }
+      .pt-safe { padding-top: env(safe-area-inset-top, 0px); }
+      main > :first-child { margin-top: 0 !important; }
+      main > :last-child { margin-bottom: 0 !important; }
+    }
+    ::-webkit-scrollbar { display: none; }
+    .font-mono-tabular {
+      font-family: 'JetBrains Mono', monospace;
+      font-variant-numeric: tabular-nums;
+    }
+    .font-en {
+      font-family: 'Inter', sans-serif;
+    }
+    body { min-height: max(884px, 100dvh); }
+  </style>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary": "#654936",
+            "primary-deep": "#493326",
+            "on-primary": "#FFFFFF",
+            "primary-fixed": "#F3E8DC",
+            "on-primary-fixed": "#493326",
+            "secondary": "#815529",
+            "secondary-fixed": "#F5E6D3",
+            "tertiary": "#5E280F",
+            "tertiary-fixed": "#EAF2E8",
+            "on-tertiary-fixed": "#2E5233",
+            "surface": "#F8F4EC",
+            "surface-card": "#FFFCF6",
+            "surface-container": "#F1ECE2",
+            "surface-container-high": "#EAE2D4",
+            "on-surface": "#1C1C17",
+            "on-surface-variant": "#5C5147",
+            "outline": "#81756D",
+            "border-warm": "#E5D9C8",
+            "error": "#BA1A1A",
+            "error-container": "#FFDAD6",
+            "on-error-container": "#93000A"
+          },
+          fontFamily: {
+            "sans": ["Vazirmatn", "Inter", "sans-serif"],
+            "en": ["Inter", "sans-serif"],
+            "mono": ["JetBrains Mono", "monospace"]
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-surface text-on-surface flex flex-col min-h-screen">
+<!-- Top App Bar -->
+<header class="fixed top-0 w-full z-50 bg-surface/90 backdrop-blur-xl border-b border-border-warm pt-safe">
+<div class="h-16 px-4 flex items-center justify-between">
+<div class="flex items-center gap-2.5">
+<div class="w-9 h-9 rounded-xl bg-primary flex items-center justify-center text-on-primary shadow-sm">
+<span class="material-symbols-outlined text-[20px]">menu_book</span>
+</div>
+<div class="flex flex-col">
+<span class="font-en text-base font-bold text-primary-deep leading-none">LexiFlow2</span>
+<span class="text-[11px] font-medium text-on-surface-variant leading-none mt-1">صف پردازش متنی</span>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<div class="flex items-center gap-1 bg-surface-container px-2.5 py-1 rounded-full border border-border-warm">
+<span class="text-[13px]">🔥</span>
+<span class="font-mono-tabular text-xs font-semibold text-primary-deep" dir="ltr" style="unicode-bidi: isolate;">14d</span>
+</div>
+<div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center flex-shrink-0 text-on-primary">
+<span class="material-symbols-outlined text-[18px]">person</span>
+</div>
+</div>
+</div>
+</header>
+<!-- Main Content -->
+<main class="flex flex-col relative w-full pt-16 pb-24 bg-surface min-h-screen">
+<div class="flex flex-col w-full px-4 space-y-4 pb-6 pt-3">
+<!-- Page Header & Quick Global Actions -->
+<div class="flex flex-col gap-3">
+<div class="flex items-center justify-between">
+<div class="flex flex-col">
+<div class="flex items-center gap-2">
+<h1 class="text-xl font-bold text-primary-deep tracking-tight">صف پردازش متن</h1>
+<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-primary-fixed text-primary-deep text-[11px] font-semibold border border-border-warm">
+<span class="w-1.5 h-1.5 rounded-full bg-primary animate-pulse"></span>
+<span class="font-mono-tabular">۳</span> در حال اجرا
+              </span>
+</div>
+<p class="text-xs text-on-surface-variant mt-0.5">اعتبارسنجی متن، استخراج واژگان، غنی‌سازی و تولید مثال</p>
+</div>
+<div class="w-10 h-10 rounded-xl bg-surface-card border border-border-warm flex items-center justify-center text-primary shadow-sm">
+<span class="material-symbols-outlined text-[22px]">text_snippet</span>
+</div>
+</div>
+<!-- Global Controls -->
+<div class="flex items-center gap-2">
+<button class="flex-1 flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl bg-surface-card border border-border-warm text-on-surface text-xs font-semibold hover:bg-surface-container transition-all active:scale-[0.98]" id="btn-pause-all">
+<span class="material-symbols-outlined text-[17px] text-primary" id="icon-pause-all">pause_circle</span>
+<span id="text-pause-all">توقف همه</span>
+</button>
+<button class="flex-1 flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl bg-surface-card border border-border-warm text-on-surface-variant text-xs font-semibold hover:bg-surface-container hover:text-on-surface transition-all active:scale-[0.98]" id="btn-clear-done">
+<span class="material-symbols-outlined text-[17px] text-on-tertiary-fixed">check_circle</span>
+<span>پاک‌کردن تکمیل‌شده‌ها</span>
+</button>
+</div>
+</div>
+<!-- Summary Metrics: 4-Column Compact Bar -->
+<div class="grid grid-cols-4 gap-2 bg-surface-card p-2.5 rounded-2xl border border-border-warm shadow-sm">
+<div class="flex flex-col items-center justify-center py-1.5 px-1 rounded-xl bg-surface text-center">
+<span class="text-[11px] text-on-surface-variant font-medium">کل</span>
+<span class="font-mono-tabular text-lg font-bold text-primary-deep mt-0.5">6</span>
+</div>
+<div class="flex flex-col items-center justify-center py-1.5 px-1 rounded-xl bg-primary-fixed text-center">
+<span class="text-[11px] text-primary-deep font-medium">فعال</span>
+<span class="font-mono-tabular text-lg font-bold text-primary mt-0.5">3</span>
+</div>
+<div class="flex flex-col items-center justify-center py-1.5 px-1 rounded-xl bg-tertiary-fixed text-center">
+<span class="text-[11px] text-on-tertiary-fixed font-medium">تکمیل</span>
+<span class="font-mono-tabular text-lg font-bold text-on-tertiary-fixed mt-0.5">2</span>
+</div>
+<div class="flex flex-col items-center justify-center py-1.5 px-1 rounded-xl bg-error-container text-center">
+<span class="text-[11px] text-on-error-container font-medium">خطا</span>
+<span class="font-mono-tabular text-lg font-bold text-error mt-0.5">1</span>
+</div>
+</div>
+<!-- Horizontal Filter Tabs -->
+<div class="flex items-center gap-1.5 overflow-x-auto pb-1 text-nowrap">
+<button class="filter-tab active px-3.5 py-1.5 rounded-full bg-primary text-on-primary text-xs font-semibold shadow-sm transition-all" data-filter="all">
+          همه (<span class="font-mono-tabular">6</span>)
+        </button>
+<button class="filter-tab px-3.5 py-1.5 rounded-full bg-surface-card border border-border-warm text-on-surface-variant text-xs font-medium hover:text-on-surface transition-all" data-filter="processing">
+          در حال پردازش (<span class="font-mono-tabular">3</span>)
+        </button>
+<button class="filter-tab px-3.5 py-1.5 rounded-full bg-surface-card border border-border-warm text-on-surface-variant text-xs font-medium hover:text-on-surface transition-all" data-filter="completed">
+          تکمیل‌شده (<span class="font-mono-tabular">2</span>)
+        </button>
+<button class="filter-tab px-3.5 py-1.5 rounded-full bg-surface-card border border-border-warm text-on-surface-variant text-xs font-medium hover:text-on-surface transition-all" data-filter="failed">
+          ناموفق (<span class="font-mono-tabular">1</span>)
+        </button>
+</div>
+<!-- Text-Processing Queue Cards -->
+<div class="flex flex-col space-y-3" id="queue-stream">
+<!-- Card 1: Processing - Vocabulary Enrichment -->
+<div class="queue-item processing bg-surface-card p-3.5 rounded-2xl border border-border-warm shadow-sm flex flex-col gap-3 transition-all">
+<div class="flex items-start justify-between gap-2">
+<div class="flex items-center gap-2.5 min-w-0">
+<div class="w-9 h-9 rounded-xl bg-primary-fixed flex items-center justify-center text-primary flex-shrink-0">
+<span class="material-symbols-outlined text-[20px]">auto_awesome</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-en text-sm font-semibold text-primary-deep truncate" dir="ltr" style="unicode-bidi: isolate;">Lex_Fridman_AI_Transcript.txt</span>
+<div class="flex items-center gap-1.5 text-[11px] text-on-surface-variant mt-0.5">
+<span>منبع: رونوشت متنی</span>
+<span>•</span>
+<span class="font-mono-tabular">۲ دقیقه پیش</span>
+</div>
+</div>
+</div>
+<span class="px-2.5 py-1 rounded-full bg-primary-fixed text-primary-deep text-[11px] font-semibold flex-shrink-0">
+              در حال پردازش
+            </span>
+</div>
+<!-- 4-Step Text Workflow Pills -->
+<div class="grid grid-cols-4 gap-1.5 bg-surface p-2 rounded-xl border border-border-warm">
+<div class="flex flex-col items-center text-center gap-1">
+<span class="w-5 h-5 rounded-full bg-tertiary-fixed text-on-tertiary-fixed flex items-center justify-center">
+<span class="material-symbols-outlined text-[13px]">check</span>
+</span>
+<span class="text-[10px] font-medium text-on-surface-variant leading-tight">اعتبارسنجی</span>
+</div>
+<div class="flex flex-col items-center text-center gap-1">
+<span class="w-5 h-5 rounded-full bg-tertiary-fixed text-on-tertiary-fixed flex items-center justify-center">
+<span class="material-symbols-outlined text-[13px]">check</span>
+</span>
+<span class="text-[10px] font-medium text-on-surface-variant leading-tight">استخراج واژگان</span>
+</div>
+<div class="flex flex-col items-center text-center gap-1">
+<span class="w-5 h-5 rounded-full bg-primary text-on-primary flex items-center justify-center animate-pulse">
+<span class="material-symbols-outlined text-[13px]">sync</span>
+</span>
+<span class="text-[10px] font-semibold text-primary-deep leading-tight">غنی‌سازی</span>
+</div>
+<div class="flex flex-col items-center text-center gap-1 opacity-50">
+<span class="w-5 h-5 rounded-full bg-surface-container-high text-on-surface-variant flex items-center justify-center">
+<span class="material-symbols-outlined text-[13px]">format_quote</span>
+</span>
+<span class="text-[10px] font-medium text-on-surface-variant leading-tight">تولید مثال</span>
+</div>
+</div>
+<div class="flex items-center justify-between text-[11px] text-on-surface-variant bg-surface px-2.5 py-1.5 rounded-lg">
+<span>مرحله فعلی: غنی‌سازی واژگان و نقش دستوری</span>
+<span class="font-mono-tabular font-semibold text-primary">18 واژه</span>
+</div>
+</div>
+<!-- Card 2: Processing - Example Generation -->
+<div class="queue-item processing bg-surface-card p-3.5 rounded-2xl border border-border-warm shadow-sm flex flex-col gap-3 transition-all">
+<div class="flex items-start justify-between gap-2">
+<div class="flex items-center gap-2.5 min-w-0">
+<div class="w-9 h-9 rounded-xl bg-secondary-fixed flex items-center justify-center text-secondary flex-shrink-0">
+<span class="material-symbols-outlined text-[20px]">format_quote</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-en text-sm font-semibold text-primary-deep truncate" dir="ltr" style="unicode-bidi: isolate;">TED_Introverts_Subtitles.srt</span>
+<div class="flex items-center gap-1.5 text-[11px] text-on-surface-variant mt-0.5">
+<span>منبع: زیرنویس SRT</span>
+<span>•</span>
+<span class="font-mono-tabular">۵ دقیقه پیش</span>
+</div>
+</div>
+</div>
+<span class="px-2.5 py-1 rounded-full bg-primary-fixed text-primary-deep text-[11px] font-semibold flex-shrink-0">
+              در حال پردازش
+            </span>
+</div>
+<!-- 4-Step Text Workflow Pills -->
+<div class="grid grid-cols-4 gap-1.5 bg-surface p-2 rounded-xl border border-border-warm">
+<div class="flex flex-col items-center text-center gap-1">
+<span class="w-5 h-5 rounded-full bg-tertiary-fixed text-on-tertiary-fixed flex items-center justify-center">
+<span class="material-symbols-outlined text-[13px]">check</span>
+</span>
+<span class="text-[10px] font-medium text-on-surface-variant leading-tight">اعتبارسنجی</span>
+</div>
+<div class="flex flex-col items-center text-center gap-1">
+<span class="w-5 h-5 rounded-full bg-tertiary-fixed text-on-tertiary-fixed flex items-center justify-center">
+<span class="material-symbols-outlined text-[13px]">check</span>
+</span>
+<span class="text-[10px] font-medium text-on-surface-variant leading-tight">استخراج واژگان</span>
+</div>
+<div class="flex flex-col items-center text-center gap-1">
+<span class="w-5 h-5 rounded-full bg-tertiary-fixed text-on-tertiary-fixed flex items-center justify-center">
+<span class="material-symbols-outlined text-[13px]">check</span>
+</span>
+<span class="text-[10px] font-medium text-on-surface-variant leading-tight">غنی‌سازی</span>
+</div>
+<div class="flex flex-col items-center text-center gap-1">
+<span class="w-5 h-5 rounded-full bg-primary text-on-primary flex items-center justify-center animate-pulse">
+<span class="material-symbols-outlined text-[13px]">sync</span>
+</span>
+<span class="text-[10px] font-semibold text-primary-deep leading-tight">تولید مثال</span>
+</div>
+</div>
+<div class="flex items-center justify-between text-[11px] text-on-surface-variant bg-surface px-2.5 py-1.5 rounded-lg">
+<span>مرحله فعلی: تولید جملات مثال دوزبانه</span>
+<span class="font-mono-tabular font-semibold text-secondary">29 واژه</span>
+</div>
+</div>
+<!-- Card 3: Processing - Transcript Validation -->
+<div class="queue-item processing bg-surface-card p-3.5 rounded-2xl border border-border-warm shadow-sm flex flex-col gap-3 transition-all">
+<div class="flex items-start justify-between gap-2">
+<div class="flex items-center gap-2.5 min-w-0">
+<div class="w-9 h-9 rounded-xl bg-primary-fixed flex items-center justify-center text-primary flex-shrink-0">
+<span class="material-symbols-outlined text-[20px]">fact_check</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-en text-sm font-semibold text-primary-deep truncate" dir="ltr" style="unicode-bidi: isolate;">Huberman_Sleep_Notes.md</span>
+<div class="flex items-center gap-1.5 text-[11px] text-on-surface-variant mt-0.5">
+<span>منبع: مقاله متنی</span>
+<span>•</span>
+<span class="font-mono-tabular">هم‌اکنون</span>
+</div>
+</div>
+</div>
+<span class="px-2.5 py-1 rounded-full bg-primary-fixed text-primary-deep text-[11px] font-semibold flex-shrink-0">
+              در حال پردازش
+            </span>
+</div>
+<div class="grid grid-cols-4 gap-1.5 bg-surface p-2 rounded-xl border border-border-warm">
+<div class="flex flex-col items-center text-center gap-1">
+<span class="w-5 h-5 rounded-full bg-primary text-on-primary flex items-center justify-center animate-pulse">
+<span class="material-symbols-outlined text-[13px]">sync</span>
+</span>
+<span class="text-[10px] font-semibold text-primary-deep leading-tight">اعتبارسنجی</span>
+</div>
+<div class="flex flex-col items-center text-center gap-1 opacity-50">
+<span class="w-5 h-5 rounded-full bg-surface-container-high text-on-surface-variant flex items-center justify-center">
+<span class="material-symbols-outlined text-[13px]">translate</span>
+</span>
+<span class="text-[10px] font-medium text-on-surface-variant leading-tight">استخراج واژگان</span>
+</div>
+<div class="flex flex-col items-center text-center gap-1 opacity-50">
+<span class="w-5 h-5 rounded-full bg-surface-container-high text-on-surface-variant flex items-center justify-center">
+<span class="material-symbols-outlined text-[13px]">auto_awesome</span>
+</span>
+<span class="text-[10px] font-medium text-on-surface-variant leading-tight">غنی‌سازی</span>
+</div>
+<div class="flex flex-col items-center text-center gap-1 opacity-50">
+<span class="w-5 h-5 rounded-full bg-surface-container-high text-on-surface-variant flex items-center justify-center">
+<span class="material-symbols-outlined text-[13px]">format_quote</span>
+</span>
+<span class="text-[10px] font-medium text-on-surface-variant leading-tight">تولید مثال</span>
+</div>
+</div>
+<div class="flex items-center justify-between text-[11px] text-on-surface-variant bg-surface px-2.5 py-1.5 rounded-lg">
+<span>مرحله فعلی: اعتبارسنجی ساختار و زبان متن</span>
+<span class="font-mono-tabular text-on-surface-variant">4,210 کلمه</span>
+</div>
+</div>
+<!-- Card 4: Completed Item 1 -->
+<div class="queue-item completed bg-surface-card p-3.5 rounded-2xl border border-border-warm shadow-sm flex flex-col gap-2.5 transition-all">
+<div class="flex items-start justify-between gap-2">
+<div class="flex items-center gap-2.5 min-w-0">
+<div class="w-9 h-9 rounded-xl bg-tertiary-fixed flex items-center justify-center text-on-tertiary-fixed flex-shrink-0">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-en text-sm font-semibold text-primary-deep truncate" dir="ltr" style="unicode-bidi: isolate;">Veritasium_Quantum.srt</span>
+<div class="flex items-center gap-1.5 text-[11px] text-on-surface-variant mt-0.5">
+<span>منبع: زیرنویس</span>
+<span>•</span>
+<span class="font-mono-tabular">۱۲ دقیقه پیش</span>
+</div>
+</div>
+</div>
+<span class="px-2.5 py-1 rounded-full bg-tertiary-fixed text-on-tertiary-fixed text-[11px] font-semibold flex-shrink-0">
+              تکمیل‌شده
+            </span>
+</div>
+<div class="flex items-center gap-2 text-xs text-on-surface-variant bg-surface px-3 py-2 rounded-xl border border-border-warm">
+<span class="font-mono-tabular font-semibold text-primary">34</span><span>واژه</span>
+<span>•</span>
+<span class="font-mono-tabular font-semibold text-secondary">11</span><span>اصطلاح</span>
+<span>•</span>
+<span class="font-mono-tabular font-semibold text-on-tertiary-fixed">24</span><span>مثال</span>
+</div>
+<button class="w-full flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl bg-primary text-on-primary text-xs font-semibold hover:bg-primary-deep shadow-sm active:scale-[0.98] transition-all">
+<span>مشاهده نتایج و مرور واژگان</span>
+<span class="material-symbols-outlined text-[16px]">arrow_back</span>
+</button>
+</div>
+<!-- Card 5: Completed Item 2 -->
+<div class="queue-item completed bg-surface-card p-3.5 rounded-2xl border border-border-warm shadow-sm flex flex-col gap-2.5 transition-all">
+<div class="flex items-start justify-between gap-2">
+<div class="flex items-center gap-2.5 min-w-0">
+<div class="w-9 h-9 rounded-xl bg-tertiary-fixed flex items-center justify-center text-on-tertiary-fixed flex-shrink-0">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-en text-sm font-semibold text-primary-deep truncate" dir="ltr" style="unicode-bidi: isolate;">BBC_Climate_Change.srt</span>
+<div class="flex items-center gap-1.5 text-[11px] text-on-surface-variant mt-0.5">
+<span>منبع: زیرنویس</span>
+<span>•</span>
+<span class="font-mono-tabular">۲ ساعت پیش</span>
+</div>
+</div>
+</div>
+<span class="px-2.5 py-1 rounded-full bg-tertiary-fixed text-on-tertiary-fixed text-[11px] font-semibold flex-shrink-0">
+              تکمیل‌شده
+            </span>
+</div>
+<div class="flex items-center justify-between text-xs text-on-surface-variant bg-surface px-3 py-2 rounded-xl border border-border-warm">
+<div class="flex items-center gap-1.5">
+<span class="font-mono-tabular font-semibold text-primary-deep">24</span><span>واژه</span>
+<span>•</span>
+<span class="font-mono-tabular font-semibold text-secondary">6</span><span>فعل عبارتی</span>
+</div>
+<span class="font-en text-[11px] font-medium text-on-surface-variant" dir="ltr" style="unicode-bidi: isolate;">Deck: Advanced C1</span>
+</div>
+<button class="w-full flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl bg-surface-container text-primary-deep text-xs font-semibold hover:bg-surface-container-high transition-all active:scale-[0.98]">
+<span>باز کردن نتایج</span>
+<span class="material-symbols-outlined text-[16px]">open_in_new</span>
+</button>
+</div>
+<!-- Card 6: Failed Task with Error Details & Retry -->
+<div class="queue-item failed bg-surface-card p-3.5 rounded-2xl border border-error/30 shadow-sm flex flex-col gap-2.5 transition-all">
+<div class="flex items-start justify-between gap-2">
+<div class="flex items-center gap-2.5 min-w-0">
+<div class="w-9 h-9 rounded-xl bg-error-container flex items-center justify-center text-error flex-shrink-0">
+<span class="material-symbols-outlined text-[20px]">error_outline</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-en text-sm font-semibold text-primary-deep truncate" dir="ltr" style="unicode-bidi: isolate;">Corrupted_Article_Draft.txt</span>
+<div class="flex items-center gap-1.5 text-[11px] text-on-surface-variant mt-0.5">
+<span>منبع: متن واردشده</span>
+<span>•</span>
+<span class="font-mono-tabular">۱۸ دقیقه پیش</span>
+</div>
+</div>
+</div>
+<span class="px-2.5 py-1 rounded-full bg-error-container text-on-error-container text-[11px] font-semibold flex-shrink-0">
+              ناموفق
+            </span>
+</div>
+<!-- Error Details -->
+<div class="p-2.5 rounded-xl bg-error-container/50 text-on-error-container text-xs flex items-start gap-2">
+<span class="material-symbols-outlined text-error text-[16px] mt-0.5 flex-shrink-0">warning</span>
+<span class="leading-relaxed">خطا در مرحله اعتبارسنجی متن: کاراکترهای رمزگذاری‌شده یا فرمت نامعتبر شناسایی شد.</span>
+</div>
+<!-- Retry Button -->
+<div class="flex items-center gap-2">
+<button class="flex-1 flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl bg-error-container text-on-error-container text-xs font-semibold hover:bg-error hover:text-white transition-all active:scale-[0.98]">
+<span class="material-symbols-outlined text-[16px]">replay</span>
+<span>تلاش مجدد</span>
+</button>
+<button class="px-3.5 py-2.5 rounded-xl bg-surface-container text-on-surface-variant text-xs font-medium hover:text-on-surface transition-colors">
+              جزئیات خطا
+            </button>
+</div>
+</div>
+</div>
+<!-- SRS Auto-Ingestion Note -->
+<div class="p-3.5 rounded-2xl bg-surface-card border border-border-warm flex items-start gap-3 shadow-sm">
+<div class="w-8 h-8 rounded-xl bg-primary-fixed flex items-center justify-center text-primary flex-shrink-0 mt-0.5">
+<span class="material-symbols-outlined text-[18px]">sync</span>
+</div>
+<div class="flex flex-col text-on-surface">
+<div class="flex items-center gap-1.5">
+<span class="text-xs font-semibold text-primary-deep">همگام‌سازی خودکار با صف مرور (FSRS)</span>
+<span class="w-1.5 h-1.5 rounded-full bg-on-tertiary-fixed"></span>
+</div>
+<p class="text-xs text-on-surface-variant mt-1 leading-relaxed">
+            واژگان و مثال‌های استخراج‌شده پس از تکمیل، به‌صورت خودکار به صف مرور هوشمند اضافه می‌شوند.
+          </p>
+</div>
+</div>
+</div>
+</main>
+<!-- Mobile Bottom Tab Navigation -->
+<nav class="fixed bottom-0 w-full z-50 pb-safe bg-surface-card/95 backdrop-blur-xl border-t border-border-warm">
+<div class="flex items-center justify-around h-16 px-2 relative">
+<a class="flex flex-col items-center justify-center min-w-[56px] min-h-[44px] text-on-surface-variant hover:text-primary transition-colors" data-path="dashboard" href="#">
+<span class="material-symbols-outlined text-[22px]">home</span>
+<span class="text-[11px] font-medium mt-0.5">داشبورد</span>
+</a>
+<a class="flex flex-col items-center justify-center min-w-[56px] min-h-[44px] text-on-surface-variant hover:text-primary transition-colors" data-path="library" href="#">
+<span class="material-symbols-outlined text-[22px]">menu_book</span>
+<span class="text-[11px] font-medium mt-0.5">کتابخانه</span>
+</a>
+<div class="flex items-center justify-center min-w-[56px] min-h-[44px]">
+<a aria-label="مرکز ورود متن" class="w-11 h-11 rounded-full bg-primary text-on-primary flex items-center justify-center shadow-sm active:scale-95 transition-transform" data-path="import-center" href="#">
+<span class="material-symbols-outlined text-[24px]">add</span>
+</a>
+</div>
+<a class="flex flex-col items-center justify-center min-w-[56px] min-h-[44px] text-on-surface-variant hover:text-primary transition-colors" data-path="practice" href="#">
+<span class="material-symbols-outlined text-[22px]">style</span>
+<span class="text-[11px] font-medium mt-0.5">تمرین</span>
+</a>
+<a class="flex flex-col items-center justify-center min-w-[56px] min-h-[44px] text-on-surface-variant hover:text-primary transition-colors" data-path="progress" href="#">
+<span class="material-symbols-outlined text-[22px]">bar_chart</span>
+<span class="text-[11px] font-medium mt-0.5">پیشرفت</span>
+</a>
+</div>
+</nav>
+<script>
+    // Filter tabs interactive behavior
+    const tabs = document.querySelectorAll('.filter-tab');
+    const items = document.querySelectorAll('.queue-item');
+
+    tabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        tabs.forEach(t => {
+          t.classList.remove('bg-primary', 'text-on-primary', 'shadow-sm', 'font-semibold');
+          t.classList.add('bg-surface-card', 'border', 'border-border-warm', 'text-on-surface-variant', 'font-medium');
+        });
+        tab.classList.remove('bg-surface-card', 'border', 'border-border-warm', 'text-on-surface-variant', 'font-medium');
+        tab.classList.add('bg-primary', 'text-on-primary', 'shadow-sm', 'font-semibold');
+
+        const filter = tab.getAttribute('data-filter');
+        items.forEach(item => {
+          if (filter === 'all' || item.classList.contains(filter)) {
+            item.style.display = 'flex';
+          } else {
+            item.style.display = 'none';
+          }
+        });
+      });
+    });
+
+    // Toggle Pause All interaction
+    const pauseBtn = document.getElementById('btn-pause-all');
+    const pauseIcon = document.getElementById('icon-pause-all');
+    const pauseText = document.getElementById('text-pause-all');
+    let isPaused = false;
+
+    pauseBtn.addEventListener('click', () => {
+      isPaused = !isPaused;
+      if (isPaused) {
+        pauseIcon.textContent = 'play_circle';
+        pauseText.textContent = 'ادامه همه';
+        pauseBtn.classList.add('text-primary');
+      } else {
+        pauseIcon.textContent = 'pause_circle';
+        pauseText.textContent = 'توقف همه';
+        pauseBtn.classList.remove('text-primary');
+      }
+    });
+
+    // Clear completed interaction
+    const clearBtn = document.getElementById('btn-clear-done');
+    clearBtn.addEventListener('click', () => {
+      const doneItems = document.querySelectorAll('.queue-item.completed');
+      doneItems.forEach(el => {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(-6px)';
+        setTimeout(() => {
+          el.style.display = 'none';
+        }, 200);
+      });
+    });
+  </script>
+
+
+</body></html>
+
+<!-- LexiFlow2 Desktop Privacy & AI Consent -->
+<!DOCTYPE html>
+
+<html dir="rtl" lang="fa"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_blank" name="shell-type"/><title>LexiFlow2</title><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;family=Vazirmatn:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{"colors":{"secondary":"#815529","error-container":"#ffdad6","on-background":"#1c1c17","on-tertiary-fixed":"#360f00","outline":"#81756d","tertiary-fixed-dim":"#ffb597","surface-container-low":"#f7f3eb","on-tertiary":"#ffffff","surface-container-lowest":"#ffffff","background":"#fdf9f1","surface":"#fdf9f1","on-primary-container":"#e0b9a1","on-secondary-fixed-variant":"#663d14","tertiary-fixed":"#ffdbcd","on-primary-fixed-variant":"#5c412e","on-tertiary-fixed-variant":"#71361c","on-tertiary-container":"#ffad8c","surface-bright":"#fdf9f1","on-surface":"#1c1c17","surface-container":"#f1ede6","surface-dim":"#dddad2","on-secondary-container":"#794e23","on-primary":"#ffffff","surface-container-highest":"#e6e2da","primary-fixed":"#ffdcc6","outline-variant":"#d3c3bb","inverse-surface":"#31302b","tertiary-container":"#7b3e23","on-secondary-fixed":"#2d1600","on-primary-fixed":"#2b1707","on-error":"#ffffff","secondary-fixed-dim":"#f6bb86","surface-variant":"#e6e2da","primary-container":"#654936","on-error-container":"#93000a","primary-fixed-dim":"#e6bfa6","secondary-fixed":"#ffdcc0","surface-container-high":"#ece8e0","error":"#ba1a1a","tertiary":"#5e280f","surface-tint":"#765844","inverse-on-surface":"#f4f0e8","primary":"#4c3321","on-secondary":"#ffffff","inverse-primary":"#e6bfa6","secondary-container":"#ffc38e","on-surface-variant":"#4f453e"},"borderRadius":{"DEFAULT":"0.25rem","lg":"0.5rem","xl":"0.75rem","full":"9999px"},"spacing":{"space-xl":"2rem","gutter":"1rem","space-sm":"0.5rem","space-lg":"1.5rem","space-xs":"0.25rem","margin":"1.5rem","space-md":"1rem"},"fontFamily":{"headline-sm":["Vazirmatn"],"headline-lg":["Vazirmatn"],"headline-lg-mobile":["Vazirmatn"],"body-lg":["Vazirmatn"],"headline-md":["Vazirmatn"],"ipa-mono":["JetBrains Mono"],"label-sm":["Vazirmatn"],"body-md":["Vazirmatn"],"body-en":["Inter"],"title-md":["Vazirmatn"],"label-md":["Vazirmatn"]},"fontSize":{"headline-sm":["20px",{"lineHeight":"28px","fontWeight":"600"}],"headline-lg":["36px",{"lineHeight":"48px","fontWeight":"700"}],"headline-lg-mobile":["28px",{"lineHeight":"38px","fontWeight":"700"}],"body-lg":["16px",{"lineHeight":"28px","fontWeight":"400"}],"headline-md":["24px",{"lineHeight":"34px","fontWeight":"600"}],"ipa-mono":["14px",{"lineHeight":"22px","fontWeight":"400"}],"label-sm":["11px",{"lineHeight":"16px","fontWeight":"500"}],"body-md":["14px",{"lineHeight":"24px","fontWeight":"400"}],"body-en":["16px",{"lineHeight":"26px","fontWeight":"400"}],"title-md":["18px",{"lineHeight":"26px","fontWeight":"500"}],"label-md":["13px",{"lineHeight":"18px","fontWeight":"500"}]}}}}</script></head><body class="bg-background font-body-md text-body-md text-on-surface min-h-screen flex flex-col justify-center items-center px-margin py-space-xl"><div class="w-full max-w-md bg-surface-container-lowest rounded-xl p-space-xl shadow-[0_4px_16px_rgba(73,51,38,0.06)]"><header class="flex items-center justify-center gap-space-sm mb-space-xl"><div class="w-9 h-9 rounded-lg bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[20px]">menu_book</span></div><span class="font-headline-sm text-headline-sm text-primary" dir="ltr">LexiFlow2</span></header><main class="w-full"><div class="flex flex-col w-full gap-space-lg">
+<!-- Intro & Visual Data Flow Summary -->
+<section class="flex flex-col gap-space-sm">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-secondary bg-secondary-fixed px-space-sm py-space-xs rounded-full">
+        حریم خصوصی و شفافیت
+      </span>
+<span class="font-ipa-mono text-ipa-mono text-on-surface-variant" dir="ltr">v2.4 · FSRS-6</span>
+</div>
+<h1 class="font-headline-md text-headline-md text-on-surface">
+      کنترل کامل داده‌ها و هوش مصنوعی
+    </h1>
+<p class="font-body-md text-body-md text-on-surface-variant">
+      در <span class="font-body-en text-body-en text-primary font-medium" dir="ltr">LexiFlow2</span>، یادگیری شما در آرامش و امنیت کامل انجام می‌شود. هیچ فایل صوتی یا تصویری بدون اجازه شما از دستگاهتان خارج نمی‌شود.
+    </p>
+</section>
+<!-- Visual Architecture Diagram (Inline SVG) -->
+<div class="bg-surface-container-low rounded-xl p-space-md flex items-center justify-between gap-space-sm shadow-sm">
+<div class="flex flex-col items-center gap-space-xs text-center flex-1">
+<div class="w-10 h-10 rounded-lg bg-primary-fixed flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[20px]">devices</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface">دستگاه شما</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">فایل‌های صوتی و تصویری</span>
+</div>
+<div class="flex flex-col items-center gap-space-xs px-space-xs">
+<svg aria-hidden="true" class="w-16 h-6 text-primary" fill="none" viewbox="0 0 64 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M4 12H58" stroke="currentColor" stroke-dasharray="3 3" stroke-linecap="round" stroke-width="1.5"></path>
+<circle cx="32" cy="12" fill="currentColor" fill-opacity="0.12" r="9"></circle>
+<path d="M29 12L31 14L35 10" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path>
+</svg>
+<span class="font-label-sm text-label-sm text-primary">فقط متن با اجازه شما</span>
+</div>
+<div class="flex flex-col items-center gap-space-xs text-center flex-1">
+<div class="w-10 h-10 rounded-lg bg-secondary-fixed flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined text-[20px]">auto_awesome</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface">ابر و هوش مصنوعی</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">واژگان و مرور</span>
+</div>
+</div>
+<!-- 3 Core Privacy Pillars -->
+<section class="flex flex-col gap-space-sm">
+<!-- 1. Local Data -->
+<div class="bg-surface-container-low rounded-xl p-space-md flex items-start gap-space-md">
+<div class="w-9 h-9 rounded-lg bg-surface-container-high flex items-center justify-center text-primary shrink-0 mt-space-xs">
+<span class="material-symbols-outlined text-[20px]">hard_drive</span>
+</div>
+<div class="flex flex-col gap-space-xs min-w-0">
+<div class="flex items-center gap-space-sm flex-wrap">
+<h2 class="font-title-md text-title-md text-on-surface">داده‌های محلی روی دستگاه</h2>
+<span class="font-label-sm text-label-sm bg-surface-container-highest text-on-surface-variant px-space-sm py-0.5 rounded-full">همیشه محلی</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant">
+          فایل‌های صوتی و تصویری محلی و داده‌های حالت مهمان فقط روی دستگاه شما نگهداری می‌شوند و هرگز بدون اجازه شما آپلود نمی‌شوند.
+        </p>
+</div>
+</div>
+<!-- 2. Cloud Sync -->
+<div class="bg-surface-container-low rounded-xl p-space-md flex items-start gap-space-md">
+<div class="w-9 h-9 rounded-lg bg-surface-container-high flex items-center justify-center text-secondary shrink-0 mt-space-xs">
+<span class="material-symbols-outlined text-[20px]">cloud_sync</span>
+</div>
+<div class="flex flex-col gap-space-xs min-w-0">
+<div class="flex items-center gap-space-sm flex-wrap">
+<h2 class="font-title-md text-title-md text-on-surface">همگام‌سازی ابری</h2>
+<span class="font-label-sm text-label-sm bg-secondary-fixed text-on-secondary-fixed px-space-sm py-0.5 rounded-full">دارندگان حساب</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant">
+          برای کاربران دارای حساب کاربری، واژگان ذخیره‌شده، دسته‌ها و آمار مرور <span class="font-ipa-mono text-ipa-mono text-primary" dir="ltr">FSRS-6</span> بین دستگاه‌های شما همگام‌سازی می‌شود.
+        </p>
+</div>
+</div>
+<!-- 3. AI Text Processing -->
+<div class="bg-surface-container-low rounded-xl p-space-md flex items-start gap-space-md">
+<div class="w-9 h-9 rounded-lg bg-surface-container-high flex items-center justify-center text-tertiary shrink-0 mt-space-xs">
+<span class="material-symbols-outlined text-[20px]">psychology</span>
+</div>
+<div class="flex flex-col gap-space-xs min-w-0">
+<div class="flex items-center gap-space-sm flex-wrap">
+<h2 class="font-title-md text-title-md text-on-surface">پردازش متنی هوش مصنوعی</h2>
+<span class="font-label-sm text-label-sm bg-tertiary-fixed text-on-tertiary-fixed px-space-sm py-0.5 rounded-full">فقط متن رونوشت</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant">
+          فقط متن رونوشت (<span class="font-body-en text-body-en text-on-surface" dir="ltr">Transcript</span>) با رضایت صریح شما برای استخراج واژگان ارسال می‌شود؛ فایل‌های صوتی و تصویری هرگز ارسال نمی‌شوند.
+        </p>
+</div>
+</div>
+</section>
+<!-- 4. Explicit Consent Toggles -->
+<section class="bg-surface-container rounded-xl p-space-md flex flex-col gap-space-md">
+<div class="flex items-center justify-between">
+<h2 class="font-headline-sm text-headline-sm text-on-surface">تنظیمات رضایت صریح</h2>
+<span class="font-label-sm text-label-sm text-on-surface-variant">قابل تغییر در هر زمان</span>
+</div>
+<!-- Toggle 1: AI Text Processing -->
+<label class="flex items-center justify-between gap-space-md cursor-pointer select-none bg-surface-container-lowest p-space-md rounded-lg shadow-sm">
+<div class="flex flex-col gap-space-xs min-w-0">
+<span class="font-label-md text-label-md text-on-surface">اجازه پردازش متن توسط هوش مصنوعی</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">ارسال متن رونوشت برای استخراج خودکار واژگان جدید</span>
+</div>
+<div class="relative inline-flex items-center shrink-0">
+<input checked="" class="sr-only peer" id="toggle-ai" type="checkbox"/>
+<div class="w-11 h-6 bg-surface-dim rounded-full peer peer-checked:bg-primary transition-colors duration-200"></div>
+<div class="absolute right-0.5 top-0.5 w-5 h-5 bg-surface-container-lowest rounded-full shadow-sm transition-transform duration-200 peer-checked:-translate-x-5"></div>
+</div>
+</label>
+<!-- Toggle 2: Cloud Sync -->
+<label class="flex items-center justify-between gap-space-md cursor-pointer select-none bg-surface-container-lowest p-space-md rounded-lg shadow-sm">
+<div class="flex flex-col gap-space-xs min-w-0">
+<span class="font-label-md text-label-md text-on-surface">همگام‌سازی ابری واژگان و آمار مرور</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">پشتیبان‌گیری امن از دسته‌ها و پیشرفت FSRS-6</span>
+</div>
+<div class="relative inline-flex items-center shrink-0">
+<input checked="" class="sr-only peer" id="toggle-sync" type="checkbox"/>
+<div class="w-11 h-6 bg-surface-dim rounded-full peer peer-checked:bg-primary transition-colors duration-200"></div>
+<div class="absolute right-0.5 top-0.5 w-5 h-5 bg-surface-container-lowest rounded-full shadow-sm transition-transform duration-200 peer-checked:-translate-x-5"></div>
+</div>
+</label>
+</section>
+<!-- Data Management & Deletion -->
+<section class="flex flex-col gap-space-sm">
+<div class="flex items-center justify-between bg-surface-container-low rounded-xl p-space-md gap-space-md">
+<div class="flex flex-col gap-space-xs min-w-0">
+<span class="font-label-md text-label-md text-on-surface">مدیریت و حذف داده‌ها</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">پاک‌سازی کامل حافظه محلی یا درخواست حذف حساب</span>
+</div>
+<button class="px-space-md py-space-sm rounded-lg bg-error-container text-on-error-container font-label-md text-label-md hover:opacity-90 transition-opacity shrink-0 flex items-center gap-space-xs" id="btn-delete-data" type="button">
+<span class="material-symbols-outlined text-[18px]">delete_outline</span>
+<span>پاک‌سازی داده‌ها</span>
+</button>
+</div>
+<div class="hidden bg-secondary-fixed text-on-secondary-fixed rounded-lg p-space-sm font-label-sm text-label-sm flex items-center justify-between" id="delete-feedback">
+<span>درخواست پاک‌سازی داده‌های محلی ثبت شد.</span>
+<button class="underline font-label-md text-label-md" id="btn-undo-delete" type="button">بازگردانی</button>
+</div>
+</section>
+<!-- Primary Action -->
+<div class="flex flex-col gap-space-sm">
+<button class="w-full py-space-md px-space-lg rounded-lg bg-primary text-on-primary font-label-md text-label-md hover:bg-primary-container transition-colors shadow-sm flex items-center justify-center gap-space-sm" id="btn-save-consent" type="button">
+<span>تایید و ذخیره تنظیمات</span>
+<span class="material-symbols-outlined text-[20px]">check_circle</span>
+</button>
+<p class="hidden text-center font-label-sm text-label-sm text-primary" id="save-status">
+      تنظیمات حریم خصوصی شما با موفقیت ذخیره شد.
+    </p>
+</div>
+</div>
+<script>
+  (function () {
+    const deleteBtn = document.getElementById('btn-delete-data');
+    const deleteFeedback = document.getElementById('delete-feedback');
+    const undoBtn = document.getElementById('btn-undo-delete');
+    const saveBtn = document.getElementById('btn-save-consent');
+    const saveStatus = document.getElementById('save-status');
+
+    if (deleteBtn && deleteFeedback) {
+      deleteBtn.addEventListener('click', () => {
+        deleteFeedback.classList.remove('hidden');
+      });
+    }
+
+    if (undoBtn && deleteFeedback) {
+      undoBtn.addEventListener('click', () => {
+        deleteFeedback.classList.add('hidden');
+      });
+    }
+
+    if (saveBtn && saveStatus) {
+      saveBtn.addEventListener('click', () => {
+        saveStatus.classList.remove('hidden');
+        setTimeout(() => {
+          saveStatus.classList.add('hidden');
+        }, 3000);
+      });
+    }
+  })();
+</script></main></div></body></html>
+
+<!-- LexiFlow Desktop Processing Queue -->
+<!DOCTYPE html>
+
+<html dir="rtl" lang="fa"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="web_dashboard" name="shell-type"/>
+<title>LexiFlow2 — صف پردازش متنی</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;family=Vazirmatn:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+    @layer base {
+      html, body { margin: 0; padding: 0; }
+      body { overscroll-behavior: none; }
+      main > :first-child { margin-top: 0 !important; }
+      main > :last-child { margin-bottom: 0 !important; }
+    }
+    ::-webkit-scrollbar { display: none; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+  </style>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "background": "#F8F4EC",
+            "surface": "#F8F4EC",
+            "surface-bright": "#FFFCF6",
+            "surface-container-lowest": "#FFFCF6",
+            "surface-container-low": "#F3EDE2",
+            "surface-container": "#EDE5D8",
+            "surface-container-high": "#E6DDD0",
+            "surface-container-highest": "#DFD5C6",
+            "primary": "#654936",
+            "primary-container": "#493326",
+            "on-primary": "#FFFFFF",
+            "primary-fixed": "#EFE4D6",
+            "on-primary-fixed": "#493326",
+            "secondary": "#815529",
+            "secondary-container": "#F2E4D4",
+            "on-secondary-container": "#5C412E",
+            "secondary-fixed": "#EFE4D6",
+            "on-secondary-fixed": "#493326",
+            "tertiary": "#4E6B50",
+            "tertiary-fixed": "#E2ECE3",
+            "on-tertiary-fixed": "#263D28",
+            "on-surface": "#493326",
+            "on-background": "#493326",
+            "on-surface-variant": "#756051",
+            "outline": "#9A8778",
+            "outline-variant": "#E5D9C8",
+            "error": "#BA1A1A",
+            "error-container": "#FCE4E0",
+            "on-error": "#FFFFFF",
+            "on-error-container": "#93000A"
+          },
+          fontFamily: {
+            sans: ["Vazirmatn", "Inter", "sans-serif"],
+            en: ["Inter", "sans-serif"],
+            mono: ["JetBrains Mono", "monospace"]
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-background font-sans text-on-surface antialiased">
+<!-- Sidebar Navigation (RTL Right) -->
+<aside class="fixed right-0 top-0 h-full w-72 bg-surface-container-lowest border-l border-outline-variant z-50 flex flex-col justify-between">
+<div class="flex flex-col flex-1 overflow-y-auto">
+<div class="p-6 flex items-center gap-3 border-b border-outline-variant/60">
+<div class="w-10 h-10 rounded-xl bg-primary flex items-center justify-center text-on-primary shadow-sm shrink-0">
+<span class="material-symbols-outlined text-[22px]">auto_stories</span>
+</div>
+<div class="flex flex-col">
+<span class="font-en text-lg font-bold text-primary leading-none tracking-tight">LexiFlow2</span>
+<span class="text-xs text-on-surface-variant font-medium mt-1">استودیو هوشمند واژگان</span>
+</div>
+</div>
+<nav class="px-4 flex flex-col gap-1 mt-4">
+<a class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-medium text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-all" href="#">
+<span class="material-symbols-outlined text-[20px]">dashboard</span>
+<span>داشبورد</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-medium text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-all" href="#">
+<span class="material-symbols-outlined text-[20px]">add_circle</span>
+<span>افزودن محتوا</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-medium text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-all" href="#">
+<span class="material-symbols-outlined text-[20px]">library_books</span>
+<span>کتابخانه من</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-medium text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-all" href="#">
+<span class="material-symbols-outlined text-[20px]">style</span>
+<span>فلش‌کارت‌ها</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-medium text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-all" href="#">
+<span class="material-symbols-outlined text-[20px]">school</span>
+<span>مرور و تمرین</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-medium text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-all" href="#">
+<span class="material-symbols-outlined text-[20px]">analytics</span>
+<span>پیشرفت و تحلیل</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-bold bg-primary text-on-primary shadow-sm transition-all" href="#">
+<span class="material-symbols-outlined text-[20px]">fact_check</span>
+<span>صف پردازش متنی</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-medium text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-all" href="#">
+<span class="material-symbols-outlined text-[20px]">settings</span>
+<span>تنظیمات</span>
+</a>
+</nav>
+</div>
+<!-- Streak & Daily Goal Card -->
+<div class="p-4 flex flex-col gap-3 bg-surface-container-low mx-4 mb-4 rounded-xl border border-outline-variant">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-secondary text-[20px]">local_fire_department</span>
+<span class="text-sm font-semibold text-on-surface"><span class="font-mono tabular-nums">14</span> روز پیوسته</span>
+</div>
+<span class="text-[11px] px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-bold">۵٪ برتر</span>
+</div>
+<div class="flex flex-col gap-1.5">
+<div class="flex items-center justify-between text-xs">
+<span class="text-on-surface-variant">هدف روزانه</span>
+<span class="font-bold text-primary font-mono tabular-nums">42/50</span>
+</div>
+<div class="w-full h-2 rounded-full bg-surface-container-highest overflow-hidden">
+<div class="h-full rounded-full bg-primary" style="width: 84%;"></div>
+</div>
+</div>
+<div class="flex items-center justify-between pt-2 border-t border-outline-variant">
+<span class="text-xs text-on-surface-variant">زبان رابط</span>
+<button class="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-surface-container-lowest border border-outline-variant text-xs hover:bg-surface-container transition-colors" type="button">
+<span class="font-bold text-primary">فارسی</span>
+<span class="text-outline">/</span>
+<span class="font-en text-on-surface-variant font-medium">EN</span>
+</button>
+</div>
+</div>
+</aside>
+<!-- Main Layout Container -->
+<div class="pr-72">
+<!-- Top Header -->
+<header class="fixed top-0 left-0 right-72 h-16 bg-surface/90 backdrop-blur-md border-b border-outline-variant z-40 flex items-center justify-between px-6">
+<div class="flex items-center gap-4 flex-1 max-w-xl">
+<div class="relative w-full">
+<span class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 text-outline text-[20px]">search</span>
+<input class="w-full pr-10 pl-4 py-2 rounded-xl bg-surface-container-lowest border border-outline-variant text-on-surface text-sm placeholder:text-outline focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all" placeholder="جستجوی واژگان، دسته‌ها یا کارهای متنی..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-3">
+<button class="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-primary text-on-primary text-sm font-semibold shadow-sm hover:bg-primary-container transition-all" type="button">
+<span class="material-symbols-outlined text-[18px]">add</span>
+<span>افزودن محتوا</span>
+</button>
+<button aria-label="اعلان‌ها" class="relative p-2 rounded-xl bg-surface-container-lowest border border-outline-variant text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low transition-colors" type="button">
+<span class="material-symbols-outlined text-[20px]">notifications</span>
+<span class="absolute top-1.5 left-1.5 w-2 h-2 rounded-full bg-error ring-2 ring-surface-container-lowest"></span>
+</button>
+<div class="w-9 h-9 rounded-full bg-primary flex items-center justify-center text-on-primary">
+<span class="material-symbols-outlined text-[18px]">person</span>
+</div>
+</div>
+</header>
+<!-- Main Workspace -->
+<main class="relative pt-16 w-full min-h-screen bg-background">
+<div class="flex flex-col w-full">
+<!-- Top Banner -->
+<section class="px-8 py-6 bg-surface-container-low border-b border-outline-variant flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+<div class="flex flex-col">
+<div class="flex items-center gap-3 flex-wrap">
+<h1 class="text-2xl font-bold text-on-surface tracking-tight">صف پردازش متنی</h1>
+<span class="font-en text-sm font-medium text-on-surface-variant">Text Processing Queue</span>
+<span class="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-surface-container-lowest border border-outline-variant text-xs text-on-surface-variant">
+<span class="w-2 h-2 rounded-full bg-tertiary"></span>
+                موتور پردازش متن فعال
+              </span>
+</div>
+<p class="text-sm text-on-surface-variant mt-1.5 max-w-3xl">
+              مدیریت و پایش مراحل پردازش متنی شامل اعتبارسنجی متن، استخراج واژگان، غنی‌سازی واژگان و تولید مثال‌های کاربردی.
+            </p>
+</div>
+<div class="flex items-center gap-2 flex-wrap self-stretch md:self-auto justify-end">
+<button class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-surface-container-lowest border border-outline-variant text-on-surface text-xs font-semibold hover:bg-surface-container transition-all" type="button">
+<span class="material-symbols-outlined text-[18px]">pause_circle</span>
+<span>توقف همه</span>
+</button>
+<button class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-surface-container-lowest border border-outline-variant text-on-surface text-xs font-semibold hover:bg-surface-container transition-all" type="button">
+<span class="material-symbols-outlined text-[18px]">play_circle</span>
+<span>ادامه همه</span>
+</button>
+<button class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-surface-container-lowest border border-outline-variant text-on-surface-variant hover:text-error hover:bg-error-container/40 text-xs font-semibold transition-all" type="button">
+<span class="material-symbols-outlined text-[18px]">delete_sweep</span>
+<span>پاک‌سازی تکمیل‌شده‌ها</span>
+</button>
+<button class="p-2 rounded-xl bg-primary text-on-primary shadow-sm hover:bg-primary-container transition-all flex items-center justify-center" title="به‌روزرسانی" type="button">
+<span class="material-symbols-outlined text-[18px]">refresh</span>
+</button>
+</div>
+</section>
+<div class="px-8 py-6 flex flex-col gap-6">
+<!-- Summary Cards -->
+<section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+<div class="p-5 rounded-2xl bg-surface-container-lowest border border-outline-variant flex flex-col justify-between">
+<div class="flex items-center justify-between">
+<span class="text-xs font-semibold text-on-surface-variant">کل کارهای صف</span>
+<div class="w-8 h-8 rounded-lg bg-surface-container flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[20px]">list_alt</span>
+</div>
+</div>
+<div class="mt-4">
+<div class="flex items-baseline gap-2">
+<span class="font-mono tabular-nums text-3xl font-bold text-on-surface leading-none">6</span>
+<span class="text-sm text-on-surface-variant font-medium">کار متنی</span>
+</div>
+<span class="text-xs text-on-surface-variant mt-2 block">اعتبارسنجی، استخراج، غنی‌سازی و مثال</span>
+</div>
+</div>
+<div class="p-5 rounded-2xl bg-surface-container-lowest border border-outline-variant flex flex-col justify-between">
+<div class="flex items-center justify-between">
+<span class="text-xs font-semibold text-on-surface-variant">در حال پردازش متنی</span>
+<div class="w-8 h-8 rounded-lg bg-primary-fixed flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[20px]">sync</span>
+</div>
+</div>
+<div class="mt-4">
+<div class="flex items-baseline gap-2">
+<span class="font-mono tabular-nums text-3xl font-bold text-primary leading-none">2</span>
+<span class="text-sm text-primary font-medium">فعال</span>
+</div>
+<span class="text-xs text-on-surface-variant mt-2 block">تحلیل متنی و ساختار واژگان</span>
+</div>
+</div>
+<div class="p-5 rounded-2xl bg-surface-container-lowest border border-outline-variant flex flex-col justify-between">
+<div class="flex items-center justify-between">
+<span class="text-xs font-semibold text-on-surface-variant">تکمیل‌شده</span>
+<div class="w-8 h-8 rounded-lg bg-tertiary-fixed flex items-center justify-center text-tertiary">
+<span class="material-symbols-outlined text-[20px]">check_circle</span>
+</div>
+</div>
+<div class="mt-4">
+<div class="flex items-baseline gap-2">
+<span class="font-mono tabular-nums text-3xl font-bold text-tertiary leading-none">2</span>
+<span class="text-sm text-on-surface font-medium">آماده مرور</span>
+</div>
+<span class="text-xs text-tertiary mt-2 block font-medium">واژگان و مثال‌ها با موفقیت ذخیره شد</span>
+</div>
+</div>
+<div class="p-5 rounded-2xl bg-surface-container-lowest border border-outline-variant flex flex-col justify-between">
+<div class="flex items-center justify-between">
+<span class="text-xs font-semibold text-on-surface-variant">دارای خطا</span>
+<div class="w-8 h-8 rounded-lg bg-error-container flex items-center justify-center text-error">
+<span class="material-symbols-outlined text-[20px]">warning</span>
+</div>
+</div>
+<div class="mt-4">
+<div class="flex items-baseline gap-2">
+<span class="font-mono tabular-nums text-3xl font-bold text-error leading-none">1</span>
+<span class="text-sm text-error font-medium">نیازمند بررسی</span>
+</div>
+<span class="text-xs text-on-surface-variant mt-2 block">خطا در اعتبارسنجی ساختار متن</span>
+</div>
+</div>
+</section>
+<!-- Filter & Control Section -->
+<section class="flex flex-col gap-3 bg-surface-container-lowest p-4 rounded-2xl border border-outline-variant">
+<div class="flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-3">
+<!-- Status Tabs -->
+<div class="flex items-center gap-1.5 overflow-x-auto pb-1 lg:pb-0">
+<button class="px-3.5 py-2 rounded-xl bg-primary text-on-primary text-xs font-semibold whitespace-nowrap flex items-center gap-1.5" type="button">
+<span>همه کارها</span>
+<span class="px-1.5 py-0.5 rounded-full bg-white/20 text-on-primary font-mono tabular-nums font-bold">6</span>
+</button>
+<button class="px-3.5 py-2 rounded-xl bg-surface-container-low text-on-surface text-xs font-semibold hover:bg-surface-container whitespace-nowrap flex items-center gap-1.5 transition-colors" type="button">
+<span>در صف</span>
+<span class="px-1.5 py-0.5 rounded-full bg-surface-container-high text-on-surface-variant font-mono tabular-nums font-bold">1</span>
+</button>
+<button class="px-3.5 py-2 rounded-xl bg-surface-container-low text-on-surface text-xs font-semibold hover:bg-surface-container whitespace-nowrap flex items-center gap-1.5 transition-colors" type="button">
+<span>در حال پردازش متنی</span>
+<span class="px-1.5 py-0.5 rounded-full bg-primary-fixed text-on-primary-fixed font-mono tabular-nums font-bold">2</span>
+</button>
+<button class="px-3.5 py-2 rounded-xl bg-surface-container-low text-on-surface text-xs font-semibold hover:bg-surface-container whitespace-nowrap flex items-center gap-1.5 transition-colors" type="button">
+<span>تکمیل‌شده</span>
+<span class="px-1.5 py-0.5 rounded-full bg-tertiary-fixed text-on-tertiary-fixed font-mono tabular-nums font-bold">2</span>
+</button>
+<button class="px-3.5 py-2 rounded-xl bg-surface-container-low text-on-surface text-xs font-semibold hover:bg-surface-container whitespace-nowrap flex items-center gap-1.5 transition-colors" type="button">
+<span>خطا</span>
+<span class="px-1.5 py-0.5 rounded-full bg-error-container text-error font-mono tabular-nums font-bold">1</span>
+</button>
+</div>
+<!-- Quick Batch Action -->
+<div class="flex items-center gap-2 justify-end">
+<button class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-surface-container-high text-on-surface text-xs font-semibold hover:bg-surface-container transition-all" type="button">
+<span class="material-symbols-outlined text-[16px]">replay</span>
+<span>تلاش مجدد خطاها (<span class="font-mono tabular-nums">1</span>)</span>
+</button>
+</div>
+</div>
+<!-- Search & Filters -->
+<div class="flex flex-col md:flex-row items-center gap-3 pt-1">
+<div class="relative flex-1 w-full">
+<span class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 text-outline text-[18px]">search</span>
+<input class="w-full pr-9 pl-4 py-2 rounded-xl bg-surface-container-low border border-outline-variant text-on-surface text-sm placeholder:text-outline focus:outline-none focus:bg-surface-container-lowest focus:ring-2 focus:ring-primary/20 transition-all" placeholder="جستجو بر اساس نام فایل، منبع یا نوع پردازش..." type="text"/>
+</div>
+<div class="flex items-center gap-2 w-full md:w-auto">
+<select class="w-full md:w-48 px-3 py-2 rounded-xl bg-surface-container-low border border-outline-variant text-on-surface text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-primary/20 cursor-pointer">
+<option>همه منابع (Source)</option>
+<option>TED Talk</option>
+<option>YouTube</option>
+<option>Local SRT</option>
+</select>
+<select class="w-full md:w-52 px-3 py-2 rounded-xl bg-surface-container-low border border-outline-variant text-on-surface text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-primary/20 cursor-pointer">
+<option>همه نوع‌های پردازش</option>
+<option>اعتبارسنجی متن</option>
+<option>استخراج واژگان</option>
+<option>غنی‌سازی واژگان</option>
+<option>تولید مثال</option>
+</select>
+</div>
+</div>
+</section>
+<!-- Text-Processing Queue Table -->
+<section class="rounded-2xl bg-surface-container-lowest border border-outline-variant overflow-hidden flex flex-col">
+<!-- Table Header -->
+<div class="hidden lg:grid grid-cols-12 px-6 py-3 bg-surface-container-low border-b border-outline-variant text-on-surface-variant text-xs font-semibold">
+<div class="col-span-3">نام کار و منبع</div>
+<div class="col-span-2">نوع پردازش</div>
+<div class="col-span-2">وضعیت</div>
+<div class="col-span-1">زمان ایجاد</div>
+<div class="col-span-2">جزئیات / خطا</div>
+<div class="col-span-2 text-left">عملیات</div>
+</div>
+<!-- Row 1: اعتبارسنجی متن (در حال پردازش متنی) -->
+<div class="grid grid-cols-1 lg:grid-cols-12 items-center px-6 py-4 gap-3 border-b border-outline-variant/60 hover:bg-surface-container-low/40 transition-colors">
+<div class="col-span-1 lg:col-span-3 flex items-center gap-3 min-w-0">
+<div class="w-9 h-9 rounded-xl bg-primary-fixed flex items-center justify-center text-primary shrink-0">
+<span class="material-symbols-outlined text-[20px]">fact_check</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-en text-sm font-semibold text-on-surface truncate" dir="ltr" title="TED_Talk_Power_of_Introverts.srt">TED_Talk_Power_of_Introverts.srt</span>
+<span class="font-en text-xs text-on-surface-variant mt-0.5">Source: TED Talk</span>
+</div>
+</div>
+<div class="col-span-1 lg:col-span-2 flex flex-col">
+<span class="text-sm font-semibold text-on-surface">اعتبارسنجی متن</span>
+<span class="font-en text-[11px] text-on-surface-variant">Transcript validation</span>
+</div>
+<div class="col-span-1 lg:col-span-2 flex items-center">
+<span class="px-2.5 py-1 rounded-full bg-primary-fixed text-on-primary-fixed text-xs font-semibold inline-flex items-center gap-1.5">
+<span class="w-1.5 h-1.5 rounded-full bg-primary animate-pulse"></span>
+                  در حال پردازش متنی
+                </span>
+</div>
+<div class="col-span-1 text-xs font-mono tabular-nums text-on-surface-variant">14:22</div>
+<div class="col-span-1 lg:col-span-2 text-xs text-on-surface-variant">
+                بررسی ساختار زیرنویس و کدگذاری UTF-8
+              </div>
+<div class="col-span-1 lg:col-span-2 flex items-center justify-end gap-1.5">
+<button class="p-2 rounded-xl bg-surface-container text-on-surface-variant hover:text-error hover:bg-error-container transition-colors" title="لغو کار" type="button">
+<span class="material-symbols-outlined text-[18px]">close</span>
+</button>
+</div>
+</div>
+<!-- Row 2: استخراج واژگان (در حال پردازش متنی) -->
+<div class="grid grid-cols-1 lg:grid-cols-12 items-center px-6 py-4 gap-3 border-b border-outline-variant/60 hover:bg-surface-container-low/40 transition-colors">
+<div class="col-span-1 lg:col-span-3 flex items-center gap-3 min-w-0">
+<div class="w-9 h-9 rounded-xl bg-primary-fixed flex items-center justify-center text-primary shrink-0">
+<span class="material-symbols-outlined text-[20px]">psychology</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-en text-sm font-semibold text-on-surface truncate" dir="ltr" title="Lex_Fridman_410_Transcript.txt">Lex_Fridman_410_Transcript.txt</span>
+<span class="font-en text-xs text-on-surface-variant mt-0.5">Source: YouTube</span>
+</div>
+</div>
+<div class="col-span-1 lg:col-span-2 flex flex-col">
+<span class="text-sm font-semibold text-on-surface">استخراج واژگان</span>
+<span class="font-en text-[11px] text-on-surface-variant">Vocabulary extraction</span>
+</div>
+<div class="col-span-1 lg:col-span-2 flex items-center">
+<span class="px-2.5 py-1 rounded-full bg-primary-fixed text-on-primary-fixed text-xs font-semibold inline-flex items-center gap-1.5">
+<span class="w-1.5 h-1.5 rounded-full bg-primary animate-pulse"></span>
+                  در حال پردازش متنی
+                </span>
+</div>
+<div class="col-span-1 text-xs font-mono tabular-nums text-on-surface-variant">14:18</div>
+<div class="col-span-1 lg:col-span-2 text-xs text-on-surface-variant">
+                شناسایی واژگان کلیدی و اصطلاحات سطح B2-C2
+              </div>
+<div class="col-span-1 lg:col-span-2 flex items-center justify-end gap-1.5">
+<button class="p-2 rounded-xl bg-surface-container text-on-surface-variant hover:text-error hover:bg-error-container transition-colors" title="لغو کار" type="button">
+<span class="material-symbols-outlined text-[18px]">close</span>
+</button>
+</div>
+</div>
+<!-- Row 3: غنی‌سازی واژگان (در صف) -->
+<div class="grid grid-cols-1 lg:grid-cols-12 items-center px-6 py-4 gap-3 border-b border-outline-variant/60 hover:bg-surface-container-low/40 transition-colors">
+<div class="col-span-1 lg:col-span-3 flex items-center gap-3 min-w-0">
+<div class="w-9 h-9 rounded-xl bg-surface-container-high flex items-center justify-center text-secondary shrink-0">
+<span class="material-symbols-outlined text-[20px]">auto_awesome</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-en text-sm font-semibold text-on-surface truncate" dir="ltr" title="Huberman_Sleep_Notes.srt">Huberman_Sleep_Notes.srt</span>
+<span class="font-en text-xs text-on-surface-variant mt-0.5">Source: Local SRT</span>
+</div>
+</div>
+<div class="col-span-1 lg:col-span-2 flex flex-col">
+<span class="text-sm font-semibold text-on-surface">غنی‌سازی واژگان</span>
+<span class="font-en text-[11px] text-on-surface-variant">Vocabulary enrichment</span>
+</div>
+<div class="col-span-1 lg:col-span-2 flex items-center">
+<span class="px-2.5 py-1 rounded-full bg-surface-container text-on-surface-variant text-xs font-semibold inline-flex items-center gap-1.5">
+<span class="w-1.5 h-1.5 rounded-full bg-outline"></span>
+                  در صف
+                </span>
+</div>
+<div class="col-span-1 text-xs font-mono tabular-nums text-on-surface-variant">14:25</div>
+<div class="col-span-1 lg:col-span-2 text-xs text-on-surface-variant">
+                در انتظار نوبت برای افزودن فونتیک و هم‌نشینی‌ها
+              </div>
+<div class="col-span-1 lg:col-span-2 flex items-center justify-end gap-1.5">
+<button class="p-2 rounded-xl bg-surface-container text-on-surface-variant hover:text-error hover:bg-error-container transition-colors" title="حذف از صف" type="button">
+<span class="material-symbols-outlined text-[18px]">delete</span>
+</button>
+</div>
+</div>
+<!-- Row 4: تولید مثال (تکمیل‌شده) -->
+<div class="grid grid-cols-1 lg:grid-cols-12 items-center px-6 py-4 gap-3 border-b border-outline-variant/60 hover:bg-surface-container-low/40 transition-colors">
+<div class="col-span-1 lg:col-span-3 flex items-center gap-3 min-w-0">
+<div class="w-9 h-9 rounded-xl bg-tertiary-fixed flex items-center justify-center text-tertiary shrink-0">
+<span class="material-symbols-outlined text-[20px]">edit_note</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-en text-sm font-semibold text-on-surface truncate" dir="ltr" title="Veritasium_Quantum_Computers.srt">Veritasium_Quantum_Computers.srt</span>
+<span class="font-en text-xs text-on-surface-variant mt-0.5">Source: YouTube</span>
+</div>
+</div>
+<div class="col-span-1 lg:col-span-2 flex flex-col">
+<span class="text-sm font-semibold text-on-surface">تولید مثال</span>
+<span class="font-en text-[11px] text-on-surface-variant">Example generation</span>
+</div>
+<div class="col-span-1 lg:col-span-2 flex items-center">
+<span class="px-2.5 py-1 rounded-full bg-tertiary-fixed text-on-tertiary-fixed text-xs font-semibold">
+                  تکمیل‌شده
+                </span>
+</div>
+<div class="col-span-1 text-xs font-mono tabular-nums text-on-surface-variant">13:50</div>
+<div class="col-span-1 lg:col-span-2 text-xs text-tertiary font-medium">
+                ۳۴ واژه و ۱۱ اصطلاح با مثال‌های متنی آماده شد
+              </div>
+<div class="col-span-1 lg:col-span-2 flex items-center justify-end gap-1.5">
+<button class="px-3 py-1.5 rounded-xl bg-primary text-on-primary text-xs font-semibold hover:bg-primary-container transition-all flex items-center gap-1" type="button">
+<span>مشاهده دسته</span>
+<span class="material-symbols-outlined text-[16px]">arrow_back</span>
+</button>
+</div>
+</div>
+<!-- Row 5: استخراج واژگان (تکمیل‌شده) -->
+<div class="grid grid-cols-1 lg:grid-cols-12 items-center px-6 py-4 gap-3 border-b border-outline-variant/60 hover:bg-surface-container-low/40 transition-colors">
+<div class="col-span-1 lg:col-span-3 flex items-center gap-3 min-w-0">
+<div class="w-9 h-9 rounded-xl bg-tertiary-fixed flex items-center justify-center text-tertiary shrink-0">
+<span class="material-symbols-outlined text-[20px]">psychology</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-en text-sm font-semibold text-on-surface truncate" dir="ltr" title="The_Economist_World_Ahead.txt">The_Economist_World_Ahead.txt</span>
+<span class="font-en text-xs text-on-surface-variant mt-0.5">Source: Local SRT</span>
+</div>
+</div>
+<div class="col-span-1 lg:col-span-2 flex flex-col">
+<span class="text-sm font-semibold text-on-surface">استخراج واژگان</span>
+<span class="font-en text-[11px] text-on-surface-variant">Vocabulary extraction</span>
+</div>
+<div class="col-span-1 lg:col-span-2 flex items-center">
+<span class="px-2.5 py-1 rounded-full bg-tertiary-fixed text-on-tertiary-fixed text-xs font-semibold">
+                  تکمیل‌شده
+                </span>
+</div>
+<div class="col-span-1 text-xs font-mono tabular-nums text-on-surface-variant">12:10</div>
+<div class="col-span-1 lg:col-span-2 text-xs text-tertiary font-medium">
+                ۴۱ اصطلاح سطح C1/C2 استخراج شد
+              </div>
+<div class="col-span-1 lg:col-span-2 flex items-center justify-end gap-1.5">
+<button class="px-3 py-1.5 rounded-xl bg-primary text-on-primary text-xs font-semibold hover:bg-primary-container transition-all flex items-center gap-1" type="button">
+<span>مشاهده دسته</span>
+<span class="material-symbols-outlined text-[16px]">arrow_back</span>
+</button>
+</div>
+</div>
+<!-- Row 6: اعتبارسنجی متن (خطا) -->
+<div class="grid grid-cols-1 lg:grid-cols-12 items-center px-6 py-4 gap-3 bg-error-container/20 hover:bg-error-container/30 transition-colors">
+<div class="col-span-1 lg:col-span-3 flex items-center gap-3 min-w-0">
+<div class="w-9 h-9 rounded-xl bg-error-container flex items-center justify-center text-error shrink-0">
+<span class="material-symbols-outlined text-[20px]">error</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-en text-sm font-semibold text-on-surface truncate" dir="ltr" title="Restricted_Vimeo_Transcript.srt">Restricted_Vimeo_Transcript.srt</span>
+<span class="font-en text-xs text-error mt-0.5">Source: Local SRT</span>
+</div>
+</div>
+<div class="col-span-1 lg:col-span-2 flex flex-col">
+<span class="text-sm font-semibold text-on-surface">اعتبارسنجی متن</span>
+<span class="font-en text-[11px] text-on-surface-variant">Transcript validation</span>
+</div>
+<div class="col-span-1 lg:col-span-2 flex items-center">
+<span class="px-2.5 py-1 rounded-full bg-error-container text-error text-xs font-bold inline-flex items-center gap-1.5">
+<span class="w-1.5 h-1.5 rounded-full bg-error"></span>
+                  خطا
+                </span>
+</div>
+<div class="col-span-1 text-xs font-mono tabular-nums text-on-surface-variant">13:15</div>
+<div class="col-span-1 lg:col-span-2 text-xs text-error font-medium">
+                خطا در ساختار فایل: فرمت زمان‌بندی SRT نامعتبر است (خط ۴۲)
+              </div>
+<div class="col-span-1 lg:col-span-2 flex items-center justify-end gap-1.5">
+<button class="px-3 py-1.5 rounded-xl bg-error text-on-error text-xs font-semibold hover:bg-on-error-container transition-all flex items-center gap-1" type="button">
+<span class="material-symbols-outlined text-[16px]">replay</span>
+<span>تلاش مجدد</span>
+</button>
+<button class="p-2 rounded-xl bg-surface-container-lowest border border-outline-variant text-on-surface-variant hover:text-error transition-colors" title="حذف" type="button">
+<span class="material-symbols-outlined text-[18px]">delete</span>
+</button>
+</div>
+</div>
+</section>
+</div>
+</div>
+</main>
+</div>
+</body></html>
+
+<!-- LexiFlow2 Mobile Import Center -->
+<!DOCTYPE html><html dir="rtl" lang="fa"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport">
+<meta content="mobile_tab" name="shell-type">
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;family=Vazirmatn:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "cream": "#F8F4EC",
+            "ivory": "#FFFCF6",
+            "beige": "#F0E8DA",
+            "primary-brown": "#654936",
+            "deep-brown": "#493326",
+            "caramel": "#B98555",
+            "warm-border": "#E5D9C8",
+            "surface": "#F8F4EC",
+            "surface-container-lowest": "#FFFCF6",
+            "surface-container-low": "#F0E8DA",
+            "on-surface": "#493326",
+            "on-surface-variant": "#654936",
+            "primary": "#654936",
+            "on-primary": "#FFFCF6",
+            "outline-variant": "#E5D9C8"
+          },
+          fontFamily: {
+            "sans": ["Vazirmatn", "Inter", "sans-serif"],
+            "en": ["Inter", "sans-serif"],
+            "mono": ["JetBrains Mono", "monospace"]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    @layer base {
+      html, body {
+        width: 100vw;
+        margin: 0;
+        padding: 0;
+        min-height: 100vh;
+        background-color: #F8F4EC;
+        color: #493326;
+        font-family: 'Vazirmatn', 'Inter', sans-serif;
+        overscroll-behavior: none;
+      }
+      .pb-safe { padding-bottom: env(safe-area-inset-bottom, 0px); }
+      .pt-safe { padding-top: env(safe-area-inset-top, 0px); }
+    }
+    ::-webkit-scrollbar { display: none; }
+    body { min-height: max(884px, 100dvh); }
+  </style>
+</head>
+<body class="bg-cream text-deep-brown flex flex-col min-h-screen">
+<!-- Top Header -->
+<header class="fixed top-0 w-full z-50 bg-cream/90 backdrop-blur-xl border-b border-warm-border pt-safe">
+<div class="h-16 px-4 flex items-center justify-between">
+<div class="flex items-center gap-2.5">
+<div class="w-10 h-10 rounded-xl bg-primary-brown text-ivory flex items-center justify-center flex-shrink-0"><svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg></div>
+<div class="flex flex-col">
+<span class="font-en font-bold text-base text-deep-brown leading-none">LexiFlow2</span>
+<span class="text-xs text-primary-brown leading-none mt-1">مرکز بارگذاری</span>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<div class="flex items-center gap-1 bg-beige px-3 py-1.5 rounded-full border border-warm-border">
+<span class="text-sm">🔥</span>
+<span class="font-mono text-xs font-semibold text-primary-brown">14d</span>
+</div>
+<button aria-label="پروفایل کاربری" class="w-10 h-10 rounded-full bg-primary-brown text-ivory flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined text-[20px]">person</span>
+</button>
+</div>
+</div>
+</header>
+<!-- Main Content -->
+<main class="flex flex-col relative w-full pt-20 pb-28 px-4 space-y-4">
+<!-- Page Title & Transcript Requirement Notice -->
+<div class="flex flex-col space-y-2">
+<div class="flex items-center justify-between">
+<h1 class="text-xl font-bold text-deep-brown">مرکز بارگذاری و استخراج</h1>
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-beige border border-warm-border text-xs font-medium text-primary-brown">
+<span class="w-2 h-2 rounded-full bg-caramel"></span>
+          آماده پردازش
+        </span>
+</div>
+<!-- Clear Transcript Requirement Banner -->
+<div class="bg-ivory border border-warm-border rounded-xl p-3 flex items-start gap-2.5 shadow-sm">
+<span class="material-symbols-outlined text-caramel text-[20px] mt-0.5 flex-shrink-0">info</span>
+<p class="text-xs leading-relaxed text-primary-brown">
+<strong class="text-deep-brown font-semibold">نکته مهم:</strong>
+          برای استخراج هوشمند واژگان و اصطلاحات، وجود <strong class="text-deep-brown">متن یا زیرنویس (Transcript)</strong> الزامی است. تبدیل خودکار گفتار به متن در این نسخه انجام نمی‌شود.
+        </p>
+</div>
+</div>
+<!-- 3-Tab Segmented Control (48px+ touch targets) -->
+<div class="bg-beige p-1.5 rounded-xl border border-warm-border grid grid-cols-3 gap-1.5" role="tablist">
+<button aria-selected="true" class="min-h-[48px] py-2 px-1.5 text-center rounded-lg text-xs font-semibold transition-all bg-ivory text-deep-brown shadow-sm border border-warm-border flex flex-col items-center justify-center gap-0.5" id="tab-online" onclick="switchImportTab('online')" role="tab">
+<span class="material-symbols-outlined text-[18px] text-caramel">language</span>
+<span>محتوای آنلاین</span>
+</button>
+<button aria-selected="false" class="min-h-[48px] py-2 px-1.5 text-center rounded-lg text-xs font-medium transition-all text-primary-brown hover:text-deep-brown flex flex-col items-center justify-center gap-0.5" id="tab-local" onclick="switchImportTab('local')" role="tab">
+<span class="material-symbols-outlined text-[18px]">perm_media</span>
+<span>رسانه محلی</span>
+</button>
+<button aria-selected="false" class="min-h-[48px] py-2 px-1.5 text-center rounded-lg text-xs font-medium transition-all text-primary-brown hover:text-deep-brown flex flex-col items-center justify-center gap-0.5" id="tab-transcript" onclick="switchImportTab('transcript')" role="tab">
+<span class="material-symbols-outlined text-[18px]">subtitles</span>
+<span>متن و زیرنویس</span>
+</button>
+</div>
+<!-- TAB 1: محتوای آنلاین (Online Content) -->
+<section class="bg-ivory border border-warm-border rounded-2xl p-4 space-y-4 shadow-sm" id="panel-online">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-caramel text-[22px]">link</span>
+<h2 class="text-sm font-bold text-deep-brown">لینک ویدیو یا پادکست آنلاین</h2>
+</div>
+<span class="font-en text-[11px] font-medium px-2 py-0.5 rounded-full bg-beige text-primary-brown border border-warm-border" dir="ltr" style="unicode-bidi: isolate;">YouTube / TED</span>
+</div>
+<div class="space-y-2">
+<label class="block text-xs font-medium text-primary-brown" for="url-field">آدرس اینترنتی (URL)</label>
+<div class="relative flex items-center">
+<input class="w-full min-h-[48px] pl-10 pr-3 bg-cream border border-warm-border rounded-xl text-deep-brown placeholder:text-primary-brown/50 font-en text-sm text-left focus:outline-none focus:border-caramel focus:ring-1 focus:ring-caramel" dir="ltr" id="url-field" oninput="validateUrl(this.value)" placeholder="https://www.youtube.com/watch?v=... or ted.com/talks/..." type="url">
+<button aria-label="پاک کردن لینک" class="absolute left-2 w-9 h-9 flex items-center justify-center text-primary-brown hover:text-deep-brown" onclick="clearUrl()" type="button">
+<span class="material-symbols-outlined text-[18px]">close</span>
+</button>
+</div>
+<p class="text-xs hidden" id="url-validation-msg"></p>
+</div>
+<button class="w-full min-h-[48px] bg-primary-brown hover:bg-deep-brown text-ivory rounded-xl font-semibold text-sm flex items-center justify-center gap-2 shadow-sm active:scale-[0.99] transition-all" onclick="submitOnlineUrl()" type="button">
+<span class="material-symbols-outlined text-[20px]">auto_awesome</span>
+<span>دریافت زیرنویس و استخراج واژگان</span>
+</button>
+<p class="text-[11px] text-primary-brown/80 text-center leading-relaxed">
+        ویدیوهای یوتیوب و تد باید دارای زیرنویس (CC) باشند تا استخراج واژگان انجام شود.
+      </p>
+</section>
+<!-- TAB 2: رسانه محلی (Local Media) -->
+<section class="hidden bg-ivory border border-warm-border rounded-2xl p-4 space-y-4 shadow-sm" id="panel-local">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-caramel text-[22px]">video_library</span>
+<h2 class="text-sm font-bold text-deep-brown">پخش‌کننده رسانه محلی</h2>
+</div>
+<span class="font-en text-[11px] font-medium px-2 py-0.5 rounded-full bg-beige text-primary-brown border border-warm-border">MP4 / MP3 / M4A</span>
+</div>
+<!-- Privacy Explanation -->
+<div class="bg-beige/70 border border-warm-border rounded-xl p-3 flex items-start gap-2.5">
+<span class="material-symbols-outlined text-primary-brown text-[20px] mt-0.5 flex-shrink-0">verified_user</span>
+<p class="text-xs leading-relaxed text-primary-brown">
+<strong class="text-deep-brown">حریم خصوصی:</strong>
+          فایل صوتی یا ویدیویی شما هرگز به سرور آپلود نمی‌شود و کاملاً به صورت محلی روی دستگاه شما پخش می‌گردد.
+        </p>
+</div>
+<!-- File Picker -->
+<label class="block cursor-pointer">
+<input accept=".mp3,.mp4,.m4a,.wav,.webm" class="hidden" id="local-media-input" onchange="handleLocalMedia(this)" type="file">
+<div class="w-full min-h-[48px] bg-beige hover:bg-warm-border/50 text-deep-brown border border-warm-border rounded-xl font-semibold text-sm flex items-center justify-center gap-2 transition-colors">
+<span class="material-symbols-outlined text-[20px] text-caramel">folder_open</span>
+<span>انتخاب فایل صوتی یا ویدیویی</span>
+</div>
+</label>
+<!-- Local Media Info & Player Preview -->
+<div class="hidden bg-cream border border-warm-border rounded-xl p-3 space-y-3" id="local-media-preview">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2.5 min-w-0">
+<span class="material-symbols-outlined text-caramel text-[22px] flex-shrink-0">play_circle</span>
+<div class="min-w-0">
+<p class="font-en text-xs font-semibold text-deep-brown truncate" id="local-file-name" dir="ltr" style="unicode-bidi: isolate;">media.mp4</p>
+<p class="font-mono text-[11px] text-primary-brown" id="local-file-meta">0 MB</p>
+</div>
+</div>
+<span class="text-[11px] px-2 py-0.5 rounded-full bg-ivory border border-warm-border text-primary-brown">پخش محلی</span>
+</div>
+<audio class="w-full h-10 hidden" controls="" id="local-audio-player"></audio>
+<video class="w-full rounded-lg max-h-48 bg-deep-brown hidden" controls="" id="local-video-player"></video>
+</div>
+</section>
+<!-- TAB 3: متن و زیرنویس (Transcript) -->
+<section class="hidden bg-ivory border border-warm-border rounded-2xl p-4 space-y-4 shadow-sm" id="panel-transcript">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-caramel text-[22px]">description</span>
+<h2 class="text-sm font-bold text-deep-brown">متن یا فایل زیرنویس</h2>
+</div>
+<span class="font-en text-[11px] font-medium px-2 py-0.5 rounded-full bg-beige text-primary-brown border border-warm-border">TXT / SRT / VTT</span>
+</div>
+<!-- Paste Transcript -->
+<div class="space-y-1.5">
+<label class="block text-xs font-medium text-primary-brown" for="transcript-text">چسباندن متن انگلیسی (Paste Transcript)</label>
+<textarea class="w-full min-h-[120px] p-3 bg-cream border border-warm-border rounded-xl text-deep-brown placeholder:text-primary-brown/50 font-en text-sm text-left focus:outline-none focus:border-caramel focus:ring-1 focus:ring-caramel" dir="ltr" id="transcript-text" placeholder="Paste your English transcript, article, or subtitle text here..."></textarea>
+</div>
+<!-- Upload TXT, SRT, VTT -->
+<label class="block cursor-pointer">
+<input accept=".txt,.srt,.vtt" class="hidden" id="transcript-file-input" onchange="handleTranscriptFile(this)" type="file">
+<div class="w-full min-h-[48px] bg-beige hover:bg-warm-border/50 text-deep-brown border border-warm-border rounded-xl font-semibold text-sm flex items-center justify-center gap-2 transition-colors">
+<span class="material-symbols-outlined text-[20px] text-caramel">upload_file</span>
+<span>بارگذاری فایل TXT، SRT یا VTT</span>
+</div>
+</label>
+<button class="w-full min-h-[48px] bg-primary-brown hover:bg-deep-brown text-ivory rounded-xl font-semibold text-sm flex items-center justify-center gap-2 shadow-sm active:scale-[0.99] transition-all" onclick="submitTranscript()" type="button">
+<span class="material-symbols-outlined text-[20px]">psychology</span>
+<span>استخراج واژگان از متن</span>
+</button>
+</section>
+<!-- Import Queue -->
+<section class="space-y-2.5">
+<div class="flex items-center justify-between px-1">
+<div class="flex items-center gap-2">
+<h2 class="text-sm font-bold text-deep-brown">صف پردازش</h2>
+<span class="font-mono text-xs px-2 py-0.5 rounded-full bg-beige border border-warm-border text-primary-brown">2</span>
+</div>
+<button class="min-h-[48px] px-2 text-xs font-medium text-caramel hover:text-deep-brown transition-colors" type="button">
+          پاکسازی تکمیل‌شده‌ها
+        </button>
+</div>
+<!-- Completed Item -->
+<div class="bg-ivory border border-warm-border p-3.5 rounded-2xl shadow-sm flex items-center justify-between gap-3">
+<div class="flex items-center gap-3 min-w-0">
+<div class="w-11 h-11 rounded-xl bg-beige border border-warm-border flex items-center justify-center text-caramel flex-shrink-0">
+<span class="material-symbols-outlined text-[22px]">subtitles</span>
+</div>
+<div class="min-w-0">
+<div class="flex items-center gap-1.5">
+<p class="font-en text-sm font-semibold text-deep-brown truncate" dir="ltr" style="unicode-bidi: isolate;">BBC_Climate.srt</p>
+<span class="material-symbols-outlined text-caramel text-[18px]">check_circle</span>
+</div>
+<p class="text-xs text-primary-brown mt-0.5">
+<span class="font-mono font-semibold text-deep-brown">24</span> واژه و <span class="font-mono font-semibold text-deep-brown">6</span> اصطلاح آماده است
+            </p>
+</div>
+</div>
+<button class="min-h-[48px] px-3.5 bg-beige hover:bg-warm-border/60 text-deep-brown border border-warm-border rounded-xl text-xs font-semibold flex items-center gap-1 flex-shrink-0" type="button">
+<span>مشاهده</span>
+<span class="material-symbols-outlined text-[16px]">arrow_back</span>
+</button>
+</div>
+<!-- Processing Item -->
+<div class="bg-ivory border border-warm-border p-3.5 rounded-2xl shadow-sm space-y-2.5">
+<div class="flex items-center justify-between gap-3">
+<div class="flex items-center gap-3 min-w-0">
+<div class="w-11 h-11 rounded-xl bg-beige border border-warm-border flex items-center justify-center text-primary-brown flex-shrink-0">
+<span class="material-symbols-outlined text-[22px]">smart_display</span>
+</div>
+<div class="min-w-0">
+<p class="font-en text-sm font-semibold text-deep-brown truncate" dir="ltr" style="unicode-bidi: isolate;">TED_Talk_Introverts</p>
+<p class="text-xs text-primary-brown mt-0.5">در حال تحلیل متن و استخراج سطح B2/C1</p>
+</div>
+</div>
+<span class="text-[11px] font-medium px-2.5 py-1 rounded-full bg-beige text-caramel border border-warm-border flex-shrink-0">
+            در حال پردازش
+          </span>
+</div>
+<div class="w-full bg-beige h-2 rounded-full overflow-hidden">
+<div class="bg-caramel h-full rounded-full" style="width: 65%;"></div>
+</div>
+</div>
+</section>
+</main>
+<!-- Mobile Bottom Tab Navigation -->
+<nav class="fixed bottom-0 w-full z-50 pb-safe bg-ivory/95 backdrop-blur-xl border-t border-warm-border">
+<div class="flex items-center justify-around h-16 px-2">
+<a class="flex flex-col items-center justify-center min-w-[56px] min-h-[48px] text-primary-brown hover:text-deep-brown transition-colors" href="#">
+<span class="material-symbols-outlined text-[22px]">home</span>
+<span class="text-[11px] mt-0.5">داشبورد</span>
+</a>
+<a class="flex flex-col items-center justify-center min-w-[56px] min-h-[48px] text-primary-brown hover:text-deep-brown transition-colors" href="#">
+<span class="material-symbols-outlined text-[22px]">menu_book</span>
+<span class="text-[11px] mt-0.5">کتابخانه</span>
+</a>
+<a aria-current="page" class="flex flex-col items-center justify-center min-w-[60px] min-h-[48px] text-deep-brown font-bold" href="#">
+<div class="w-11 h-11 rounded-full bg-primary-brown text-ivory flex items-center justify-center shadow-md -mt-4 border-4 border-cream">
+<span class="material-symbols-outlined text-[24px]">add</span>
+</div>
+<span class="text-[11px] mt-0.5 text-primary-brown font-semibold">بارگذاری</span>
+</a>
+<a class="flex flex-col items-center justify-center min-w-[56px] min-h-[48px] text-primary-brown hover:text-deep-brown transition-colors" href="#">
+<span class="material-symbols-outlined text-[22px]">style</span>
+<span class="text-[11px] mt-0.5">تمرین</span>
+</a>
+<a class="flex flex-col items-center justify-center min-w-[56px] min-h-[48px] text-primary-brown hover:text-deep-brown transition-colors" href="#">
+<span class="material-symbols-outlined text-[22px]">bar_chart</span>
+<span class="text-[11px] mt-0.5">پیشرفت</span>
+</a>
+</div>
+</nav>
+<script>
+    function switchImportTab(tabName) {
+      const tabs = ['online', 'local', 'transcript'];
+      tabs.forEach(t => {
+        const tabBtn = document.getElementById('tab-' + t);
+        const panel = document.getElementById('panel-' + t);
+        if (!tabBtn || !panel) return;
+
+        if (t === tabName) {
+          tabBtn.className = 'min-h-[48px] py-2 px-1.5 text-center rounded-lg text-xs font-semibold transition-all bg-ivory text-deep-brown shadow-sm border border-warm-border flex flex-col items-center justify-center gap-0.5';
+          tabBtn.setAttribute('aria-selected', 'true');
+          panel.classList.remove('hidden');
+        } else {
+          tabBtn.className = 'min-h-[48px] py-2 px-1.5 text-center rounded-lg text-xs font-medium transition-all text-primary-brown hover:text-deep-brown flex flex-col items-center justify-center gap-0.5';
+          tabBtn.setAttribute('aria-selected', 'false');
+          panel.classList.add('hidden');
+        }
+      });
+    }
+
+    function validateUrl(val) {
+      const msg = document.getElementById('url-validation-msg');
+      if (!val.trim()) {
+        msg.classList.add('hidden');
+        return false;
+      }
+      const isYoutubeOrTed = /^(https?:\/\/)?(www\.)?(youtube\.com|youtu\.be|ted\.com)\/.+/i.test(val.trim());
+      msg.classList.remove('hidden');
+      if (isYoutubeOrTed) {
+        msg.textContent = 'لینک معتبر YouTube یا TED شناسایی شد.';
+        msg.className = 'text-xs text-caramel font-medium';
+        return true;
+      } else {
+        msg.textContent = 'لطفاً یک لینک معتبر از YouTube یا TED وارد کنید.';
+        msg.className = 'text-xs text-red-700 font-medium';
+        return false;
+      }
+    }
+
+    function clearUrl() {
+      const input = document.getElementById('url-field');
+      input.value = '';
+      document.getElementById('url-validation-msg').classList.add('hidden');
+    }
+
+    function submitOnlineUrl() {
+      const val = document.getElementById('url-field').value;
+      if (validateUrl(val)) {
+        alert('درخواست دریافت زیرنویس و استخراج واژگان ثبت شد.');
+      }
+    }
+
+    function handleLocalMedia(input) {
+      const file = input.files && input.files[0];
+      if (!file) return;
+
+      const preview = document.getElementById('local-media-preview');
+      const nameEl = document.getElementById('local-file-name');
+      const metaEl = document.getElementById('local-file-meta');
+      const audioPlayer = document.getElementById('local-audio-player');
+      const videoPlayer = document.getElementById('local-video-player');
+
+      const sizeMB = (file.size / (1024 * 1024)).toFixed(2);
+      const ext = file.name.split('.').pop().toUpperCase();
+      nameEl.textContent = file.name;
+      metaEl.textContent = `${ext} • ${sizeMB} MB`;
+
+      const objectUrl = URL.createObjectURL(file);
+      if (file.type.startsWith('video/')) {
+        videoPlayer.src = objectUrl;
+        videoPlayer.classList.remove('hidden');
+        audioPlayer.classList.add('hidden');
+      } else {
+        audioPlayer.src = objectUrl;
+        audioPlayer.classList.remove('hidden');
+        videoPlayer.classList.add('hidden');
+      }
+      preview.classList.remove('hidden');
+    }
+
+    function handleTranscriptFile(input) {
+      const file = input.files && input.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        document.getElementById('transcript-text').value = e.target.result;
+      };
+      reader.readAsText(file);
+    }
+
+    function submitTranscript() {
+      const text = document.getElementById('transcript-text').value.trim();
+      if (!text) {
+        alert('لطفاً ابتدا متن یا فایل زیرنویس را وارد کنید.');
+        return;
+      }
+      alert('استخراج هوشمند واژگان از متن آغاز شد.');
+    }
+  </script>
+
+
+</body></html>
+
+<!-- LexiFlow Desktop Import Center -->
+<!DOCTYPE html><html dir="rtl" lang="fa"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<meta content="web_dashboard" name="shell-type">
+<title>LexiFlow2 — مرکز بارگذاری محتوا</title>
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;family=Vazirmatn:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "cream": "#F8F4EC",
+            "ivory": "#FFFCF6",
+            "beige": "#F0E8DA",
+            "primary": "#654936",
+            "deep-brown": "#493326",
+            "caramel": "#B98555",
+            "border-warm": "#E5D9C8",
+            "background": "#F8F4EC",
+            "surface": "#F8F4EC",
+            "surface-container-lowest": "#FFFCF6",
+            "surface-container-low": "#F7F3EB",
+            "surface-container": "#F0E8DA",
+            "surface-container-high": "#EAE0CF",
+            "on-surface": "#1C1C17",
+            "on-surface-variant": "#4F453E",
+            "outline": "#81756D",
+            "outline-variant": "#E5D9C8",
+            "on-primary": "#FFFFFF",
+            "primary-fixed": "#FFDCC6",
+            "on-primary-fixed": "#2B1707",
+            "secondary": "#B98555",
+            "secondary-fixed": "#FFDCC0",
+            "on-secondary-fixed": "#2D1600",
+            "tertiary": "#5E280F",
+            "tertiary-fixed": "#FFDBCD",
+            "on-tertiary-fixed": "#360F00",
+            "error": "#BA1A1A",
+            "error-container": "#FFDAD6",
+            "on-error-container": "#93000A"
+          },
+          fontFamily: {
+            sans: ["Vazirmatn", "sans-serif"],
+            en: ["Inter", "sans-serif"],
+            mono: ["JetBrains Mono", "monospace"]
+          }
+        }
+      }
+    };
+  </script>
+<style>
+    @layer base {
+      html, body {
+        margin: 0;
+        padding: 0;
+        background-color: #F8F4EC;
+        color: #1C1C17;
+        font-family: 'Vazirmatn', sans-serif;
+      }
+      body {
+        overscroll-behavior: none;
+      }
+    }
+    ::-webkit-scrollbar {
+      display: none;
+    }
+  </style>
+</head>
+<body class="bg-[#F8F4EC] text-[#1C1C17] antialiased">
+<!-- Sidebar Navigation (RTL Right) -->
+<aside class="fixed right-0 top-0 h-full w-72 bg-[#FFFCF6] border-l border-[#E5D9C8] z-50 flex flex-col justify-between">
+<div class="flex flex-col flex-1 overflow-y-auto">
+<div class="p-6 flex items-center gap-3">
+<div class="w-10 h-10 rounded-xl bg-[#654936] text-white flex items-center justify-center shrink-0 shadow-sm"><svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg></div>
+<div class="flex flex-col">
+<span class="font-en text-xl font-bold text-[#654936] leading-none tracking-tight">LexiFlow2</span>
+<span class="text-xs text-[#4F453E] font-medium mt-1">استودیوی هوشمند واژگان</span>
+</div>
+</div>
+<nav class="px-4 flex flex-col gap-1 mt-2">
+<a class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-medium text-[#4F453E] hover:bg-[#F0E8DA] hover:text-[#493326] transition-all" data-path="dashboard" href="#">
+<span class="material-symbols-outlined text-[20px]">dashboard</span>
+<span>داشبورد</span>
+</a>
+<a aria-current="page" class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-bold bg-[#654936] text-white shadow-sm transition-all" data-path="add-content" href="#">
+<span class="material-symbols-outlined text-[20px]">add_circle</span>
+<span>افزودن محتوا</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-medium text-[#4F453E] hover:bg-[#F0E8DA] hover:text-[#493326] transition-all" data-path="my-library" href="#">
+<span class="material-symbols-outlined text-[20px]">library_books</span>
+<span>کتابخانه من</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-medium text-[#4F453E] hover:bg-[#F0E8DA] hover:text-[#493326] transition-all" data-path="flashcards" href="#">
+<span class="material-symbols-outlined text-[20px]">style</span>
+<span>فلش‌کارت‌ها</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-medium text-[#4F453E] hover:bg-[#F0E8DA] hover:text-[#493326] transition-all" data-path="review-practice" href="#">
+<span class="material-symbols-outlined text-[20px]">quiz</span>
+<span>مرور و تمرین</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-medium text-[#4F453E] hover:bg-[#F0E8DA] hover:text-[#493326] transition-all" data-path="progress-analytics" href="#">
+<span class="material-symbols-outlined text-[20px]">insights</span>
+<span>پیشرفت و تحلیل</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-medium text-[#4F453E] hover:bg-[#F0E8DA] hover:text-[#493326] transition-all" data-path="settings" href="#">
+<span class="material-symbols-outlined text-[20px]">settings</span>
+<span>تنظیمات</span>
+</a>
+</nav>
+</div>
+<!-- Streak & Daily Goal Widget -->
+<div class="p-4 flex flex-col gap-3 bg-[#F0E8DA]/70 border border-[#E5D9C8] mx-4 mb-4 rounded-xl">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[#B98555] text-[20px]">local_fire_department</span>
+<span class="text-sm font-semibold text-[#493326]"><span class="font-mono">14</span> روز پیوسته</span>
+</div>
+<span class="text-[11px] px-2 py-0.5 rounded-full bg-[#FFDCC0] text-[#2D1600] font-bold">برترین <span class="font-mono">5%</span></span>
+</div>
+<div class="flex flex-col gap-1.5">
+<div class="flex items-center justify-between text-xs">
+<span class="text-[#4F453E]">هدف روزانه</span>
+<span class="font-bold text-[#654936] font-mono">42 / 50</span>
+</div>
+<div class="w-full h-2 rounded-full bg-[#E5D9C8] overflow-hidden">
+<div class="h-full rounded-full bg-[#654936] transition-all" style="width: 84%;"></div>
+</div>
+</div>
+<div class="flex items-center justify-between pt-2 border-t border-[#E5D9C8]">
+<span class="text-xs text-[#4F453E]">زبان رابط کاربری</span>
+<button class="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#FFFCF6] border border-[#E5D9C8] text-xs text-[#493326] hover:bg-[#F0E8DA] transition-colors" type="button">
+<span class="font-bold text-[#654936]">فارسی</span>
+<span class="text-[#81756D]">/</span>
+<span class="font-en text-[#4F453E]">EN</span>
+</button>
+</div>
+</div>
+</aside>
+<!-- Main Wrapper -->
+<div class="pr-72">
+<!-- Top Header -->
+<header class="fixed top-0 right-72 left-0 h-16 bg-[#F8F4EC]/90 backdrop-blur-xl border-b border-[#E5D9C8] z-40 flex items-center justify-between px-6">
+<div class="flex items-center gap-4 flex-1 max-w-xl">
+<div class="relative w-full">
+<span class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 text-[#81756D] text-[20px]">search</span>
+<input class="w-full pr-10 pl-4 py-2 rounded-xl bg-[#FFFCF6] border border-[#E5D9C8] text-[#1C1C17] text-sm placeholder:text-[#81756D] focus:outline-none focus:ring-2 focus:ring-[#654936]/20 transition-all" placeholder="جستجوی واژگان، دسته‌ها، اصطلاحات..." type="text">
+</div>
+</div>
+<div class="flex items-center gap-3">
+<button class="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#654936] text-white text-sm font-semibold shadow-sm hover:bg-[#493326] transition-all" type="button">
+<span class="material-symbols-outlined text-[18px]">add</span>
+<span>افزودن محتوا</span>
+</button>
+<button aria-label="اعلان‌ها" class="relative p-2 rounded-xl bg-[#FFFCF6] border border-[#E5D9C8] text-[#4F453E] hover:text-[#493326] hover:bg-[#F0E8DA] transition-colors" type="button">
+<span class="material-symbols-outlined text-[22px]">notifications</span>
+<span class="absolute top-1.5 left-1.5 w-2 h-2 rounded-full bg-[#BA1A1A] ring-2 ring-[#FFFCF6]"></span>
+</button>
+<div class="w-9 h-9 rounded-full bg-[#654936] flex items-center justify-center text-white">
+<span class="material-symbols-outlined text-[20px]">person</span>
+</div>
+</div>
+</header>
+<!-- Main Content -->
+<main class="relative pt-16 w-full min-h-screen bg-[#F8F4EC]">
+<div class="w-full max-w-7xl mx-auto px-6 py-8 flex flex-col gap-6">
+<!-- Top Bar / Breadcrumb & Status -->
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+<div class="flex flex-col gap-1">
+<div class="flex items-center gap-1.5 text-[#4F453E] text-xs font-medium">
+<span>فضای کار استودیو</span>
+<span class="material-symbols-outlined text-[14px]">chevron_left</span>
+<span class="text-[#654936] font-bold">مرکز بارگذاری محتوا</span>
+</div>
+<div class="flex flex-wrap items-baseline gap-2.5 mt-1">
+<h1 class="text-3xl font-bold text-[#493326] tracking-tight">مرکز بارگذاری محتوا</h1>
+<span class="font-en text-base text-[#81756D] font-medium">Import Center</span>
+</div>
+<p class="text-sm text-[#4F453E] max-w-2xl mt-1">
+              واژگان، اصطلاحات و هم‌آیی‌های کاربردی را از لینک‌های آنلاین، فایل‌های زیرنویس و متن‌های انگلیسی استخراج کنید.
+            </p>
+</div>
+<!-- Text-Based AI Status Pill -->
+<div class="flex items-center self-start md:self-auto gap-2 px-4 py-2 bg-[#FFFCF6] border border-[#E5D9C8] rounded-full shadow-sm">
+<span class="relative flex h-2.5 w-2.5">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#B98555] opacity-75"></span>
+<span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-[#B98555]"></span>
+</span>
+<span class="text-xs text-[#493326] font-semibold">هوش مصنوعی متنی آماده است</span>
+</div>
+</div>
+<!-- Text-Only AI Requirement Notice Banner -->
+<div class="bg-[#F0E8DA] border border-[#E5D9C8] rounded-2xl p-4 flex items-start gap-3">
+<div class="w-9 h-9 rounded-xl bg-[#654936] text-white flex items-center justify-center shrink-0 mt-0.5">
+<span class="material-symbols-outlined text-[20px]">description</span>
+</div>
+<div class="flex flex-col gap-1">
+<span class="text-sm font-bold text-[#493326]">نیاز به متن یا زیرنویس (Transcript) برای استخراج واژگان</span>
+<p class="text-xs text-[#4F453E] leading-relaxed">
+              هوش مصنوعی لکسی‌فلو به‌صورت کاملاً متنی کار می‌کند. برای استخراج واژگان و ساخت فلش‌کارت، وجود متن یا زیرنویس الزامی است؛ فایل‌های صوتی و ویدیویی محلی به سرور ارسال نمی‌شوند و تبدیل خودکار گفتار به متن انجام نمی‌گیرد.
+            </p>
+</div>
+</div>
+<!-- Main Workspace Grid: Left 8 Cols (3 Input Methods) / Right 4 Cols (AI Settings) -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+<!-- Left Column: 3 Clear Input Methods -->
+<div class="lg:col-span-8 flex flex-col gap-6">
+<!-- A. Online Content (محتوای آنلاین) -->
+<section class="bg-[#FFFCF6] border border-[#E5D9C8] rounded-2xl p-6 shadow-sm flex flex-col gap-4">
+<div class="flex items-center justify-between flex-wrap gap-2">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-xl bg-[#F0E8DA] text-[#654936] flex items-center justify-center font-en font-bold text-base">
+                    A
+                  </div>
+<div class="flex flex-col">
+<h2 class="text-lg font-bold text-[#493326]">محتوای آنلاین</h2>
+<span class="font-en text-xs text-[#81756D]">Online Content • YouTube &amp; TED</span>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<span class="px-2.5 py-1 rounded-full bg-[#F0E8DA] text-[#654936] text-xs font-semibold font-en" dir="ltr" style="unicode-bidi: isolate;">YouTube</span>
+<span class="px-2.5 py-1 rounded-full bg-[#F0E8DA] text-[#654936] text-xs font-semibold font-en" dir="ltr" style="unicode-bidi: isolate;">TED Talks</span>
+</div>
+</div>
+<div class="flex flex-col gap-2">
+<label class="text-xs font-semibold text-[#4F453E]">لینک ویدیو یا سخنرانی (دارای زیرنویس)</label>
+<div class="flex flex-col sm:flex-row gap-2.5">
+<div class="relative flex-1">
+<span class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 text-[#654936] text-[18px]">link</span>
+<input class="w-full pr-10 pl-4 py-2.5 rounded-xl bg-[#F8F4EC] border border-[#B98555] text-[#1C1C17] font-en text-sm placeholder:text-[#81756D] focus:outline-none focus:ring-2 focus:ring-[#654936]/20" dir="ltr" type="url" value="https://www.ted.com/talks/susan_cain_the_power_of_introverts" style="unicode-bidi: isolate;">
+</div>
+<button class="flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-[#654936] text-white text-sm font-semibold hover:bg-[#493326] transition-all whitespace-nowrap" type="button">
+<span class="material-symbols-outlined text-[18px]">auto_awesome</span>
+<span>دریافت زیرنویس و استخراج</span>
+</button>
+</div>
+<!-- URL Validation State -->
+<div class="flex items-center justify-between flex-wrap gap-2 pt-1">
+<div class="flex items-center gap-1.5 text-xs text-[#5E280F] font-medium">
+<span class="material-symbols-outlined text-[16px] text-[#654936]">check_circle</span>
+<span>لینک معتبر <span class="font-en font-semibold" dir="ltr" style="unicode-bidi: isolate;">TED Talks</span> شناسایی شد — زیرنویس انگلیسی در دسترس است.</span>
+</div>
+<span class="text-[11px] text-[#81756D]">پشتیبانی از لینک‌های دارای زیرنویس عمومی</span>
+</div>
+</div>
+</section>
+<!-- B. Local Media (رسانه محلی) -->
+<section class="bg-[#FFFCF6] border border-[#E5D9C8] rounded-2xl p-6 shadow-sm flex flex-col gap-4">
+<div class="flex items-center justify-between flex-wrap gap-2">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-xl bg-[#F0E8DA] text-[#654936] flex items-center justify-center font-en font-bold text-base">
+                    B
+                  </div>
+<div class="flex flex-col">
+<h2 class="text-lg font-bold text-[#493326]">رسانه محلی</h2>
+<span class="font-en text-xs text-[#81756D]">Local Media • Audio &amp; Video Preview</span>
+</div>
+</div>
+<button class="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#F0E8DA] text-[#493326] text-xs font-bold hover:bg-[#E5D9C8] transition-colors" type="button">
+<span class="material-symbols-outlined text-[18px]">folder_open</span>
+<span>انتخاب فایل صوتی یا ویدیویی</span>
+</button>
+</div>
+<!-- Local Playback Preview -->
+<div class="bg-[#F8F4EC] border border-[#E5D9C8] rounded-xl p-4 flex flex-col gap-3">
+<div class="flex items-center justify-between gap-3 flex-wrap">
+<div class="flex items-center gap-3 min-w-0">
+<button aria-label="پخش پیش‌نمایش محلی" class="w-10 h-10 rounded-full bg-[#654936] text-white flex items-center justify-center hover:bg-[#493326] transition-colors shrink-0" type="button">
+<span class="material-symbols-outlined text-[22px]">play_arrow</span>
+</button>
+<div class="flex flex-col min-w-0">
+<span class="font-en text-sm font-semibold text-[#493326] truncate" dir="ltr" style="unicode-bidi: isolate;">BBC_6_Minute_English_Climate.mp3</span>
+<div class="flex items-center gap-2 text-xs text-[#4F453E] mt-0.5">
+<span class="font-mono bg-[#FFFCF6] border border-[#E5D9C8] px-1.5 py-0.5 rounded">MP3</span>
+<span class="font-mono">12.4 MB</span>
+<span>•</span>
+<span class="font-mono">06:14</span>
+</div>
+</div>
+</div>
+<span class="text-xs px-2.5 py-1 rounded-full bg-[#FFFCF6] border border-[#E5D9C8] text-[#4F453E] font-medium">پخش آفلاین در مرورگر</span>
+</div>
+<!-- Playback Progress Bar -->
+<div class="flex items-center gap-3" dir="ltr">
+<span class="font-mono text-[11px] text-[#4F453E]">01:42</span>
+<div class="flex-1 h-1.5 rounded-full bg-[#E5D9C8] overflow-hidden">
+<div class="h-full bg-[#B98555] rounded-full" style="width: 28%;"></div>
+</div>
+<span class="font-mono text-[11px] text-[#4F453E]">06:14</span>
+</div>
+</div>
+<!-- Clear Privacy Notice -->
+<div class="flex items-center gap-2.5 px-4 py-3 rounded-xl bg-[#F0E8DA]/80 border border-[#E5D9C8] text-xs text-[#493326]">
+<span class="material-symbols-outlined text-[#654936] text-[18px] shrink-0">verified_user</span>
+<span class="font-medium">فایل‌های محلی روی دستگاه شما باقی می‌مانند و به سرور یا هوش مصنوعی ارسال نمی‌شوند</span>
+</div>
+</section>
+<!-- C. Transcript (متن و زیرنویس) -->
+<section class="bg-[#FFFCF6] border border-[#E5D9C8] rounded-2xl p-6 shadow-sm flex flex-col gap-4">
+<div class="flex items-center justify-between flex-wrap gap-2">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-xl bg-[#F0E8DA] text-[#654936] flex items-center justify-center font-en font-bold text-base">
+                    C
+                  </div>
+<div class="flex flex-col">
+<h2 class="text-lg font-bold text-[#493326]">متن و زیرنویس</h2>
+<span class="font-en text-xs text-[#81756D]">Transcript • Paste Text or Upload SRT / VTT / TXT</span>
+</div>
+</div>
+<div class="flex items-center gap-1.5">
+<button class="px-3 py-1.5 rounded-lg bg-[#F0E8DA] text-[#493326] text-xs font-bold font-en hover:bg-[#E5D9C8] transition-colors" type="button">
+                    + Upload TXT
+                  </button>
+<button class="px-3 py-1.5 rounded-lg bg-[#F0E8DA] text-[#493326] text-xs font-bold font-en hover:bg-[#E5D9C8] transition-colors" type="button">
+                    + Upload SRT
+                  </button>
+<button class="px-3 py-1.5 rounded-lg bg-[#F0E8DA] text-[#493326] text-xs font-bold font-en hover:bg-[#E5D9C8] transition-colors" type="button">
+                    + Upload VTT
+                  </button>
+</div>
+</div>
+<div class="flex flex-col gap-2">
+<div class="flex items-center justify-between">
+<label class="text-xs font-semibold text-[#4F453E]">متن انگلیسی یا محتوای زیرنویس را اینجا جای‌گذاری کنید:</label>
+<span class="font-mono text-[11px] text-[#81756D]">0 words</span>
+</div>
+<textarea class="w-full min-h-[140px] p-4 rounded-xl bg-[#F8F4EC] border border-[#E5D9C8] text-[#1C1C17] font-en text-sm placeholder:text-[#81756D] focus:outline-none focus:ring-2 focus:ring-[#654936]/20 resize-y" dir="ltr" placeholder="Paste your English transcript, article, or SRT/VTT subtitle text here..."></textarea>
+</div>
+<div class="flex items-center justify-between flex-wrap gap-3 pt-1">
+<span class="text-xs text-[#4F453E]">پشتیبانی از زمان‌بندی استاندارد <span class="font-mono">00:01:24,500</span> در فایل‌های زیرنویس</span>
+<button class="flex items-center gap-2 px-6 py-2.5 rounded-xl bg-[#654936] text-white text-sm font-bold shadow-sm hover:bg-[#493326] transition-all" type="button">
+<span class="material-symbols-outlined text-[18px]">psychology</span>
+<span>استخراج هوشمند واژگان از متن</span>
+</button>
+</div>
+</section>
+</div>
+<!-- Right Column: Text-Based AI Settings (4 Cols) -->
+<div class="lg:col-span-4 flex flex-col gap-5">
+<div class="bg-[#FFFCF6] border border-[#E5D9C8] rounded-2xl p-6 shadow-sm flex flex-col gap-5">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[#654936] text-[20px]">tune</span>
+<h2 class="text-base font-bold text-[#493326]">تنظیمات استخراج هوشمند</h2>
+</div>
+<button class="text-xs text-[#654936] font-semibold hover:underline" type="button">بازنشانی</button>
+</div>
+<!-- Languages -->
+<div class="flex flex-col gap-2">
+<label class="text-xs font-bold text-[#4F453E]">زبان مبدأ و مقصد</label>
+<div class="p-3 rounded-xl bg-[#F8F4EC] border border-[#E5D9C8] flex items-center justify-between">
+<span class="text-xs text-[#4F453E]">زبان متن:</span>
+<span class="font-en text-xs font-semibold text-[#493326] bg-[#FFFCF6] px-2.5 py-1 rounded-full border border-[#E5D9C8]">English</span>
+</div>
+<div class="p-3 rounded-xl bg-[#F8F4EC] border border-[#E5D9C8] flex items-center justify-between">
+<span class="text-xs text-[#4F453E]">ترجمه و توضیح:</span>
+<span class="text-xs font-bold text-[#2D1600] bg-[#FFDCC0] px-2.5 py-1 rounded-full">فارسی (با تلفظ IPA)</span>
+</div>
+</div>
+<!-- Target CEFR Difficulty -->
+<div class="flex flex-col gap-2">
+<div class="flex items-center justify-between">
+<label class="text-xs font-bold text-[#4F453E]">سطح دشواری واژگان (<span class="font-en">CEFR</span>)</label>
+<span class="text-xs text-[#654936] font-bold"><span class="font-mono">3</span> سطح انتخاب شده</span>
+</div>
+<div class="grid grid-cols-6 gap-1.5" dir="ltr">
+<button class="py-1.5 rounded-lg font-en text-xs font-semibold bg-[#F8F4EC] border border-[#E5D9C8] text-[#81756D] hover:bg-[#F0E8DA] transition-colors" type="button">A1</button>
+<button class="py-1.5 rounded-lg font-en text-xs font-semibold bg-[#F8F4EC] border border-[#E5D9C8] text-[#81756D] hover:bg-[#F0E8DA] transition-colors" type="button">A2</button>
+<button class="py-1.5 rounded-lg font-en text-xs font-semibold bg-[#F8F4EC] border border-[#E5D9C8] text-[#81756D] hover:bg-[#F0E8DA] transition-colors" type="button">B1</button>
+<button class="py-1.5 rounded-lg font-en text-xs font-bold bg-[#654936] text-white shadow-sm" type="button">B2</button>
+<button class="py-1.5 rounded-lg font-en text-xs font-bold bg-[#654936] text-white shadow-sm" type="button">C1</button>
+<button class="py-1.5 rounded-lg font-en text-xs font-bold bg-[#654936] text-white shadow-sm" type="button">C2</button>
+</div>
+</div>
+<!-- Extraction Categories -->
+<div class="flex flex-col gap-2">
+<label class="text-xs font-bold text-[#4F453E]">دسته‌بندی‌های استخراج</label>
+<label class="flex items-start gap-2.5 p-2.5 rounded-xl hover:bg-[#F8F4EC] transition-colors cursor-pointer">
+<input checked="" class="mt-0.5 rounded text-[#654936] focus:ring-[#654936] h-4 w-4" type="checkbox">
+<div class="flex flex-col">
+<span class="text-sm font-semibold text-[#493326]">واژگان کلیدی و افعال عبارتی</span>
+<span class="font-en text-[11px] text-[#81756D]">Target Words &amp; Phrasal Verbs</span>
+</div>
+</label>
+<label class="flex items-start gap-2.5 p-2.5 rounded-xl hover:bg-[#F8F4EC] transition-colors cursor-pointer">
+<input checked="" class="mt-0.5 rounded text-[#654936] focus:ring-[#654936] h-4 w-4" type="checkbox">
+<div class="flex flex-col">
+<span class="text-sm font-semibold text-[#493326]">اصطلاحات و تعبیرات</span>
+<span class="font-en text-[11px] text-[#81756D]">Idioms &amp; Metaphors</span>
+</div>
+</label>
+<label class="flex items-start gap-2.5 p-2.5 rounded-xl hover:bg-[#F8F4EC] transition-colors cursor-pointer">
+<input checked="" class="mt-0.5 rounded text-[#654936] focus:ring-[#654936] h-4 w-4" type="checkbox">
+<div class="flex flex-col">
+<span class="text-sm font-semibold text-[#493326]">هم‌آیی‌های آکادمیک و رسمی</span>
+<span class="font-en text-[11px] text-[#81756D]">Academic Collocations</span>
+</div>
+</label>
+<label class="flex items-start gap-2.5 p-2.5 rounded-xl bg-[#F0E8DA]/70 border border-[#E5D9C8] cursor-pointer">
+<input checked="" class="mt-0.5 rounded text-[#654936] focus:ring-[#654936] h-4 w-4" type="checkbox">
+<div class="flex flex-col">
+<div class="flex items-center gap-1">
+<span class="text-sm font-bold text-[#654936]">فیلتر هوشمند موارد تکراری</span>
+<span class="material-symbols-outlined text-[#654936] text-[16px]">verified</span>
+</div>
+<span class="text-[11px] text-[#4F453E]">حذف خودکار <span class="font-mono font-semibold">1,420</span> واژه آموخته‌شده</span>
+</div>
+</label>
+</div>
+</div>
+<!-- Recent Ingestions Card -->
+<div class="bg-[#FFFCF6] border border-[#E5D9C8] rounded-2xl p-4 shadow-sm flex items-center justify-between">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-[#81756D] text-[20px]">history</span>
+<div class="flex flex-col">
+<span class="text-xs font-bold text-[#493326]">بارگذاری‌های اخیر</span>
+<span class="text-[11px] text-[#4F453E]"><span class="font-mono">3</span> جلسه • <span class="font-mono">88</span> فلش‌کارت افزوده شد</span>
+</div>
+</div>
+<button class="text-xs text-[#654936] font-bold hover:underline" type="button">مشاهده همه</button>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+
+
+</body></html>
+
+<!-- LexiFlow2 Desktop Auth & Guest Entry -->
+<!DOCTYPE html>
+
+<html dir="rtl" lang="fa"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_blank" name="shell-type"/><title>LexiFlow2</title><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;family=Vazirmatn:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{"colors":{"secondary":"#815529","error-container":"#ffdad6","on-background":"#1c1c17","on-tertiary-fixed":"#360f00","outline":"#81756d","tertiary-fixed-dim":"#ffb597","surface-container-low":"#f7f3eb","on-tertiary":"#ffffff","surface-container-lowest":"#ffffff","background":"#fdf9f1","surface":"#fdf9f1","on-primary-container":"#e0b9a1","on-secondary-fixed-variant":"#663d14","tertiary-fixed":"#ffdbcd","on-primary-fixed-variant":"#5c412e","on-tertiary-fixed-variant":"#71361c","on-tertiary-container":"#ffad8c","surface-bright":"#fdf9f1","on-surface":"#1c1c17","surface-container":"#f1ede6","surface-dim":"#dddad2","on-secondary-container":"#794e23","on-primary":"#ffffff","surface-container-highest":"#e6e2da","primary-fixed":"#ffdcc6","outline-variant":"#d3c3bb","inverse-surface":"#31302b","tertiary-container":"#7b3e23","on-secondary-fixed":"#2d1600","on-primary-fixed":"#2b1707","on-error":"#ffffff","secondary-fixed-dim":"#f6bb86","surface-variant":"#e6e2da","primary-container":"#654936","on-error-container":"#93000a","primary-fixed-dim":"#e6bfa6","secondary-fixed":"#ffdcc0","surface-container-high":"#ece8e0","error":"#ba1a1a","tertiary":"#5e280f","surface-tint":"#765844","inverse-on-surface":"#f4f0e8","primary":"#4c3321","on-secondary":"#ffffff","inverse-primary":"#e6bfa6","secondary-container":"#ffc38e","on-surface-variant":"#4f453e"},"borderRadius":{"DEFAULT":"0.25rem","lg":"0.5rem","xl":"0.75rem","full":"9999px"},"spacing":{"space-xl":"2rem","gutter":"1rem","space-sm":"0.5rem","space-lg":"1.5rem","space-xs":"0.25rem","margin":"1.5rem","space-md":"1rem"},"fontFamily":{"headline-sm":["Vazirmatn"],"headline-lg":["Vazirmatn"],"headline-lg-mobile":["Vazirmatn"],"body-lg":["Vazirmatn"],"headline-md":["Vazirmatn"],"ipa-mono":["JetBrains Mono"],"label-sm":["Vazirmatn"],"body-md":["Vazirmatn"],"body-en":["Inter"],"title-md":["Vazirmatn"],"label-md":["Vazirmatn"]},"fontSize":{"headline-sm":["20px",{"lineHeight":"28px","fontWeight":"600"}],"headline-lg":["36px",{"lineHeight":"48px","fontWeight":"700"}],"headline-lg-mobile":["28px",{"lineHeight":"38px","fontWeight":"700"}],"body-lg":["16px",{"lineHeight":"28px","fontWeight":"400"}],"headline-md":["24px",{"lineHeight":"34px","fontWeight":"600"}],"ipa-mono":["14px",{"lineHeight":"22px","fontWeight":"400"}],"label-sm":["11px",{"lineHeight":"16px","fontWeight":"500"}],"body-md":["14px",{"lineHeight":"24px","fontWeight":"400"}],"body-en":["16px",{"lineHeight":"26px","fontWeight":"400"}],"title-md":["18px",{"lineHeight":"26px","fontWeight":"500"}],"label-md":["13px",{"lineHeight":"18px","fontWeight":"500"}]}}}}</script></head><body class="bg-background font-body-md text-body-md text-on-surface min-h-screen flex flex-col justify-center items-center px-margin py-space-xl"><div class="w-full max-w-md bg-surface-container-lowest rounded-xl p-space-xl shadow-[0_4px_16px_rgba(73,51,38,0.06)]"><header class="flex items-center justify-center gap-space-sm mb-space-xl"><div class="w-9 h-9 rounded-lg bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[20px]">menu_book</span></div><span class="font-headline-sm text-headline-sm text-primary" dir="ltr">LexiFlow2</span></header><main class="w-full"><div class="flex flex-col w-full gap-space-lg">
+<section class="flex flex-col gap-space-xs text-center">
+<div class="inline-flex items-center justify-center gap-space-xs self-center px-space-md py-space-xs rounded-full bg-surface-container text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px] text-secondary">auto_stories</span>
+<span class="font-label-sm text-label-sm">همراه هوشمند یادگیری واژگان</span>
+</div>
+<h1 class="font-headline-md text-headline-md text-on-surface mt-space-xs">خوش آمدید</h1>
+<p class="font-body-md text-body-md text-on-surface-variant">
+      مسیر یادگیری زبان انگلیسی را با آرامش و تمرکز ادامه دهید
+    </p>
+</section>
+<section class="flex flex-col gap-space-md bg-surface-container-low rounded-xl p-space-md shadow-sm">
+<div class="grid grid-cols-3 gap-space-xs bg-surface-container rounded-lg p-space-xs" role="tablist">
+<button aria-selected="true" class="auth-tab py-space-sm px-space-sm rounded-lg font-label-md text-label-md bg-primary text-on-primary shadow-sm transition-all" data-tab="signin" role="tab" type="button">
+        ورود
+      </button>
+<button aria-selected="false" class="auth-tab py-space-sm px-space-sm rounded-lg font-label-md text-label-md text-on-surface-variant hover:bg-surface-container-high transition-all" data-tab="signup" role="tab" type="button">
+        ثبت‌نام
+      </button>
+<button aria-selected="false" class="auth-tab py-space-sm px-space-sm rounded-lg font-label-md text-label-md text-on-surface-variant hover:bg-surface-container-high transition-all" data-tab="forgot" role="tab" type="button">
+        بازیابی رمز
+      </button>
+</div>
+<div class="auth-panel flex flex-col gap-space-md" id="panel-signin">
+<div class="flex flex-col gap-space-xs">
+<label class="font-label-md text-label-md text-on-surface-variant" for="signin-email">ایمیل</label>
+<div class="relative flex items-center">
+<span class="material-symbols-outlined text-[18px] text-outline absolute start-3">mail</span>
+<input class="w-full bg-surface-container-lowest rounded-lg py-space-sm ps-10 pe-space-md font-body-en text-body-en text-on-surface placeholder:text-outline focus:outline-none shadow-sm" dir="ltr" id="signin-email" placeholder="name@example.com" type="email"/>
+</div>
+</div>
+<div class="flex flex-col gap-space-xs">
+<div class="flex items-center justify-between">
+<label class="font-label-md text-label-md text-on-surface-variant" for="signin-password">رمز عبور</label>
+<button class="font-label-sm text-label-sm text-secondary hover:text-primary transition-colors" data-jump-tab="forgot" type="button">فراموش کرده‌اید؟</button>
+</div>
+<div class="relative flex items-center">
+<span class="material-symbols-outlined text-[18px] text-outline absolute start-3">lock</span>
+<input class="w-full bg-surface-container-lowest rounded-lg py-space-sm ps-10 pe-10 font-body-en text-body-en text-on-surface placeholder:text-outline focus:outline-none shadow-sm" dir="ltr" id="signin-password" placeholder="••••••••" type="password"/>
+<button aria-label="نمایش رمز" class="toggle-pw absolute end-3 text-outline hover:text-on-surface" type="button">
+<span class="material-symbols-outlined text-[18px]">visibility</span>
+</button>
+</div>
+</div>
+<button class="w-full bg-primary hover:bg-primary-container text-on-primary rounded-lg py-space-sm px-space-md font-label-md text-label-md flex items-center justify-center gap-space-sm shadow-sm transition-all" type="button">
+<span>ورود به حساب</span>
+<span class="material-symbols-outlined text-[18px]">login</span>
+</button>
+</div>
+<div class="auth-panel hidden flex-col gap-space-md" id="panel-signup">
+<div class="flex flex-col gap-space-xs">
+<label class="font-label-md text-label-md text-on-surface-variant" for="signup-name">نام نمایشی</label>
+<div class="relative flex items-center">
+<span class="material-symbols-outlined text-[18px] text-outline absolute start-3">person</span>
+<input class="w-full bg-surface-container-lowest rounded-lg py-space-sm ps-10 pe-space-md font-body-md text-body-md text-on-surface placeholder:text-outline focus:outline-none shadow-sm" id="signup-name" placeholder="مثلاً سارا محمدی" type="text"/>
+</div>
+</div>
+<div class="flex flex-col gap-space-xs">
+<label class="font-label-md text-label-md text-on-surface-variant" for="signup-email">ایمیل</label>
+<div class="relative flex items-center">
+<span class="material-symbols-outlined text-[18px] text-outline absolute start-3">mail</span>
+<input class="w-full bg-surface-container-lowest rounded-lg py-space-sm ps-10 pe-space-md font-body-en text-body-en text-on-surface placeholder:text-outline focus:outline-none shadow-sm" dir="ltr" id="signup-email" placeholder="name@example.com" type="email"/>
+</div>
+</div>
+<div class="flex flex-col gap-space-xs">
+<label class="font-label-md text-label-md text-on-surface-variant" for="signup-password">رمز عبور</label>
+<div class="relative flex items-center">
+<span class="material-symbols-outlined text-[18px] text-outline absolute start-3">lock</span>
+<input class="w-full bg-surface-container-lowest rounded-lg py-space-sm ps-10 pe-10 font-body-en text-body-en text-on-surface placeholder:text-outline focus:outline-none shadow-sm" dir="ltr" id="signup-password" placeholder="حداقل ۸ کاراکتر" type="password"/>
+<button aria-label="نمایش رمز" class="toggle-pw absolute end-3 text-outline hover:text-on-surface" type="button">
+<span class="material-symbols-outlined text-[18px]">visibility</span>
+</button>
+</div>
+</div>
+<button class="w-full bg-primary hover:bg-primary-container text-on-primary rounded-lg py-space-sm px-space-md font-label-md text-label-md flex items-center justify-center gap-space-sm shadow-sm transition-all" type="button">
+<span>ساخت حساب جدید</span>
+<span class="material-symbols-outlined text-[18px]">person_add</span>
+</button>
+</div>
+<div class="auth-panel hidden flex-col gap-space-md" id="panel-forgot">
+<div class="bg-surface-container rounded-lg p-space-sm flex items-start gap-space-sm">
+<span class="material-symbols-outlined text-[18px] text-secondary mt-0.5">info</span>
+<p class="font-body-md text-body-md text-on-surface-variant">
+          ایمیل خود را وارد کنید تا لینک بازیابی رمز عبور برایتان ارسال شود.
+        </p>
+</div>
+<div class="flex flex-col gap-space-xs">
+<label class="font-label-md text-label-md text-on-surface-variant" for="forgot-email">ایمیل بازیابی</label>
+<div class="relative flex items-center">
+<span class="material-symbols-outlined text-[18px] text-outline absolute start-3">alternate_email</span>
+<input class="w-full bg-surface-container-lowest rounded-lg py-space-sm ps-10 pe-space-md font-body-en text-body-en text-on-surface placeholder:text-outline focus:outline-none shadow-sm" dir="ltr" id="forgot-email" placeholder="name@example.com" type="email"/>
+</div>
+</div>
+<button class="w-full bg-primary hover:bg-primary-container text-on-primary rounded-lg py-space-sm px-space-md font-label-md text-label-md flex items-center justify-center gap-space-sm shadow-sm transition-all" type="button">
+<span>ارسال لینک بازیابی</span>
+<span class="material-symbols-outlined text-[18px]">send</span>
+</button>
+</div>
+</section>
+<section class="flex flex-col gap-space-sm bg-secondary-container/40 rounded-xl p-space-md shadow-sm">
+<div class="flex items-start justify-between gap-space-sm">
+<div class="flex items-center gap-space-sm">
+<div class="w-9 h-9 rounded-lg bg-secondary text-on-secondary flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[20px]">explore</span>
+</div>
+<div class="flex flex-col">
+<h2 class="font-title-md text-title-md text-on-surface">ادامه به عنوان مهمان</h2>
+<span class="font-label-sm text-label-sm text-secondary" dir="ltr">Continue as Guest</span>
+</div>
+</div>
+<span class="px-space-sm py-space-xs rounded-full bg-surface-container-lowest text-secondary font-label-sm text-label-sm">بدون ثبت‌نام</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant">
+      دسترسی کامل به ابزارهای یادگیری، ذخیره‌سازی محلی روی دستگاه بدون نیاز به حساب کاربری.
+    </p>
+<button class="w-full bg-surface-container-lowest hover:bg-surface-container text-primary rounded-lg py-space-sm px-space-md font-label-md text-label-md flex items-center justify-center gap-space-sm shadow-sm transition-all" type="button">
+<span>شروع یادگیری فوری</span>
+<span class="material-symbols-outlined text-[18px]">arrow_back</span>
+</button>
+</section>
+<section class="flex flex-col gap-space-md bg-surface-container rounded-xl p-space-md shadow-sm">
+<div class="flex items-center justify-between gap-space-sm">
+<div class="flex items-center gap-space-sm">
+<div class="w-8 h-8 rounded-lg bg-primary-fixed text-on-primary-fixed flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[18px]">cloud_sync</span>
+</div>
+<div class="flex flex-col">
+<h3 class="font-title-md text-title-md text-on-surface">ارتقای حساب مهمان به حساب دائمی</h3>
+<span class="font-label-sm text-label-sm text-on-surface-variant" dir="ltr">Guest-to-Account Conversion</span>
+</div>
+</div>
+</div>
+<div class="bg-surface-container-lowest rounded-lg p-space-sm flex items-center justify-between gap-space-sm">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-[20px] text-secondary">inventory_2</span>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-on-surface">شناسایی داده‌های محلی</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">آماده همگام‌سازی با حساب ابری</span>
+</div>
+</div>
+<div class="flex items-center gap-space-xs">
+<span class="px-space-sm py-space-xs rounded-md bg-primary-fixed text-on-primary-fixed font-label-sm text-label-sm">۴۲ واژه</span>
+<span class="px-space-sm py-space-xs rounded-md bg-secondary-fixed text-on-secondary-fixed font-label-sm text-label-sm">۲ دسته</span>
+</div>
+</div>
+<div class="flex flex-col gap-space-sm" id="sync-status-box">
+<div class="flex flex-col gap-space-sm" id="sync-idle">
+<p class="font-body-md text-body-md text-on-surface-variant">
+          با تایید انتقال، تمام واژگان و دسته‌بندی‌های ذخیره شده روی این دستگاه به حساب ابری شما منتقل می‌شوند.
+        </p>
+<button class="w-full bg-primary hover:bg-primary-container text-on-primary rounded-lg py-space-sm px-space-md font-label-md text-label-md flex items-center justify-center gap-space-sm shadow-sm transition-all" id="btn-start-sync" type="button">
+<span class="material-symbols-outlined text-[18px]">cloud_upload</span>
+<span>تایید انتقال داده به حساب ابری</span>
+</button>
+</div>
+<div class="hidden flex-col gap-space-sm bg-surface-container-lowest rounded-lg p-space-sm" id="sync-loading">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-[18px] text-secondary animate-spin">progress_activity</span>
+<span class="font-label-md text-label-md text-on-surface">در حال انتقال داده‌ها به فضای ابری...</span>
+</div>
+<span class="font-ipa-mono text-ipa-mono text-secondary" dir="ltr">68%</span>
+</div>
+<div class="w-full h-2 rounded-full bg-surface-container overflow-hidden">
+<div class="h-full w-2/3 bg-secondary rounded-full transition-all"></div>
+</div>
+</div>
+<div class="hidden flex-col gap-space-xs bg-primary-fixed/60 rounded-lg p-space-sm" id="sync-success">
+<div class="flex items-center gap-space-sm text-on-primary-fixed">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="font-label-md text-label-md">انتقال با موفقیت انجام شد</span>
+</div>
+<p class="font-body-md text-body-md text-on-primary-fixed-variant">
+          ۴۲ واژه و ۲ دسته با موفقیت در حساب دائمی شما ذخیره شدند.
+        </p>
+</div>
+<div class="hidden flex-col gap-space-sm bg-error-container rounded-lg p-space-sm" id="sync-error">
+<div class="flex items-center justify-between gap-space-sm">
+<div class="flex items-center gap-space-sm text-on-error-container">
+<span class="material-symbols-outlined text-[20px]">error</span>
+<span class="font-label-md text-label-md">خطا در برقراری ارتباط با سرور</span>
+</div>
+<button class="px-space-sm py-space-xs rounded-lg bg-error text-on-error font-label-sm text-label-sm flex items-center gap-space-xs hover:opacity-90 transition-opacity" id="btn-retry-sync" type="button">
+<span class="material-symbols-outlined text-[16px]">refresh</span>
+<span>تلاش مجدد</span>
+</button>
+</div>
+</div>
+</div>
+<div class="flex items-center justify-between pt-space-xs">
+<span class="font-label-sm text-label-sm text-outline">پیش‌نمایش وضعیت‌ها:</span>
+<div class="flex items-center gap-space-xs">
+<button class="sync-sim-btn px-space-sm py-space-xs rounded-md bg-surface-container-lowest text-on-surface-variant font-label-sm text-label-sm hover:bg-surface-container-high" data-sync-state="idle" type="button">تایید</button>
+<button class="sync-sim-btn px-space-sm py-space-xs rounded-md bg-surface-container-lowest text-on-surface-variant font-label-sm text-label-sm hover:bg-surface-container-high" data-sync-state="loading" type="button">بارگذاری</button>
+<button class="sync-sim-btn px-space-sm py-space-xs rounded-md bg-surface-container-lowest text-on-surface-variant font-label-sm text-label-sm hover:bg-surface-container-high" data-sync-state="success" type="button">موفقیت</button>
+<button class="sync-sim-btn px-space-sm py-space-xs rounded-md bg-surface-container-lowest text-on-surface-variant font-label-sm text-label-sm hover:bg-surface-container-high" data-sync-state="error" type="button">خطا</button>
+</div>
+</div>
+</section>
+</div>
+<script>
+  (function () {
+    const tabs = document.querySelectorAll('.auth-tab');
+    const panels = document.querySelectorAll('.auth-panel');
+
+    function activateTab(target) {
+      tabs.forEach((tab) => {
+        const isActive = tab.dataset.tab === target;
+        tab.setAttribute('aria-selected', isActive ? 'true' : 'false');
+        if (isActive) {
+          tab.classList.add('bg-primary', 'text-on-primary', 'shadow-sm');
+          tab.classList.remove('text-on-surface-variant', 'hover:bg-surface-container-high');
+        } else {
+          tab.classList.remove('bg-primary', 'text-on-primary', 'shadow-sm');
+          tab.classList.add('text-on-surface-variant', 'hover:bg-surface-container-high');
+        }
+      });
+
+      panels.forEach((panel) => {
+        if (panel.id === 'panel-' + target) {
+          panel.classList.remove('hidden');
+          panel.classList.add('flex');
+        } else {
+          panel.classList.add('hidden');
+          panel.classList.remove('flex');
+        }
+      });
+    }
+
+    tabs.forEach((tab) => {
+      tab.addEventListener('click', () => activateTab(tab.dataset.tab));
+    });
+
+    document.querySelectorAll('[data-jump-tab]').forEach((btn) => {
+      btn.addEventListener('click', () => activateTab(btn.dataset.jumpTab));
+    });
+
+    document.querySelectorAll('.toggle-pw').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const input = btn.parentElement.querySelector('input');
+        const icon = btn.querySelector('.material-symbols-outlined');
+        if (input.type === 'password') {
+          input.type = 'text';
+          icon.textContent = 'visibility_off';
+        } else {
+          input.type = 'password';
+          icon.textContent = 'visibility';
+        }
+      });
+    });
+
+    const syncStates = ['idle', 'loading', 'success', 'error'];
+    function setSyncState(state) {
+      syncStates.forEach((s) => {
+        const el = document.getElementById('sync-' + s);
+        if (s === state) {
+          el.classList.remove('hidden');
+          el.classList.add('flex');
+        } else {
+          el.classList.add('hidden');
+          el.classList.remove('flex');
+        }
+      });
+    }
+
+    document.querySelectorAll('.sync-sim-btn').forEach((btn) => {
+      btn.addEventListener('click', () => setSyncState(btn.dataset.syncState));
+    });
+
+    const startSyncBtn = document.getElementById('btn-start-sync');
+    const retrySyncBtn = document.getElementById('btn-retry-sync');
+
+    if (startSyncBtn) {
+      startSyncBtn.addEventListener('click', () => {
+        setSyncState('loading');
+        setTimeout(() => setSyncState('success'), 1400);
+      });
+    }
+
+    if (retrySyncBtn) {
+      retrySyncBtn.addEventListener('click', () => {
+        setSyncState('loading');
+        setTimeout(() => setSyncState('success'), 1200);
+      });
+    }
+  })();
+</script></main></div></body></html>

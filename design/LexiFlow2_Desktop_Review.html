@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+
+<html dir="rtl" lang="fa"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="web_dashboard" name="shell-type"/>
+<title>LexiFlow2 — صف پردازش متنی</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;family=Vazirmatn:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+    @layer base {
+      html, body { margin: 0; padding: 0; }
+      body { overscroll-behavior: none; }
+      main > :first-child { margin-top: 0 !important; }
+      main > :last-child { margin-bottom: 0 !important; }
+    }
+    ::-webkit-scrollbar { display: none; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+  </style>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "background": "#F8F4EC",
+            "surface": "#F8F4EC",
+            "surface-bright": "#FFFCF6",
+            "surface-container-lowest": "#FFFCF6",
+            "surface-container-low": "#F3EDE2",
+            "surface-container": "#EDE5D8",
+            "surface-container-high": "#E6DDD0",
+            "surface-container-highest": "#DFD5C6",
+            "primary": "#654936",
+            "primary-container": "#493326",
+            "on-primary": "#FFFFFF",
+            "primary-fixed": "#EFE4D6",
+            "on-primary-fixed": "#493326",
+            "secondary": "#815529",
+            "secondary-container": "#F2E4D4",
+            "on-secondary-container": "#5C412E",
+            "secondary-fixed": "#EFE4D6",
+            "on-secondary-fixed": "#493326",
+            "tertiary": "#4E6B50",
+            "tertiary-fixed": "#E2ECE3",
+            "on-tertiary-fixed": "#263D28",
+            "on-surface": "#493326",
+            "on-background": "#493326",
+            "on-surface-variant": "#756051",
+            "outline": "#9A8778",
+            "outline-variant": "#E5D9C8",
+            "error": "#BA1A1A",
+            "error-container": "#FCE4E0",
+            "on-error": "#FFFFFF",
+            "on-error-container": "#93000A"
+          },
+          fontFamily: {
+            sans: ["Vazirmatn", "Inter", "sans-serif"],
+            en: ["Inter", "sans-serif"],
+            mono: ["JetBrains Mono", "monospace"]
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-background font-sans text-on-surface antialiased">
+<!-- Sidebar Navigation (RTL Right) -->
+<aside class="fixed right-0 top-0 h-full w-72 bg-surface-container-lowest border-l border-outline-variant z-50 flex flex-col justify-between">
+<div class="flex flex-col flex-1 overflow-y-auto">
+<div class="p-6 flex items-center gap-3 border-b border-outline-variant/60">
+<div class="w-10 h-10 rounded-xl bg-primary flex items-center justify-center text-on-primary shadow-sm shrink-0">
+<span class="material-symbols-outlined text-[22px]">auto_stories</span>
+</div>
+<div class="flex flex-col">
+<span class="font-en text-lg font-bold text-primary leading-none tracking-tight">LexiFlow2</span>
+<span class="text-xs text-on-surface-variant font-medium mt-1">استودیو هوشمند واژگان</span>
+</div>
+</div>
+<nav class="px-4 flex flex-col gap-1 mt-4">
+<a class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-medium text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-all" href="#">
+<span class="material-symbols-outlined text-[20px]">dashboard</span>
+<span>داشبورد</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-medium text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-all" href="#">
+<span class="material-symbols-outlined text-[20px]">add_circle</span>
+<span>افزودن محتوا</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-medium text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-all" href="#">
+<span class="material-symbols-outlined text-[20px]">library_books</span>
+<span>کتابخانه من</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-medium text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-all" href="#">
+<span class="material-symbols-outlined text-[20px]">style</span>
+<span>فلش‌کارت‌ها</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-medium text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-all" href="#">
+<span class="material-symbols-outlined text-[20px]">school</span>
+<span>مرور و تمرین</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-medium text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-all" href="#">
+<span class="material-symbols-outlined text-[20px]">analytics</span>
+<span>پیشرفت و تحلیل</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-bold bg-primary text-on-primary shadow-sm transition-all" href="#">
+<span class="material-symbols-outlined text-[20px]">fact_check</span>
+<span>صف پردازش متنی</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-medium text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-all" href="#">
+<span class="material-symbols-outlined text-[20px]">settings</span>
+<span>تنظیمات</span>
+</a>
+</nav>
+</div>
+<!-- Streak & Daily Goal Card -->
+<div class="p-4 flex flex-col gap-3 bg-surface-container-low mx-4 mb-4 rounded-xl border border-outline-variant">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-secondary text-[20px]">local_fire_department</span>
+<span class="text-sm font-semibold text-on-surface"><span class="font-mono tabular-nums">14</span> روز پیوسته</span>
+</div>
+<span class="text-[11px] px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-bold">۵٪ برتر</span>
+</div>
+<div class="flex flex-col gap-1.5">
+<div class="flex items-center justify-between text-xs">
+<span class="text-on-surface-variant">هدف روزانه</span>
+<span class="font-bold text-primary font-mono tabular-nums">42/50</span>
+</div>
+<div class="w-full h-2 rounded-full bg-surface-container-highest overflow-hidden">
+<div class="h-full rounded-full bg-primary" style="width: 84%;"></div>
+</div>
+</div>
+<div class="flex items-center justify-between pt-2 border-t border-outline-variant">
+<span class="text-xs text-on-surface-variant">زبان رابط</span>
+<button class="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-surface-container-lowest border border-outline-variant text-xs hover:bg-surface-container transition-colors" type="button">
+<span class="font-bold text-primary">فارسی</span>
+<span class="text-outline">/</span>
+<span class="font-en text-on-surface-variant font-medium">EN</span>
+</button>
+</div>
+</div>
+</aside>
+<!-- Main Layout Container -->
+<div class="pr-72">
+<!-- Top Header -->
+<header class="fixed top-0 left-0 right-72 h-16 bg-surface/90 backdrop-blur-md border-b border-outline-variant z-40 flex items-center justify-between px-6">
+<div class="flex items-center gap-4 flex-1 max-w-xl">
+<div class="relative w-full">
+<span class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 text-outline text-[20px]">search</span>
+<input class="w-full pr-10 pl-4 py-2 rounded-xl bg-surface-container-lowest border border-outline-variant text-on-surface text-sm placeholder:text-outline focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all" placeholder="جستجوی واژگان، دسته‌ها یا کارهای متنی..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-3">
+<button class="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-primary text-on-primary text-sm font-semibold shadow-sm hover:bg-primary-container transition-all" type="button">
+<span class="material-symbols-outlined text-[18px]">add</span>
+<span>افزودن محتوا</span>
+</button>
+<button aria-label="اعلان‌ها" class="relative p-2 rounded-xl bg-surface-container-lowest border border-outline-variant text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low transition-colors" type="button">
+<span class="material-symbols-outlined text-[20px]">notifications</span>
+<span class="absolute top-1.5 left-1.5 w-2 h-2 rounded-full bg-error ring-2 ring-surface-container-lowest"></span>
+</button>
+<div class="w-9 h-9 rounded-full bg-primary flex items-center justify-center text-on-primary">
+<span class="material-symbols-outlined text-[18px]">person</span>
+</div>
+</div>
+</header>
+<!-- Main Workspace -->
+<main class="relative pt-16 w-full min-h-screen bg-background"><div class="flex flex-col w-full">
+<div class="w-full max-w-[1120px] mx-auto px-6 py-8 flex flex-col gap-6">
+<div class="flex flex-wrap items-center justify-between gap-4 px-5 py-3.5 rounded-xl bg-secondary-container/45 text-on-surface shadow-sm" id="recovery-banner">
+<div class="flex items-center gap-3 min-w-0">
+<div class="w-9 h-9 rounded-lg bg-secondary text-on-secondary flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[20px]">history</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-title-md text-title-md text-on-surface truncate">ادامه جلسه ناتمام قبلی</span>
+<span class="font-body-md text-body-md text-on-surface-variant truncate">۱۲ کارت از جلسه مرور صبح باقی مانده است</span>
+</div>
+</div>
+<div class="flex items-center gap-2 shrink-0">
+<button class="px-4 py-2 rounded-lg bg-primary text-on-primary font-label-md text-label-md hover:bg-primary-container transition-colors" onclick="dismissRecovery()" type="button">
+          ادامه جلسه
+        </button>
+<button class="px-3 py-2 rounded-lg bg-surface-container-lowest text-on-surface-variant font-label-md text-label-md hover:bg-surface-container transition-colors" onclick="dismissRecovery()" type="button">
+          شروع مجدد
+        </button>
+</div>
+</div>
+<header class="flex flex-wrap items-center justify-between gap-4 px-6 py-4 rounded-xl bg-surface-container-lowest shadow-sm">
+<div class="flex items-center gap-3 min-w-0">
+<div class="w-10 h-10 rounded-xl bg-primary-fixed text-on-primary-fixed flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[22px]">style</span>
+</div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-2.5 flex-wrap">
+<h1 class="font-headline-sm text-headline-sm text-on-surface truncate">واژگان آکادمیک و مقالات فناوری</h1>
+<span class="px-2.5 py-0.5 rounded-full bg-primary-fixed text-on-primary-fixed font-ipa-mono text-label-sm tracking-wide">FSRS-6</span>
+</div>
+<span class="font-label-md text-label-md text-on-surface-variant">حالت مرور متمرکز • زمان‌بندی تطبیقی</span>
+</div>
+</div>
+<div class="flex items-center gap-4 min-w-[220px]">
+<div class="flex flex-col flex-1 gap-1.5">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-on-surface-variant">پیشرفت جلسه</span>
+<span class="font-ipa-mono text-label-md text-primary tabular-nums">12 / 24</span>
+</div>
+<div class="w-full h-2 rounded-full bg-surface-container-high overflow-hidden">
+<div class="h-full rounded-full bg-primary transition-all duration-300" style="width: 50%;"></div>
+</div>
+</div>
+</div>
+</header>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+<section class="lg:col-span-8 flex flex-col gap-5">
+<article class="rounded-xl bg-surface-container-lowest shadow-md p-8 flex flex-col gap-6">
+<div class="flex flex-wrap items-start justify-between gap-4 pb-6 bg-surface-container-low/60 -mx-8 -mt-8 px-8 pt-7 rounded-t-xl" dir="ltr">
+<div class="flex flex-col gap-1.5">
+<div class="flex items-center gap-3">
+<span class="font-body-en text-headline-lg text-on-surface">Ubiquitous</span>
+<span class="px-2.5 py-0.5 rounded-full bg-secondary-fixed text-on-secondary-fixed font-body-en text-label-sm">Adjective</span>
+</div>
+<div class="flex items-center gap-3 text-on-surface-variant">
+<span class="font-ipa-mono text-ipa-mono">/juːˈbɪk.wɪ.təs/</span>
+</div>
+</div>
+<button aria-label="پخش تلفظ" class="w-11 h-11 rounded-full bg-primary text-on-primary flex items-center justify-center shadow-sm hover:bg-primary-container transition-all" id="audio-btn" onclick="playWordAudio()" type="button">
+<span class="material-symbols-outlined text-[22px]">volume_up</span>
+</button>
+</div>
+<div class="flex flex-col gap-5">
+<div class="flex flex-col gap-1">
+<span class="font-label-sm text-label-sm text-on-surface-variant">معنی فارسی</span>
+<p class="font-headline-md text-headline-md text-primary">همه‌جا حاضر، فراگیر، رایج در همه‌جا</p>
+</div>
+<div class="flex flex-col gap-1 text-left" dir="ltr">
+<span class="font-body-en text-label-sm text-on-surface-variant">English Definition</span>
+<p class="font-body-en text-body-en text-on-surface">Present, appearing, or found everywhere at the same time.</p>
+</div>
+<div class="rounded-xl bg-surface-container-low p-4 flex flex-col gap-2">
+<div class="text-left" dir="ltr">
+<p class="font-body-en text-body-en text-on-surface">
+                  "Smartphones have become <span class="px-1.5 py-0.5 rounded bg-primary-fixed text-on-primary-fixed">ubiquitous</span> in modern daily life, transforming how we access information."
+                </p>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant">
+                «تلفن‌های هوشمند در زندگی روزمره مدرن فراگیر شده‌اند و نحوه دسترسی ما به اطلاعات را متحول کرده‌اند.»
+              </p>
+</div>
+<div class="flex items-center justify-between gap-3 px-4 py-3 rounded-lg bg-surface-container text-on-surface-variant">
+<div class="flex items-center gap-2 min-w-0">
+<span class="material-symbols-outlined text-[18px] text-secondary shrink-0">menu_book</span>
+<span class="font-label-md text-label-md truncate">منبع: مقاله The Future of Ambient Computing — بخش ۲</span>
+</div>
+<span class="font-label-sm text-label-sm text-outline shrink-0">پاسخ نمایش داده شد</span>
+</div>
+</div>
+</article>
+<div class="rounded-xl bg-surface-container-lowest shadow-sm p-5 flex flex-col gap-3">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-on-surface">ارزیابی یادآوری شما</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">بازه مرور بعدی توسط FSRS-6 محاسبه می‌شود</span>
+</div>
+<div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+<button class="rating-btn flex flex-col items-center gap-1.5 px-3 py-3.5 rounded-xl bg-error-container text-on-error-container hover:shadow-sm transition-all" onclick="selectRating(this, 'دوباره')" type="button">
+<div class="flex items-center gap-1.5">
+<span class="font-title-md text-title-md">دوباره</span>
+<span class="font-ipa-mono text-label-sm opacity-70">[1]</span>
+</div>
+<span class="font-label-sm text-label-sm opacity-85">محاسبه با FSRS-6</span>
+</button>
+<button class="rating-btn flex flex-col items-center gap-1.5 px-3 py-3.5 rounded-xl bg-tertiary-fixed text-on-tertiary-fixed hover:shadow-sm transition-all" onclick="selectRating(this, 'سخت')" type="button">
+<div class="flex items-center gap-1.5">
+<span class="font-title-md text-title-md">سخت</span>
+<span class="font-ipa-mono text-label-sm opacity-70">[2]</span>
+</div>
+<span class="font-label-sm text-label-sm opacity-85">محاسبه با FSRS-6</span>
+</button>
+<button class="rating-btn flex flex-col items-center gap-1.5 px-3 py-3.5 rounded-xl bg-primary text-on-primary hover:bg-primary-container hover:shadow-sm transition-all" onclick="selectRating(this, 'خوب')" type="button">
+<div class="flex items-center gap-1.5">
+<span class="font-title-md text-title-md">خوب</span>
+<span class="font-ipa-mono text-label-sm opacity-80">[3]</span>
+</div>
+<span class="font-label-sm text-label-sm opacity-90">محاسبه با FSRS-6</span>
+</button>
+<button class="rating-btn flex flex-col items-center gap-1.5 px-3 py-3.5 rounded-xl bg-secondary-fixed text-on-secondary-fixed hover:shadow-sm transition-all" onclick="selectRating(this, 'آسان')" type="button">
+<div class="flex items-center gap-1.5">
+<span class="font-title-md text-title-md">آسان</span>
+<span class="font-ipa-mono text-label-sm opacity-70">[4]</span>
+</div>
+<span class="font-label-sm text-label-sm opacity-85">محاسبه با FSRS-6</span>
+</button>
+</div>
+<div class="hidden px-4 py-2.5 rounded-lg bg-surface-container-low text-on-surface font-label-md text-label-md items-center justify-between" id="rating-feedback">
+<span id="rating-feedback-text"></span>
+<span class="font-ipa-mono text-label-sm text-primary">FSRS-6</span>
+</div>
+</div>
+</section>
+<aside class="lg:col-span-4 flex flex-col gap-5">
+<div class="rounded-xl bg-surface-container-low shadow-sm p-5 flex flex-col gap-4">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[20px] text-primary">tune</span>
+<h2 class="font-title-md text-title-md text-on-surface">وضعیت فعلی زمان‌بندی</h2>
+</div>
+<span class="px-2 py-0.5 rounded-full bg-primary-fixed text-on-primary-fixed font-ipa-mono text-label-sm">FSRS-6</span>
+</div>
+<div class="flex items-center gap-4 p-3.5 rounded-xl bg-surface-container-lowest">
+<svg class="w-14 h-14 shrink-0 text-primary" fill="none" viewbox="0 0 48 48">
+<circle cx="24" cy="24" r="20" stroke="currentColor" stroke-opacity="0.18" stroke-width="4"></circle>
+<circle cx="24" cy="24" r="20" stroke="currentColor" stroke-dasharray="125.6" stroke-dashoffset="10" stroke-linecap="round" stroke-width="4" transform="rotate(-90 24 24)"></circle>
+<text class="font-ipa-mono text-label-sm" fill="currentColor" text-anchor="middle" x="24" y="28">92%</text>
+</svg>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant">احتمال یادآوری فعلی</span>
+<span class="font-title-md text-title-md text-on-surface">مرور فعال (Review)</span>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-2.5">
+<div class="p-3 rounded-lg bg-surface-container-lowest flex flex-col gap-0.5">
+<span class="font-label-sm text-label-sm text-on-surface-variant">پایداری (Stability)</span>
+<span class="font-label-md text-label-md text-on-surface">محاسبه با FSRS-6</span>
+</div>
+<div class="p-3 rounded-lg bg-surface-container-lowest flex flex-col gap-0.5">
+<span class="font-label-sm text-label-sm text-on-surface-variant">دشواری (Difficulty)</span>
+<span class="font-label-md text-label-md text-on-surface">متوسط</span>
+</div>
+</div>
+</div>
+<div class="rounded-xl bg-surface-container p-5 flex flex-col gap-4">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[20px] text-secondary">timeline</span>
+<h2 class="font-title-md text-title-md text-on-surface">تاریخچه مرور کارت</h2>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">۳ نوبت ثبت‌شده</span>
+</div>
+<div class="flex flex-col gap-3">
+<div class="flex items-center justify-between p-3 rounded-lg bg-surface-container-lowest/80">
+<div class="flex items-center gap-2.5">
+<span class="w-2.5 h-2.5 rounded-full bg-primary shrink-0"></span>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-on-surface">پاسخ: خوب</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">۳ روز پیش</span>
+</div>
+</div>
+<span class="font-ipa-mono text-label-sm text-on-surface-variant">Review</span>
+</div>
+<div class="flex items-center justify-between p-3 rounded-lg bg-surface-container-lowest/80">
+<div class="flex items-center gap-2.5">
+<span class="w-2.5 h-2.5 rounded-full bg-tertiary shrink-0"></span>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-on-surface">پاسخ: سخت</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">۱۰ روز پیش</span>
+</div>
+</div>
+<span class="font-ipa-mono text-label-sm text-on-surface-variant">Review</span>
+</div>
+<div class="flex items-center justify-between p-3 rounded-lg bg-surface-container-lowest/80">
+<div class="flex items-center gap-2.5">
+<span class="w-2.5 h-2.5 rounded-full bg-secondary shrink-0"></span>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-on-surface">یادگیری اولیه</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">۱۴ روز پیش</span>
+</div>
+</div>
+<span class="font-ipa-mono text-label-sm text-on-surface-variant">New</span>
+</div>
+</div>
+</div>
+</aside>
+</div>
+<section class="rounded-xl bg-surface-container-low p-5 flex flex-col gap-4">
+<div class="flex flex-wrap items-center justify-between gap-3">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[20px] text-on-surface-variant">inbox</span>
+<span class="font-label-md text-label-md text-on-surface-variant">پیش‌نمایش وضعیت صف خالی مرور</span>
+</div>
+<button class="px-3.5 py-1.5 rounded-lg bg-surface-container-lowest text-on-surface font-label-md text-label-md shadow-sm hover:bg-surface-container transition-colors" id="empty-preview-btn" onclick="toggleEmptyPreview()" type="button">
+          نمایش پیش‌نمایش
+        </button>
+</div>
+<div class="hidden rounded-xl bg-surface-container-lowest p-8 shadow-sm flex-col items-center text-center gap-3" id="empty-preview-card">
+<div class="w-14 h-14 rounded-full bg-primary-fixed text-on-primary-fixed flex items-center justify-center">
+<span class="material-symbols-outlined text-[28px]">task_alt</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">صف مرور امروز به پایان رسید!</h3>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-md">
+          تمام کارت‌های زمان‌بندی‌شده با FSRS-6 برای این دسته مرور شدند. می‌توانید به کتابخانه بازگردید یا کارت‌های جدید اضافه کنید.
+        </p>
+</div>
+</section>
+</div>
+<script>
+    function dismissRecovery() {
+      var banner = document.getElementById('recovery-banner');
+      if (banner) {
+        banner.classList.add('hidden');
+      }
+    }
+
+    function playWordAudio() {
+      var btn = document.getElementById('audio-btn');
+      if (!btn) return;
+      btn.classList.add('scale-95');
+      setTimeout(function () {
+        btn.classList.remove('scale-95');
+      }, 180);
+    }
+
+    function selectRating(el, label) {
+      var feedback = document.getElementById('rating-feedback');
+      var text = document.getElementById('rating-feedback-text');
+      if (feedback && text) {
+        text.textContent = 'امتیاز «' + label + '» ثبت شد — در حال محاسبه زمان مرور بعدی با FSRS-6...';
+        feedback.classList.remove('hidden');
+        feedback.classList.add('flex');
+      }
+    }
+
+    function toggleEmptyPreview() {
+      var card = document.getElementById('empty-preview-card');
+      var btn = document.getElementById('empty-preview-btn');
+      if (!card || !btn) return;
+      var isHidden = card.classList.contains('hidden');
+      if (isHidden) {
+        card.classList.remove('hidden');
+        card.classList.add('flex');
+        btn.textContent = 'بستن پیش‌نمایش';
+      } else {
+        card.classList.add('hidden');
+        card.classList.remove('flex');
+        btn.textContent = 'نمایش پیش‌نمایش';
+      }
+    }
+  </script>
+</div></main>
+</div>
+</body></html>

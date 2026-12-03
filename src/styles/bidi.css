@@ -1,0 +1,37 @@
+/**
+ * Bidirectional (RTL-first + English LTR isolation) CSS helpers
+ */
+.ltr-isolate {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+.rtl-isolate {
+  direction: rtl;
+  unicode-bidi: isolate;
+}
+
+.font-en {
+  font-family: var(--lf-font-en);
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+.font-ipa {
+  font-family: var(--lf-font-mono);
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Safe area padding helpers for installable mobile PWA */
+.pb-safe {
+  padding-block-end: env(safe-area-inset-bottom, 0px);
+}
+
+.pt-safe {
+  padding-block-start: env(safe-area-inset-top, 0px);
+}

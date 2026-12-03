@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+
+<html dir="rtl" lang="fa"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="web_dashboard" name="shell-type"/>
+<title>LexiFlow2 — صف پردازش متنی</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;family=Vazirmatn:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+    @layer base {
+      html, body { margin: 0; padding: 0; }
+      body { overscroll-behavior: none; }
+      main > :first-child { margin-top: 0 !important; }
+      main > :last-child { margin-bottom: 0 !important; }
+    }
+    ::-webkit-scrollbar { display: none; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+  </style>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "background": "#F8F4EC",
+            "surface": "#F8F4EC",
+            "surface-bright": "#FFFCF6",
+            "surface-container-lowest": "#FFFCF6",
+            "surface-container-low": "#F3EDE2",
+            "surface-container": "#EDE5D8",
+            "surface-container-high": "#E6DDD0",
+            "surface-container-highest": "#DFD5C6",
+            "primary": "#654936",
+            "primary-container": "#493326",
+            "on-primary": "#FFFFFF",
+            "primary-fixed": "#EFE4D6",
+            "on-primary-fixed": "#493326",
+            "secondary": "#815529",
+            "secondary-container": "#F2E4D4",
+            "on-secondary-container": "#5C412E",
+            "secondary-fixed": "#EFE4D6",
+            "on-secondary-fixed": "#493326",
+            "tertiary": "#4E6B50",
+            "tertiary-fixed": "#E2ECE3",
+            "on-tertiary-fixed": "#263D28",
+            "on-surface": "#493326",
+            "on-background": "#493326",
+            "on-surface-variant": "#756051",
+            "outline": "#9A8778",
+            "outline-variant": "#E5D9C8",
+            "error": "#BA1A1A",
+            "error-container": "#FCE4E0",
+            "on-error": "#FFFFFF",
+            "on-error-container": "#93000A"
+          },
+          fontFamily: {
+            sans: ["Vazirmatn", "Inter", "sans-serif"],
+            en: ["Inter", "sans-serif"],
+            mono: ["JetBrains Mono", "monospace"]
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-background font-sans text-on-surface antialiased">
+<!-- Sidebar Navigation (RTL Right) -->
+<aside class="fixed right-0 top-0 h-full w-72 bg-surface-container-lowest border-l border-outline-variant z-50 flex flex-col justify-between">
+<div class="flex flex-col flex-1 overflow-y-auto">
+<div class="p-6 flex items-center gap-3 border-b border-outline-variant/60">
+<div class="w-10 h-10 rounded-xl bg-primary flex items-center justify-center text-on-primary shadow-sm shrink-0">
+<span class="material-symbols-outlined text-[22px]">auto_stories</span>
+</div>
+<div class="flex flex-col">
+<span class="font-en text-lg font-bold text-primary leading-none tracking-tight">LexiFlow2</span>
+<span class="text-xs text-on-surface-variant font-medium mt-1">استودیو هوشمند واژگان</span>
+</div>
+</div>
+<nav class="px-4 flex flex-col gap-1 mt-4">
+<a class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-medium text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-all" href="#">
+<span class="material-symbols-outlined text-[20px]">dashboard</span>
+<span>داشبورد</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-medium text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-all" href="#">
+<span class="material-symbols-outlined text-[20px]">add_circle</span>
+<span>افزودن محتوا</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-medium text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-all" href="#">
+<span class="material-symbols-outlined text-[20px]">library_books</span>
+<span>کتابخانه من</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-medium text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-all" href="#">
+<span class="material-symbols-outlined text-[20px]">style</span>
+<span>فلش‌کارت‌ها</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-medium text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-all" href="#">
+<span class="material-symbols-outlined text-[20px]">school</span>
+<span>مرور و تمرین</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-medium text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-all" href="#">
+<span class="material-symbols-outlined text-[20px]">analytics</span>
+<span>پیشرفت و تحلیل</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-bold bg-primary text-on-primary shadow-sm transition-all" href="#">
+<span class="material-symbols-outlined text-[20px]">fact_check</span>
+<span>صف پردازش متنی</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-medium text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-all" href="#">
+<span class="material-symbols-outlined text-[20px]">settings</span>
+<span>تنظیمات</span>
+</a>
+</nav>
+</div>
+<!-- Streak & Daily Goal Card -->
+<div class="p-4 flex flex-col gap-3 bg-surface-container-low mx-4 mb-4 rounded-xl border border-outline-variant">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-secondary text-[20px]">local_fire_department</span>
+<span class="text-sm font-semibold text-on-surface"><span class="font-mono tabular-nums">14</span> روز پیوسته</span>
+</div>
+<span class="text-[11px] px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-bold">۵٪ برتر</span>
+</div>
+<div class="flex flex-col gap-1.5">
+<div class="flex items-center justify-between text-xs">
+<span class="text-on-surface-variant">هدف روزانه</span>
+<span class="font-bold text-primary font-mono tabular-nums">42/50</span>
+</div>
+<div class="w-full h-2 rounded-full bg-surface-container-highest overflow-hidden">
+<div class="h-full rounded-full bg-primary" style="width: 84%;"></div>
+</div>
+</div>
+<div class="flex items-center justify-between pt-2 border-t border-outline-variant">
+<span class="text-xs text-on-surface-variant">زبان رابط</span>
+<button class="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-surface-container-lowest border border-outline-variant text-xs hover:bg-surface-container transition-colors" type="button">
+<span class="font-bold text-primary">فارسی</span>
+<span class="text-outline">/</span>
+<span class="font-en text-on-surface-variant font-medium">EN</span>
+</button>
+</div>
+</div>
+</aside>
+<!-- Main Layout Container -->
+<div class="pr-72">
+<!-- Top Header -->
+<header class="fixed top-0 left-0 right-72 h-16 bg-surface/90 backdrop-blur-md border-b border-outline-variant z-40 flex items-center justify-between px-6">
+<div class="flex items-center gap-4 flex-1 max-w-xl">
+<div class="relative w-full">
+<span class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 text-outline text-[20px]">search</span>
+<input class="w-full pr-10 pl-4 py-2 rounded-xl bg-surface-container-lowest border border-outline-variant text-on-surface text-sm placeholder:text-outline focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all" placeholder="جستجوی واژگان، دسته‌ها یا کارهای متنی..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-3">
+<button class="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-primary text-on-primary text-sm font-semibold shadow-sm hover:bg-primary-container transition-all" type="button">
+<span class="material-symbols-outlined text-[18px]">add</span>
+<span>افزودن محتوا</span>
+</button>
+<button aria-label="اعلان‌ها" class="relative p-2 rounded-xl bg-surface-container-lowest border border-outline-variant text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low transition-colors" type="button">
+<span class="material-symbols-outlined text-[20px]">notifications</span>
+<span class="absolute top-1.5 left-1.5 w-2 h-2 rounded-full bg-error ring-2 ring-surface-container-lowest"></span>
+</button>
+<div class="w-9 h-9 rounded-full bg-primary flex items-center justify-center text-on-primary">
+<span class="material-symbols-outlined text-[18px]">person</span>
+</div>
+</div>
+</header>
+<!-- Main Workspace -->
+<main class="relative pt-16 w-full min-h-screen bg-background"><div class="flex flex-col w-full">
+<div class="w-full max-w-[1120px] mx-auto px-6 py-8 flex flex-col gap-8">
+<!-- Top Breadcrumb & Quick Actions Bar -->
+<div class="flex flex-wrap items-center justify-between gap-4">
+<div class="flex items-center gap-2 text-on-surface-variant font-label-md text-label-md">
+<a class="hover:text-primary transition-colors flex items-center gap-1" href="#">
+<span class="material-symbols-outlined text-[18px]">library_books</span>
+<span>کتابخانه من</span>
+</a>
+<span class="material-symbols-outlined text-[16px] text-outline">chevron_left</span>
+<a class="hover:text-primary transition-colors" href="#">روانشناسی شناختی</a>
+<span class="material-symbols-outlined text-[16px] text-outline">chevron_left</span>
+<span class="text-on-surface font-body-en text-body-en font-medium" dir="ltr">Cognitive Dissonance</span>
+</div>
+<div class="flex flex-wrap items-center gap-3">
+<button class="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-surface-container text-on-surface font-label-md text-label-md hover:bg-surface-container-high transition-all shadow-sm" id="btn-edit-vocab" type="button">
+<span class="material-symbols-outlined text-[18px]">edit</span>
+<span>ویرایش واژه</span>
+</button>
+<button class="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-surface-container text-on-surface font-label-md text-label-md hover:bg-surface-container-high transition-all shadow-sm" id="btn-add-deck" type="button">
+<span class="material-symbols-outlined text-[18px]">create_new_folder</span>
+<span>افزودن به دسته</span>
+</button>
+<button class="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-primary text-on-primary font-label-md text-label-md hover:bg-primary-container transition-all shadow-md" id="btn-study-flashcard" type="button">
+<span class="material-symbols-outlined text-[18px]">style</span>
+<span>مرور فلش‌کارت</span>
+</button>
+</div>
+</div>
+<!-- Main Vocabulary Hero Card (Asymmetric Editorial Layout) -->
+<section class="relative overflow-hidden rounded-xl bg-surface-container-lowest p-6 lg:p-8 shadow-md">
+<div class="absolute -top-16 -left-16 w-64 h-64 rounded-full bg-primary/5 blur-2xl pointer-events-none"></div>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center relative">
+<!-- Right Column (RTL): Word, IPA, Audio, Metadata & Decks -->
+<div class="lg:col-span-8 flex flex-col gap-5 min-w-0">
+<div class="flex flex-wrap items-center gap-3">
+<span class="px-3 py-1 rounded-full bg-secondary-container text-on-secondary-container font-label-sm text-label-sm">
+              سطح CEFR: <span class="font-body-en font-bold" dir="ltr">C1</span>
+</span>
+<span class="px-3 py-1 rounded-full bg-surface-container text-on-surface-variant font-label-sm text-label-sm">
+              نقش دستوری: <span class="font-body-en font-medium" dir="ltr">Noun Phrase</span>
+</span>
+<span class="px-3 py-1 rounded-full bg-tertiary-fixed text-on-tertiary-fixed font-label-sm text-label-sm flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">verified</span>
+<span>تسلط: در حال یادگیری</span>
+</span>
+</div>
+<!-- English Term & Audio Trigger -->
+<div class="flex flex-wrap items-center justify-between gap-4">
+<div class="flex flex-col gap-2 min-w-0" dir="ltr">
+<h2 class="font-headline-lg text-headline-lg text-on-surface tracking-tight break-words">
+                Cognitive Dissonance
+              </h2>
+<div class="flex items-center gap-3">
+<span class="font-ipa-mono text-ipa-mono text-on-surface-variant bg-surface-container-low px-3 py-1 rounded-lg">
+                  /ˌkɒɡ.nə.tɪv ˈdɪs.ə.nəns/
+                </span>
+<button aria-label="پخش تلفظ" class="flex items-center gap-2 px-3 py-1.5 rounded-full bg-primary-fixed text-on-primary-fixed hover:bg-primary hover:text-on-primary transition-all shadow-sm" id="btn-play-audio" type="button">
+<span class="material-symbols-outlined text-[18px]" id="audio-icon">volume_up</span>
+<span class="font-label-sm text-label-sm">تلفظ صوتی</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Deck Assignment Pills -->
+<div class="flex flex-wrap items-center gap-2 pt-2">
+<span class="font-label-sm text-label-sm text-outline ml-1">دسته‌های مرتبط:</span>
+<a class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-surface-container-low text-on-surface font-label-md text-label-md hover:bg-surface-container transition-colors" href="#">
+<span class="material-symbols-outlined text-[16px] text-secondary">folder</span>
+<span>روانشناسی شناختی</span>
+</a>
+<a class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-surface-container-low text-on-surface font-label-md text-label-md hover:bg-surface-container transition-colors" href="#">
+<span class="material-symbols-outlined text-[16px] text-secondary">school</span>
+<span>آیلتس آکادمیک C1</span>
+</a>
+<a class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-surface-container-low text-on-surface font-label-md text-label-md hover:bg-surface-container transition-colors" href="#">
+<span class="material-symbols-outlined text-[16px] text-secondary">podcasts</span>
+<span>پادکست‌های علمی</span>
+</a>
+</div>
+</div>
+<!-- Left Column (RTL): Importance Score Ring -->
+<div class="lg:col-span-4 flex flex-col items-center justify-center p-6 rounded-xl bg-surface-container-low">
+<div class="relative w-32 h-32 flex items-center justify-center">
+<svg class="w-full h-full -rotate-90" viewbox="0 0 120 120">
+<circle class="text-surface-container-highest" cx="60" cy="60" fill="none" r="52" stroke="currentColor" stroke-width="10"></circle>
+<circle class="text-secondary transition-all duration-700" cx="60" cy="60" fill="none" r="52" stroke="currentColor" stroke-dasharray="326.72" stroke-dashoffset="26.14" stroke-linecap="round" stroke-width="10"></circle>
+</svg>
+<div class="absolute inset-0 flex flex-col items-center justify-center">
+<span class="font-headline-md text-headline-md text-on-surface font-ipa-mono" dir="ltr">92<span class="text-outline font-label-md">/100</span></span>
+</div>
+</div>
+<span class="mt-3 font-title-md text-title-md text-on-surface">امتیاز اهمیت واژه</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant text-center mt-1">بسیار پرکاربرد در متون آکادمیک و روانشناسی</span>
+</div>
+</div>
+</section>
+<!-- Meanings & Definitions Bento Grid -->
+<section class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+<!-- Persian Meaning & Contextual Meaning (5 cols) -->
+<div class="lg:col-span-5 flex flex-col gap-6">
+<div class="rounded-xl bg-surface-container-lowest p-6 shadow-sm flex flex-col gap-3">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-secondary flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[18px]">translate</span>
+<span>معنای فارسی</span>
+</span>
+<span class="font-label-sm text-label-sm text-outline">۰۱</span>
+</div>
+<p class="font-headline-md text-headline-md text-on-surface">
+            ناهماهنگی شناختی
+          </p>
+<p class="font-body-md text-body-md text-on-surface-variant">
+            تضاد درونی یا ناراحتی روانی که هنگام داشتن دو باور متناقض یا انجام رفتاری برخلاف باورها تجربه می‌شود.
+          </p>
+</div>
+<div class="rounded-xl bg-surface-container p-6 flex flex-col gap-3">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-primary flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[18px]">psychology</span>
+<span>معنای بافتی (Contextual)</span>
+</span>
+<span class="font-label-sm text-label-sm text-outline">۰۲</span>
+</div>
+<p class="font-body-lg text-body-lg text-on-surface">
+            فشار روانی ناشی از تضاد میان باورها و رفتار واقعی فرد در موقعیت‌های تصمیم‌گیری که معمولاً باعث توجیه رفتار می‌شود.
+          </p>
+</div>
+</div>
+<!-- English Definition & Example Sentence (7 cols) -->
+<div class="lg:col-span-7 flex flex-col gap-6">
+<div class="rounded-xl bg-surface-container-lowest p-6 shadow-sm flex flex-col gap-4">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-secondary flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[18px]">menu_book</span>
+<span>تعریف انگلیسی (English Definition)</span>
+</span>
+<span class="font-label-sm text-label-sm text-outline">۰۳</span>
+</div>
+<p class="font-body-en text-body-en text-on-surface leading-relaxed" dir="ltr">
+            The mental discomfort experienced by a person who holds two or more contradictory beliefs, ideas, or values at the same time, or is confronted by new information that conflicts with existing beliefs.
+          </p>
+</div>
+<div class="rounded-xl bg-surface-container-low p-6 flex flex-col gap-4">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-primary flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[18px]">format_quote</span>
+<span>جمله نمونه و ترجمه</span>
+</span>
+<span class="font-label-sm text-label-sm text-outline">۰۴</span>
+</div>
+<p class="font-body-en text-body-en text-on-surface" dir="ltr">
+            Smoking while knowing it causes severe health issues creates a strong sense of
+            <span class="px-2 py-0.5 rounded bg-secondary-container text-on-secondary-container font-medium">cognitive dissonance</span>
+            in many individuals.
+          </p>
+<p class="font-body-md text-body-md text-on-surface-variant">
+            سیگار کشیدن با وجود آگاهی از اینکه باعث مشکلات جدی سلامتی می‌شود، حس شدیدی از <span class="text-primary font-medium">ناهماهنگی شناختی</span> را در بسیاری از افراد ایجاد می‌کند.
+          </p>
+</div>
+</div>
+</section>
+<!-- Synonyms & Antonyms Section -->
+<section class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<div class="rounded-xl bg-surface-container-lowest p-6 shadow-sm flex flex-col gap-4">
+<div class="flex items-center gap-2 text-on-surface font-title-md text-title-md">
+<span class="material-symbols-outlined text-[20px] text-secondary">compare_arrows</span>
+<span>مترادف‌ها (Synonyms)</span>
+</div>
+<div class="flex flex-wrap gap-2" dir="ltr">
+<span class="px-3.5 py-1.5 rounded-full bg-surface-container text-on-surface font-body-en text-body-en hover:bg-secondary-container hover:text-on-secondary-container transition-colors cursor-pointer">Mental conflict</span>
+<span class="px-3.5 py-1.5 rounded-full bg-surface-container text-on-surface font-body-en text-body-en hover:bg-secondary-container hover:text-on-secondary-container transition-colors cursor-pointer">Inconsistency</span>
+<span class="px-3.5 py-1.5 rounded-full bg-surface-container text-on-surface font-body-en text-body-en hover:bg-secondary-container hover:text-on-secondary-container transition-colors cursor-pointer">Inner turmoil</span>
+<span class="px-3.5 py-1.5 rounded-full bg-surface-container text-on-surface font-body-en text-body-en hover:bg-secondary-container hover:text-on-secondary-container transition-colors cursor-pointer">Psychological tension</span>
+</div>
+</div>
+<div class="rounded-xl bg-surface-container-lowest p-6 shadow-sm flex flex-col gap-4">
+<div class="flex items-center gap-2 text-on-surface font-title-md text-title-md">
+<span class="material-symbols-outlined text-[20px] text-tertiary">swap_horiz</span>
+<span>متضادها (Antonyms)</span>
+</div>
+<div class="flex flex-wrap gap-2" dir="ltr">
+<span class="px-3.5 py-1.5 rounded-full bg-surface-container text-on-surface font-body-en text-body-en hover:bg-tertiary-fixed hover:text-on-tertiary-fixed transition-colors cursor-pointer">Cognitive consonance</span>
+<span class="px-3.5 py-1.5 rounded-full bg-surface-container text-on-surface font-body-en text-body-en hover:bg-tertiary-fixed hover:text-on-tertiary-fixed transition-colors cursor-pointer">Harmony</span>
+<span class="px-3.5 py-1.5 rounded-full bg-surface-container text-on-surface font-body-en text-body-en hover:bg-tertiary-fixed hover:text-on-tertiary-fixed transition-colors cursor-pointer">Alignment</span>
+</div>
+</div>
+</section>
+<!-- Source Transcript & Occurrences Section -->
+<section class="flex flex-col gap-5">
+<div class="flex flex-wrap items-center justify-between gap-4">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-xl bg-primary text-on-primary flex items-center justify-center shadow-sm">
+<span class="material-symbols-outlined text-[20px]">subtitles</span>
+</div>
+<div class="flex flex-col">
+<h3 class="font-headline-sm text-headline-sm text-on-surface">رونوشت منابع و موارد تکرار</h3>
+<span class="font-label-md text-label-md text-on-surface-variant">۳ مورد یافت‌شده در پادکست‌ها و ویدیوهای پردازش‌شده</span>
+</div>
+</div>
+<span class="px-3 py-1 rounded-full bg-surface-container text-on-surface-variant font-label-sm text-label-sm">
+          مرتب‌سازی: بر اساس زمان
+        </span>
+</div>
+<!-- Occurrences List -->
+<div class="flex flex-col gap-4">
+<!-- Occurrence 1 -->
+<article class="rounded-xl bg-surface-container-lowest p-6 shadow-sm hover:shadow-md transition-all flex flex-col gap-4">
+<div class="flex flex-wrap items-center justify-between gap-3">
+<div class="flex items-center gap-3 min-w-0">
+<span class="w-8 h-8 rounded-lg bg-secondary-container text-on-secondary-container flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[18px]">podcasts</span>
+</span>
+<div class="flex flex-col min-w-0">
+<span class="font-title-md text-title-md text-on-surface truncate">The Psychology of Decision Making — Ep. 42</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">پادکست علمی • پردازش شده در ۲ روز پیش</span>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<span class="px-3 py-1 rounded-lg bg-surface-container-low text-primary font-ipa-mono text-ipa-mono" dir="ltr">04:26</span>
+<button class="play-snippet-btn flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-primary-fixed text-on-primary-fixed hover:bg-primary hover:text-on-primary transition-colors font-label-sm text-label-sm" type="button">
+<span class="material-symbols-outlined text-[16px]">play_arrow</span>
+<span>پخش بخش</span>
+</button>
+</div>
+</div>
+<p class="font-body-en text-body-en text-on-surface bg-surface-container-low p-4 rounded-xl leading-relaxed" dir="ltr">
+            "...when consumers buy an expensive product and later notice flaws, they often experience <span class="px-1.5 py-0.5 rounded bg-secondary-container text-on-secondary-container font-medium">cognitive dissonance</span>, which leads them to rationalize their purchase."
+          </p>
+</article>
+<!-- Occurrence 2 -->
+<article class="rounded-xl bg-surface-container-lowest p-6 shadow-sm hover:shadow-md transition-all flex flex-col gap-4">
+<div class="flex flex-wrap items-center justify-between gap-3">
+<div class="flex items-center gap-3 min-w-0">
+<span class="w-8 h-8 rounded-lg bg-secondary-container text-on-secondary-container flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[18px]">smart_display</span>
+</span>
+<div class="flex flex-col min-w-0">
+<span class="font-title-md text-title-md text-on-surface truncate">Behavioral Economics Lecture: Why We Rationalize</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">ویدیو آموزشی • پردازش شده در هفته گذشته</span>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<span class="px-3 py-1 rounded-lg bg-surface-container-low text-primary font-ipa-mono text-ipa-mono" dir="ltr">14:12</span>
+<button class="play-snippet-btn flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-primary-fixed text-on-primary-fixed hover:bg-primary hover:text-on-primary transition-colors font-label-sm text-label-sm" type="button">
+<span class="material-symbols-outlined text-[16px]">play_arrow</span>
+<span>پخش بخش</span>
+</button>
+</div>
+</div>
+<p class="font-body-en text-body-en text-on-surface bg-surface-container-low p-4 rounded-xl leading-relaxed" dir="ltr">
+            "...Festinger's classic experiment demonstrated that <span class="px-1.5 py-0.5 rounded bg-secondary-container text-on-secondary-container font-medium">cognitive dissonance</span> can actually alter our attitudes when external rewards are insufficient."
+          </p>
+</article>
+<!-- Occurrence 3 -->
+<article class="rounded-xl bg-surface-container-lowest p-6 shadow-sm hover:shadow-md transition-all flex flex-col gap-4">
+<div class="flex flex-wrap items-center justify-between gap-3">
+<div class="flex items-center gap-3 min-w-0">
+<span class="w-8 h-8 rounded-lg bg-secondary-container text-on-secondary-container flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[18px]">article</span>
+</span>
+<div class="flex flex-col min-w-0">
+<span class="font-title-md text-title-md text-on-surface truncate">Harvard Business Review: Leading Through Change</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">مقاله تحلیلی • پردازش شده در ۲ هفته پیش</span>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<span class="px-3 py-1 rounded-lg bg-surface-container-low text-primary font-ipa-mono text-ipa-mono" dir="ltr">22:05</span>
+<button class="play-snippet-btn flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-primary-fixed text-on-primary-fixed hover:bg-primary hover:text-on-primary transition-colors font-label-sm text-label-sm" type="button">
+<span class="material-symbols-outlined text-[16px]">play_arrow</span>
+<span>پخش بخش</span>
+</button>
+</div>
+</div>
+<p class="font-body-en text-body-en text-on-surface bg-surface-container-low p-4 rounded-xl leading-relaxed" dir="ltr">
+            "...leaders must address the <span class="px-1.5 py-0.5 rounded bg-secondary-container text-on-secondary-container font-medium">cognitive dissonance</span> employees feel when company values clash with daily operational pressures."
+          </p>
+</article>
+</div>
+</section>
+<!-- Toast Notification for Interactive Feedback -->
+<div class="fixed bottom-6 left-6 z-50 hidden items-center gap-3 px-4 py-3 rounded-xl bg-primary text-on-primary shadow-xl font-label-md text-label-md" id="toast-feedback">
+<span class="material-symbols-outlined text-[18px]">check_circle</span>
+<span id="toast-message">عملیات با موفقیت انجام شد</span>
+</div>
+</div>
+<script>
+    (function () {
+      const toast = document.getElementById('toast-feedback');
+      const toastMsg = document.getElementById('toast-message');
+      let toastTimer = null;
+
+      function showToast(message) {
+        toastMsg.textContent = message;
+        toast.classList.remove('hidden');
+        toast.classList.add('flex');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toast.classList.add('hidden');
+          toast.classList.remove('flex');
+        }, 2600);
+      }
+
+      const playAudioBtn = document.getElementById('btn-play-audio');
+      const audioIcon = document.getElementById('audio-icon');
+      if (playAudioBtn) {
+        playAudioBtn.addEventListener('click', () => {
+          audioIcon.textContent = 'graphic_eq';
+          showToast('در حال پخش تلفظ: Cognitive Dissonance');
+          setTimeout(() => {
+            audioIcon.textContent = 'volume_up';
+          }, 1500);
+        });
+      }
+
+      document.getElementById('btn-edit-vocab')?.addEventListener('click', () => {
+        showToast('حالت ویرایش واژه فعال شد');
+      });
+
+      document.getElementById('btn-add-deck')?.addEventListener('click', () => {
+        showToast('پنجره انتخاب دسته باز شد');
+      });
+
+      document.getElementById('btn-study-flashcard')?.addEventListener('click', () => {
+        showToast('در حال انتقال به حالت مرور فلش‌کارت...');
+      });
+
+      document.querySelectorAll('.play-snippet-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          showToast('در حال پخش بخش انتخاب‌شده از رونوشت...');
+        });
+      });
+    })();
+  </script>
+</div></main>
+</div>
+</body></html>

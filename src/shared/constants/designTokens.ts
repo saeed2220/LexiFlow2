@@ -1,0 +1,17 @@
+export const WARM_PAPER_INK_TOKENS = {
+  background: '#F8F4EC',
+  backgroundWarm: '#FDF9F1',
+  surface: '#FFFCF6',
+  secondarySurface: '#F0E8DA',
+  primaryBrown: '#654936',
+  deepBrown: '#493326',
+  mediumBrown: '#87684F',
+  caramel: '#B98555',
+  terracotta: '#B86F50',
+  border: '#E5D9C8',
+  primaryText: '#342A23',
+  secondaryText: '#827365',
+  success: '#66816A',
+  warning: '#C18A48',
+  error: '#B65F50',
+} as const;

@@ -1,0 +1,67 @@
+/**
+ * Warm Paper & Ink — Authoritative Design Tokens for LexiFlow2
+ * Light-mode only, calm educational paper & espresso ink palette.
+ */
+:root {
+  /* Core Surfaces & Canvas */
+  --lf-bg: #F8F4EC;
+  --lf-bg-warm: #FDF9F1;
+  --lf-surface: #FFFCF6;
+  --lf-surface-low: #F7F3EB;
+  --lf-surface-secondary: #F0E8DA;
+  --lf-surface-high: #EAE0CF;
+  --lf-surface-highest: #E6E2DA;
+
+  /* Brand & Ink Accents */
+  --lf-primary: #654936;
+  --lf-primary-hover: #563C2B;
+  --lf-deep-brown: #493326;
+  --lf-brand-dark: #4C3321;
+  --lf-medium-brown: #87684F;
+  --lf-caramel: #B98555;
+  --lf-caramel-ink: #815529;
+  --lf-caramel-soft: #FFDCC0;
+  --lf-caramel-soft-ink: #2D1600;
+  --lf-terracotta: #B86F50;
+  --lf-primary-fixed: #FFDCC6;
+  --lf-primary-fixed-ink: #2B1707;
+
+  /* Borders & Hairlines */
+  --lf-border: #E5D9C8;
+  --lf-border-strong: #D3C3BB;
+
+  /* Typography Ink */
+  --lf-text-primary: #342A23;
+  --lf-text-ink: #1C1C17;
+  --lf-text-secondary: #827365;
+  --lf-text-variant: #4F453E;
+  --lf-text-muted: #81756D;
+  --lf-text-on-primary: #FFFCF6;
+
+  /* Semantic Status Colors */
+  --lf-success: #66816A;
+  --lf-success-bg: #EEF3EE;
+  --lf-success-ink: #2E4231;
+  --lf-warning: #C18A48;
+  --lf-warning-bg: #F9F0E3;
+  --lf-warning-ink: #5C3D18;
+  --lf-error: #B65F50;
+  --lf-error-hover: #9E4E40;
+  --lf-error-strong: #BA1A1A;
+  --lf-error-bg: #FFDAD6;
+  --lf-error-text: #93000A;
+
+  /* Elevation & Radius */
+  --lf-shadow-card: 0 4px 16px rgba(73, 51, 38, 0.06);
+  --lf-shadow-soft: 0 2px 8px rgba(73, 51, 38, 0.04);
+  --lf-radius-sm: 0.5rem;
+  --lf-radius-md: 0.75rem;
+  --lf-radius-lg: 1rem;
+  --lf-radius-xl: 1.25rem;
+  --lf-radius-pill: 9999px;
+
+  /* Typography Families */
+  --lf-font-fa: 'Vazirmatn', 'Inter', system-ui, -apple-system, sans-serif;
+  --lf-font-en: 'Inter', system-ui, -apple-system, sans-serif;
+  --lf-font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+}

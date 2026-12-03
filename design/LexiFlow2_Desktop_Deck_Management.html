@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+
+<html dir="rtl" lang="fa"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="web_dashboard" name="shell-type"/>
+<title>LexiFlow2 — صف پردازش متنی</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;family=Vazirmatn:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+    @layer base {
+      html, body { margin: 0; padding: 0; }
+      body { overscroll-behavior: none; }
+      main > :first-child { margin-top: 0 !important; }
+      main > :last-child { margin-bottom: 0 !important; }
+    }
+    ::-webkit-scrollbar { display: none; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+  </style>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "background": "#F8F4EC",
+            "surface": "#F8F4EC",
+            "surface-bright": "#FFFCF6",
+            "surface-container-lowest": "#FFFCF6",
+            "surface-container-low": "#F3EDE2",
+            "surface-container": "#EDE5D8",
+            "surface-container-high": "#E6DDD0",
+            "surface-container-highest": "#DFD5C6",
+            "primary": "#654936",
+            "primary-container": "#493326",
+            "on-primary": "#FFFFFF",
+            "primary-fixed": "#EFE4D6",
+            "on-primary-fixed": "#493326",
+            "secondary": "#815529",
+            "secondary-container": "#F2E4D4",
+            "on-secondary-container": "#5C412E",
+            "secondary-fixed": "#EFE4D6",
+            "on-secondary-fixed": "#493326",
+            "tertiary": "#4E6B50",
+            "tertiary-fixed": "#E2ECE3",
+            "on-tertiary-fixed": "#263D28",
+            "on-surface": "#493326",
+            "on-background": "#493326",
+            "on-surface-variant": "#756051",
+            "outline": "#9A8778",
+            "outline-variant": "#E5D9C8",
+            "error": "#BA1A1A",
+            "error-container": "#FCE4E0",
+            "on-error": "#FFFFFF",
+            "on-error-container": "#93000A"
+          },
+          fontFamily: {
+            sans: ["Vazirmatn", "Inter", "sans-serif"],
+            en: ["Inter", "sans-serif"],
+            mono: ["JetBrains Mono", "monospace"]
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-background font-sans text-on-surface antialiased">
+<!-- Sidebar Navigation (RTL Right) -->
+<aside class="fixed right-0 top-0 h-full w-72 bg-surface-container-lowest border-l border-outline-variant z-50 flex flex-col justify-between">
+<div class="flex flex-col flex-1 overflow-y-auto">
+<div class="p-6 flex items-center gap-3 border-b border-outline-variant/60">
+<div class="w-10 h-10 rounded-xl bg-primary flex items-center justify-center text-on-primary shadow-sm shrink-0">
+<span class="material-symbols-outlined text-[22px]">auto_stories</span>
+</div>
+<div class="flex flex-col">
+<span class="font-en text-lg font-bold text-primary leading-none tracking-tight">LexiFlow2</span>
+<span class="text-xs text-on-surface-variant font-medium mt-1">استودیو هوشمند واژگان</span>
+</div>
+</div>
+<nav class="px-4 flex flex-col gap-1 mt-4">
+<a class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-medium text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-all" href="#">
+<span class="material-symbols-outlined text-[20px]">dashboard</span>
+<span>داشبورد</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-medium text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-all" href="#">
+<span class="material-symbols-outlined text-[20px]">add_circle</span>
+<span>افزودن محتوا</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-medium text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-all" href="#">
+<span class="material-symbols-outlined text-[20px]">library_books</span>
+<span>کتابخانه من</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-medium text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-all" href="#">
+<span class="material-symbols-outlined text-[20px]">style</span>
+<span>فلش‌کارت‌ها</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-medium text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-all" href="#">
+<span class="material-symbols-outlined text-[20px]">school</span>
+<span>مرور و تمرین</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-medium text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-all" href="#">
+<span class="material-symbols-outlined text-[20px]">analytics</span>
+<span>پیشرفت و تحلیل</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-bold bg-primary text-on-primary shadow-sm transition-all" href="#">
+<span class="material-symbols-outlined text-[20px]">fact_check</span>
+<span>صف پردازش متنی</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-medium text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-all" href="#">
+<span class="material-symbols-outlined text-[20px]">settings</span>
+<span>تنظیمات</span>
+</a>
+</nav>
+</div>
+<!-- Streak & Daily Goal Card -->
+<div class="p-4 flex flex-col gap-3 bg-surface-container-low mx-4 mb-4 rounded-xl border border-outline-variant">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-secondary text-[20px]">local_fire_department</span>
+<span class="text-sm font-semibold text-on-surface"><span class="font-mono tabular-nums">14</span> روز پیوسته</span>
+</div>
+<span class="text-[11px] px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-bold">۵٪ برتر</span>
+</div>
+<div class="flex flex-col gap-1.5">
+<div class="flex items-center justify-between text-xs">
+<span class="text-on-surface-variant">هدف روزانه</span>
+<span class="font-bold text-primary font-mono tabular-nums">42/50</span>
+</div>
+<div class="w-full h-2 rounded-full bg-surface-container-highest overflow-hidden">
+<div class="h-full rounded-full bg-primary" style="width: 84%;"></div>
+</div>
+</div>
+<div class="flex items-center justify-between pt-2 border-t border-outline-variant">
+<span class="text-xs text-on-surface-variant">زبان رابط</span>
+<button class="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-surface-container-lowest border border-outline-variant text-xs hover:bg-surface-container transition-colors" type="button">
+<span class="font-bold text-primary">فارسی</span>
+<span class="text-outline">/</span>
+<span class="font-en text-on-surface-variant font-medium">EN</span>
+</button>
+</div>
+</div>
+</aside>
+<!-- Main Layout Container -->
+<div class="pr-72">
+<!-- Top Header -->
+<header class="fixed top-0 left-0 right-72 h-16 bg-surface/90 backdrop-blur-md border-b border-outline-variant z-40 flex items-center justify-between px-6">
+<div class="flex items-center gap-4 flex-1 max-w-xl">
+<div class="relative w-full">
+<span class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 text-outline text-[20px]">search</span>
+<input class="w-full pr-10 pl-4 py-2 rounded-xl bg-surface-container-lowest border border-outline-variant text-on-surface text-sm placeholder:text-outline focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all" placeholder="جستجوی واژگان، دسته‌ها یا کارهای متنی..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-3">
+<button class="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-primary text-on-primary text-sm font-semibold shadow-sm hover:bg-primary-container transition-all" type="button">
+<span class="material-symbols-outlined text-[18px]">add</span>
+<span>افزودن محتوا</span>
+</button>
+<button aria-label="اعلان‌ها" class="relative p-2 rounded-xl bg-surface-container-lowest border border-outline-variant text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low transition-colors" type="button">
+<span class="material-symbols-outlined text-[20px]">notifications</span>
+<span class="absolute top-1.5 left-1.5 w-2 h-2 rounded-full bg-error ring-2 ring-surface-container-lowest"></span>
+</button>
+<div class="w-9 h-9 rounded-full bg-primary flex items-center justify-center text-on-primary">
+<span class="material-symbols-outlined text-[18px]">person</span>
+</div>
+</div>
+</header>
+<!-- Main Workspace -->
+<main class="relative pt-16 w-full min-h-screen bg-background"><div class="flex flex-col w-full">
+<div class="w-full max-w-[1120px] mx-auto px-6 py-8 flex flex-col gap-8">
+<!-- Top Bar: Sync Status & Create Deck -->
+<section class="flex flex-wrap items-center justify-between gap-4 bg-surface-container-low rounded-xl p-5 shadow-sm">
+<div class="flex items-center gap-4 min-w-0">
+<div class="w-11 h-11 rounded-xl bg-primary text-on-primary flex items-center justify-center shrink-0 shadow-sm">
+<span class="material-symbols-outlined text-[22px]">style</span>
+</div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-2.5 flex-wrap">
+<h1 class="font-headline-md text-headline-md text-on-surface truncate">مدیریت دسته‌های واژگان</h1>
+<span class="font-label-sm text-label-sm px-2.5 py-0.5 rounded-full bg-secondary-fixed text-on-secondary-fixed">FSRS-6</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant truncate">سازمان‌دهی، همگام‌سازی و تخصیص واژگان به دسته‌های مرور هوشمند</p>
+</div>
+</div>
+<div class="flex items-center gap-3 flex-wrap">
+<!-- Sync Status Pill (Interactive) -->
+<button class="flex items-center gap-2.5 px-3.5 py-2 rounded-xl bg-surface-container-lowest text-on-surface shadow-sm hover:bg-surface-container transition-all" id="syncToggleBtn" onclick="toggleSyncMode()" type="button">
+<span class="material-symbols-outlined text-[18px] text-secondary" id="syncIcon">cloud_done</span>
+<div class="flex flex-col items-start">
+<span class="font-label-md text-label-md text-on-surface leading-none" id="syncTitle">همگام‌سازی ابری فعال</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant mt-0.5" id="syncSub">آخرین ذخیره: ۲ دقیقه پیش</span>
+</div>
+</button>
+<!-- Create Deck CTA -->
+<button class="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-primary text-on-primary font-label-md text-label-md shadow-sm hover:bg-primary-container transition-all" onclick="openCreateToast()" type="button">
+<span class="material-symbols-outlined text-[20px]">add</span>
+<span>ساخت دسته جدید</span>
+</button>
+</div>
+</section>
+<!-- Main Split Workspace: Deck Overview Grid (7 cols) + Deck Details & Vocab Assignment (5 cols) -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+<!-- Left/Main Column: Deck Overview Cards -->
+<div class="lg:col-span-7 flex flex-col gap-5">
+<!-- Section Header + FSRS-6 Summary Strip -->
+<div class="flex items-center justify-between gap-4">
+<div class="flex items-center gap-2">
+<span class="font-headline-sm text-headline-sm text-on-surface">دسته‌های شما</span>
+<span class="font-ipa-mono text-ipa-mono px-2 py-0.5 rounded-full bg-surface-container text-on-surface-variant">4</span>
+</div>
+<div class="flex items-center gap-2 bg-surface-container-low px-3 py-1.5 rounded-xl">
+<svg class="w-4 h-4 text-secondary" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path d="M3 17l6-6 4 4 8-8" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+<span class="font-label-sm text-label-sm text-on-surface-variant">میانگین یادآوری: <strong class="font-ipa-mono text-ipa-mono text-on-surface">92%</strong></span>
+</div>
+</div>
+<!-- Deck Cards Stack -->
+<div class="flex flex-col gap-4" id="deckList">
+<!-- Deck 1 (Selected) -->
+<article class="deck-card cursor-pointer rounded-xl bg-surface-container-lowest p-5 shadow-md transition-all hover:shadow-lg" data-deck="academic" onclick="selectDeck('academic')">
+<div class="flex items-start justify-between gap-4">
+<div class="flex flex-col gap-1 min-w-0">
+<div class="flex items-center gap-2.5 flex-wrap">
+<h2 class="font-title-md text-title-md text-on-surface">واژگان آکادمیک و پژوهشی</h2>
+<span class="font-body-en text-body-en text-on-surface-variant bg-surface-container px-2.5 py-0.5 rounded-lg" dir="ltr">Academic &amp; Research</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant line-clamp-2">واژگان کلیدی مقالات علمی، ساختارهای استدلالی و اصطلاحات دانشگاهی سطح C1.</p>
+</div>
+<div class="flex flex-col items-end shrink-0">
+<span class="font-label-sm text-label-sm px-2.5 py-1 rounded-full bg-secondary-container text-on-secondary-container">۱۸ کارت موعددار</span>
+</div>
+</div>
+<!-- Metrics & Progress -->
+<div class="mt-4 flex flex-col gap-2">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-4">
+<span class="font-label-md text-label-md text-on-surface-variant flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px]">layers</span>
+<span class="font-ipa-mono text-ipa-mono text-on-surface">124</span> کارت
+                  </span>
+<span class="font-label-md text-label-md text-on-surface-variant flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px]">schedule</span>
+                    مرور بعدی: امروز
+                  </span>
+</div>
+<span class="font-ipa-mono text-ipa-mono text-primary">78%</span>
+</div>
+<div class="w-full h-2 rounded-full bg-surface-container overflow-hidden">
+<div class="h-full rounded-full bg-primary transition-all duration-500" style="width: 78%;"></div>
+</div>
+</div>
+<!-- Actions -->
+<div class="mt-4 pt-3 flex items-center justify-between gap-2 bg-surface-container-low/60 -mx-5 -mb-5 px-5 py-3 rounded-b-xl">
+<button class="flex items-center gap-1.5 px-4 py-1.5 rounded-lg bg-primary text-on-primary font-label-md text-label-md hover:bg-primary-container transition-colors" onclick="event.stopPropagation()" type="button">
+<span class="material-symbols-outlined text-[18px]">play_arrow</span>
+<span>مرور کارت‌های موعددار</span>
+</button>
+<div class="flex items-center gap-1.5">
+<button aria-label="ویرایش دسته" class="p-2 rounded-lg text-on-surface-variant hover:bg-surface-container transition-colors" onclick="event.stopPropagation(); selectDeck('academic')" type="button">
+<span class="material-symbols-outlined text-[18px]">edit</span>
+</button>
+<button aria-label="حذف دسته" class="p-2 rounded-lg text-error hover:bg-error-container/50 transition-colors" onclick="event.stopPropagation(); openDeleteModal('واژگان آکادمیک و پژوهشی')" type="button">
+<span class="material-symbols-outlined text-[18px]">delete</span>
+</button>
+</div>
+</div>
+</article>
+<!-- Deck 2 -->
+<article class="deck-card cursor-pointer rounded-xl bg-surface-container-low p-5 shadow-sm transition-all hover:bg-surface-container-lowest hover:shadow-md" data-deck="daily" onclick="selectDeck('daily')">
+<div class="flex items-start justify-between gap-4">
+<div class="flex flex-col gap-1 min-w-0">
+<div class="flex items-center gap-2.5 flex-wrap">
+<h2 class="font-title-md text-title-md text-on-surface">اصطلاحات محاوره‌ای روزمره</h2>
+<span class="font-body-en text-body-en text-on-surface-variant bg-surface-container px-2.5 py-0.5 rounded-lg" dir="ltr">Everyday Idioms</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant line-clamp-2">عبارات پرکاربرد در مکالمات طبیعی، فیلم‌ها و پادکست‌های انگلیسی.</p>
+</div>
+<div class="flex flex-col items-end shrink-0">
+<span class="font-label-sm text-label-sm px-2.5 py-1 rounded-full bg-tertiary-fixed text-on-tertiary-fixed">۷ کارت موعددار</span>
+</div>
+</div>
+<div class="mt-4 flex flex-col gap-2">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-4">
+<span class="font-label-md text-label-md text-on-surface-variant flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px]">layers</span>
+<span class="font-ipa-mono text-ipa-mono text-on-surface">68</span> کارت
+                  </span>
+<span class="font-label-md text-label-md text-on-surface-variant flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px]">schedule</span>
+                    مرور بعدی: امروز
+                  </span>
+</div>
+<span class="font-ipa-mono text-ipa-mono text-secondary">54%</span>
+</div>
+<div class="w-full h-2 rounded-full bg-surface-container overflow-hidden">
+<div class="h-full rounded-full bg-secondary transition-all duration-500" style="width: 54%;"></div>
+</div>
+</div>
+<div class="mt-4 pt-3 flex items-center justify-between gap-2 bg-surface-container/60 -mx-5 -mb-5 px-5 py-3 rounded-b-xl">
+<button class="flex items-center gap-1.5 px-4 py-1.5 rounded-lg bg-primary text-on-primary font-label-md text-label-md hover:bg-primary-container transition-colors" onclick="event.stopPropagation()" type="button">
+<span class="material-symbols-outlined text-[18px]">play_arrow</span>
+<span>مرور کارت‌های موعددار</span>
+</button>
+<div class="flex items-center gap-1.5">
+<button aria-label="ویرایش دسته" class="p-2 rounded-lg text-on-surface-variant hover:bg-surface-container transition-colors" onclick="event.stopPropagation(); selectDeck('daily')" type="button">
+<span class="material-symbols-outlined text-[18px]">edit</span>
+</button>
+<button aria-label="حذف دسته" class="p-2 rounded-lg text-error hover:bg-error-container/50 transition-colors" onclick="event.stopPropagation(); openDeleteModal('اصطلاحات محاوره‌ای روزمره')" type="button">
+<span class="material-symbols-outlined text-[18px]">delete</span>
+</button>
+</div>
+</div>
+</article>
+<!-- Deck 3 -->
+<article class="deck-card cursor-pointer rounded-xl bg-surface-container-low p-5 shadow-sm transition-all hover:bg-surface-container-lowest hover:shadow-md" data-deck="business" onclick="selectDeck('business')">
+<div class="flex items-start justify-between gap-4">
+<div class="flex flex-col gap-1 min-w-0">
+<div class="flex items-center gap-2.5 flex-wrap">
+<h2 class="font-title-md text-title-md text-on-surface">مکاتبات و جلسات کاری</h2>
+<span class="font-body-en text-body-en text-on-surface-variant bg-surface-container px-2.5 py-0.5 rounded-lg" dir="ltr">Business English</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant line-clamp-2">واژگان تخصصی مذاکره، گزارش‌نویسی و ایمیل‌های رسمی.</p>
+</div>
+<div class="flex flex-col items-end shrink-0">
+<span class="font-label-sm text-label-sm px-2.5 py-1 rounded-full bg-surface-container text-on-surface-variant">۰ کارت موعددار</span>
+</div>
+</div>
+<div class="mt-4 flex flex-col gap-2">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-4">
+<span class="font-label-md text-label-md text-on-surface-variant flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px]">layers</span>
+<span class="font-ipa-mono text-ipa-mono text-on-surface">42</span> کارت
+                  </span>
+<span class="font-label-md text-label-md text-on-surface-variant flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px]">check_circle</span>
+                    تکمیل شده
+                  </span>
+</div>
+<span class="font-ipa-mono text-ipa-mono text-primary">95%</span>
+</div>
+<div class="w-full h-2 rounded-full bg-surface-container overflow-hidden">
+<div class="h-full rounded-full bg-primary transition-all duration-500" style="width: 95%;"></div>
+</div>
+</div>
+<div class="mt-4 pt-3 flex items-center justify-between gap-2 bg-surface-container/60 -mx-5 -mb-5 px-5 py-3 rounded-b-xl">
+<button class="flex items-center gap-1.5 px-4 py-1.5 rounded-lg bg-surface-container-highest text-on-surface font-label-md text-label-md hover:bg-surface-container transition-colors" onclick="event.stopPropagation()" type="button">
+<span class="material-symbols-outlined text-[18px]">replay</span>
+<span>مرور آزاد</span>
+</button>
+<div class="flex items-center gap-1.5">
+<button aria-label="ویرایش دسته" class="p-2 rounded-lg text-on-surface-variant hover:bg-surface-container transition-colors" onclick="event.stopPropagation(); selectDeck('business')" type="button">
+<span class="material-symbols-outlined text-[18px]">edit</span>
+</button>
+<button aria-label="حذف دسته" class="p-2 rounded-lg text-error hover:bg-error-container/50 transition-colors" onclick="event.stopPropagation(); openDeleteModal('مکاتبات و جلسات کاری')" type="button">
+<span class="material-symbols-outlined text-[18px]">delete</span>
+</button>
+</div>
+</div>
+</article>
+</div>
+<!-- Subtle State Indicators Strip (Loading / Empty / Error) -->
+<div class="rounded-xl bg-surface-container-low p-4 flex flex-col gap-3">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-on-surface-variant">وضعیت‌های سیستم (پیش‌نمایش)</span>
+<span class="font-label-sm text-label-sm text-outline">UI State Indicators</span>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+<!-- Loading State -->
+<div class="rounded-lg bg-surface-container-lowest p-3 flex items-center gap-2.5 shadow-sm">
+<span class="material-symbols-outlined text-[18px] text-secondary animate-spin">progress_activity</span>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-on-surface">در حال بارگذاری...</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">همگام‌سازی FSRS-6</span>
+</div>
+</div>
+<!-- Empty State -->
+<div class="rounded-lg bg-surface-container-lowest p-3 flex items-center gap-2.5 shadow-sm">
+<span class="material-symbols-outlined text-[18px] text-outline">inbox</span>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-on-surface">دسته‌ای یافت نشد</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">یک دسته جدید بسازید</span>
+</div>
+</div>
+<!-- Error State -->
+<div class="rounded-lg bg-error-container/60 p-3 flex items-center gap-2.5 shadow-sm">
+<span class="material-symbols-outlined text-[18px] text-error">error_outline</span>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-on-error-container">خطا در اتصال</span>
+<span class="font-label-sm text-label-sm text-on-error-container/80">تلاش مجدد خودکار</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Column: Deck Details & Vocabulary Assignment Panel -->
+<aside class="lg:col-span-5 rounded-xl bg-surface-container-lowest p-6 shadow-md flex flex-col gap-5 sticky top-20">
+<div class="flex items-start justify-between gap-3">
+<div class="flex flex-col gap-1">
+<span class="font-label-sm text-label-sm text-secondary">جزئیات دسته و تخصیص واژگان</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface" id="panelDeckTitle">واژگان آکادمیک و پژوهشی</h3>
+<span class="font-body-en text-body-en text-on-surface-variant" dir="ltr" id="panelDeckEn">Academic &amp; Research</span>
+</div>
+<span class="font-ipa-mono text-ipa-mono px-3 py-1 rounded-full bg-primary-fixed text-on-primary-fixed" id="panelAssignedCount">124 واژه</span>
+</div>
+<!-- Quick Search inside Vocabulary Assignment -->
+<div class="relative">
+<span class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 text-outline text-[18px]">search</span>
+<input class="w-full pr-10 pl-3 py-2 rounded-lg bg-surface-container-low text-on-surface font-body-md text-body-md placeholder:text-outline focus:outline-none focus:bg-surface-container transition-colors" id="vocabSearchInput" oninput="filterVocab(this.value)" placeholder="جستجوی واژه برای افزودن یا حذف..." type="text"/>
+</div>
+<!-- Vocabulary Assignment List -->
+<div class="flex flex-col gap-2.5 max-h-[380px] overflow-y-auto pr-1" id="vocabAssignList">
+<!-- Vocab Item 1 (Assigned) -->
+<div class="vocab-item flex items-center justify-between gap-3 p-3 rounded-xl bg-surface-container-low transition-colors">
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-2" dir="ltr">
+<span class="font-body-en text-body-en text-on-surface font-medium">Ubiquitous</span>
+<span class="font-ipa-mono text-ipa-mono text-on-surface-variant">/juːˈbɪk.wɪ.təs/</span>
+</div>
+<span class="font-body-md text-body-md text-on-surface-variant truncate">همه‌جا حاضر، فراگیر</span>
+</div>
+<button class="shrink-0 flex items-center gap-1 px-3 py-1.5 rounded-lg bg-primary text-on-primary font-label-sm text-label-sm hover:bg-primary-container transition-colors" data-assigned="true" onclick="toggleVocab(this)" type="button">
+<span class="material-symbols-outlined text-[16px]">check</span>
+<span>افزوده‌شده</span>
+</button>
+</div>
+<!-- Vocab Item 2 (Assigned) -->
+<div class="vocab-item flex items-center justify-between gap-3 p-3 rounded-xl bg-surface-container-low transition-colors">
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-2" dir="ltr">
+<span class="font-body-en text-body-en text-on-surface font-medium">Ephemeral</span>
+<span class="font-ipa-mono text-ipa-mono text-on-surface-variant">/ɪˈfem.ər.əl/</span>
+</div>
+<span class="font-body-md text-body-md text-on-surface-variant truncate">زودگذر، ناپایدار</span>
+</div>
+<button class="shrink-0 flex items-center gap-1 px-3 py-1.5 rounded-lg bg-primary text-on-primary font-label-sm text-label-sm hover:bg-primary-container transition-colors" data-assigned="true" onclick="toggleVocab(this)" type="button">
+<span class="material-symbols-outlined text-[16px]">check</span>
+<span>افزوده‌شده</span>
+</button>
+</div>
+<!-- Vocab Item 3 (Unassigned) -->
+<div class="vocab-item flex items-center justify-between gap-3 p-3 rounded-xl bg-surface-container-low/50 transition-colors">
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-2" dir="ltr">
+<span class="font-body-en text-body-en text-on-surface font-medium">Pragmatic</span>
+<span class="font-ipa-mono text-ipa-mono text-on-surface-variant">/præɡˈmæt.ɪk/</span>
+</div>
+<span class="font-body-md text-body-md text-on-surface-variant truncate">عمل‌گرا، واقع‌بینانه</span>
+</div>
+<button class="shrink-0 flex items-center gap-1 px-3 py-1.5 rounded-lg bg-surface-container text-on-surface font-label-sm text-label-sm hover:bg-secondary-container hover:text-on-secondary-container transition-colors" data-assigned="false" onclick="toggleVocab(this)" type="button">
+<span class="material-symbols-outlined text-[16px]">add</span>
+<span>افزودن</span>
+</button>
+</div>
+<!-- Vocab Item 4 (Unassigned) -->
+<div class="vocab-item flex items-center justify-between gap-3 p-3 rounded-xl bg-surface-container-low/50 transition-colors">
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-2" dir="ltr">
+<span class="font-body-en text-body-en text-on-surface font-medium">Ambiguous</span>
+<span class="font-ipa-mono text-ipa-mono text-on-surface-variant">/æmˈbɪɡ.ju.əs/</span>
+</div>
+<span class="font-body-md text-body-md text-on-surface-variant truncate">مبهم، دوپهلو</span>
+</div>
+<button class="shrink-0 flex items-center gap-1 px-3 py-1.5 rounded-lg bg-surface-container text-on-surface font-label-sm text-label-sm hover:bg-secondary-container hover:text-on-secondary-container transition-colors" data-assigned="false" onclick="toggleVocab(this)" type="button">
+<span class="material-symbols-outlined text-[16px]">add</span>
+<span>افزودن</span>
+</button>
+</div>
+</div>
+<!-- Panel Footer -->
+<div class="pt-3 flex items-center justify-between gap-3 bg-surface-container-low -mx-6 -mb-6 px-6 py-4 rounded-b-xl">
+<span class="font-label-sm text-label-sm text-on-surface-variant">تغییرات به‌صورت خودکار ذخیره می‌شوند</span>
+<button class="font-label-md text-label-md text-error hover:underline" onclick="openDeleteModal(document.getElementById('panelDeckTitle').textContent)" type="button">حذف این دسته</button>
+</div>
+</aside>
+</div>
+</div>
+<!-- Delete Deck Confirmation Dialog Preview -->
+<div class="hidden fixed inset-0 z-50 bg-on-surface/40 backdrop-blur-sm flex items-center justify-center p-4" id="deleteModal">
+<div class="w-full max-w-md rounded-xl bg-surface-container-lowest p-6 shadow-xl flex flex-col gap-4">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-error-container text-on-error-container flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[22px]">warning</span>
+</div>
+<div class="flex flex-col">
+<h3 class="font-headline-sm text-headline-sm text-on-surface">حذف دسته واژگان</h3>
+<span class="font-label-sm text-label-sm text-on-surface-variant">این عملیات قابل بازگشت نیست</span>
+</div>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant">
+        آیا از حذف دسته <strong class="text-on-surface" id="deleteDeckName">«واژگان آکادمیک و پژوهشی»</strong> مطمئن هستید؟ واژگان این دسته در کتابخانه اصلی شما باقی می‌مانند، اما تاریخچه مرور FSRS-6 این دسته حذف خواهد شد.
+      </p>
+<div class="flex items-center justify-end gap-3 pt-2">
+<button class="px-4 py-2 rounded-lg bg-surface-container text-on-surface font-label-md text-label-md hover:bg-surface-container-high transition-colors" onclick="closeDeleteModal()" type="button">انصراف</button>
+<button class="px-4 py-2 rounded-lg bg-error text-on-error font-label-md text-label-md hover:opacity-90 transition-opacity" onclick="closeDeleteModal()" type="button">تایید و حذف دسته</button>
+</div>
+</div>
+</div>
+<script>
+    const deckData = {
+      academic: { title: 'واژگان آکادمیک و پژوهشی', en: 'Academic & Research', count: 124 },
+      daily: { title: 'اصطلاحات محاوره‌ای روزمره', en: 'Everyday Idioms', count: 68 },
+      business: { title: 'مکاتبات و جلسات کاری', en: 'Business English', count: 42 }
+    };
+
+    let isCloudSync = true;
+    function toggleSyncMode() {
+      isCloudSync = !isCloudSync;
+      const icon = document.getElementById('syncIcon');
+      const title = document.getElementById('syncTitle');
+      const sub = document.getElementById('syncSub');
+      if (isCloudSync) {
+        icon.textContent = 'cloud_done';
+        icon.className = 'material-symbols-outlined text-[18px] text-secondary';
+        title.textContent = 'همگام‌سازی ابری فعال';
+        sub.textContent = 'آخرین ذخیره: ۲ دقیقه پیش';
+      } else {
+        icon.textContent = 'laptop_mac';
+        icon.className = 'material-symbols-outlined text-[18px] text-on-surface-variant';
+        title.textContent = 'حالت مهمان (ذخیره محلی)';
+        sub.textContent = 'فقط در این مرورگر ذخیره می‌شود';
+      }
+    }
+
+    function selectDeck(key) {
+      const data = deckData[key];
+      if (!data) return;
+      document.getElementById('panelDeckTitle').textContent = data.title;
+      document.getElementById('panelDeckEn').textContent = data.en;
+      document.getElementById('panelAssignedCount').textContent = data.count + ' واژه';
+
+      document.querySelectorAll('.deck-card').forEach(card => {
+        if (card.dataset.deck === key) {
+          card.classList.remove('bg-surface-container-low', 'shadow-sm');
+          card.classList.add('bg-surface-container-lowest', 'shadow-md');
+        } else {
+          card.classList.remove('bg-surface-container-lowest', 'shadow-md');
+          card.classList.add('bg-surface-container-low', 'shadow-sm');
+        }
+      });
+    }
+
+    function toggleVocab(btn) {
+      const assigned = btn.getAttribute('data-assigned') === 'true';
+      if (assigned) {
+        btn.setAttribute('data-assigned', 'false');
+        btn.className = 'shrink-0 flex items-center gap-1 px-3 py-1.5 rounded-lg bg-surface-container text-on-surface font-label-sm text-label-sm hover:bg-secondary-container hover:text-on-secondary-container transition-colors';
+        btn.innerHTML = '<span class="material-symbols-outlined text-[16px]">add</span><span>افزودن</span>';
+      } else {
+        btn.setAttribute('data-assigned', 'true');
+        btn.className = 'shrink-0 flex items-center gap-1 px-3 py-1.5 rounded-lg bg-primary text-on-primary font-label-sm text-label-sm hover:bg-primary-container transition-colors';
+        btn.innerHTML = '<span class="material-symbols-outlined text-[16px]">check</span><span>افزوده‌شده</span>';
+      }
+    }
+
+    function filterVocab(query) {
+      const q = query.trim().toLowerCase();
+      document.querySelectorAll('.vocab-item').forEach(item => {
+        const text = item.textContent.toLowerCase();
+        item.style.display = text.includes(q) ? 'flex' : 'none';
+      });
+    }
+
+    function openDeleteModal(name) {
+      document.getElementById('deleteDeckName').textContent = '«' + name + '»';
+      document.getElementById('deleteModal').classList.remove('hidden');
+    }
+
+    function closeDeleteModal() {
+      document.getElementById('deleteModal').classList.add('hidden');
+    }
+
+    function openCreateToast() {
+      const btn = event.currentTarget;
+      const original = btn.innerHTML;
+      btn.innerHTML = '<span class="material-symbols-outlined text-[20px]">check</span><span>آماده ساخت دسته</span>';
+      setTimeout(() => { btn.innerHTML = original; }, 1600);
+    }
+  </script>
+</div></main>
+</div>
+</body></html>

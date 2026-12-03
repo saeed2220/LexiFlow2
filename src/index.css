@@ -1,0 +1,86 @@
+@import "tailwindcss";
+@import "./styles/tokens.css";
+@import "./styles/bidi.css";
+
+@theme {
+  --color-cream: var(--lf-bg);
+  --color-cream-warm: var(--lf-bg-warm);
+  --color-ivory: var(--lf-surface);
+  --color-beige: var(--lf-surface-secondary);
+  --color-surface-low: var(--lf-surface-low);
+  --color-surface-high: var(--lf-surface-high);
+  --color-primary-brown: var(--lf-primary);
+  --color-deep-brown: var(--lf-deep-brown);
+  --color-brand-dark: var(--lf-brand-dark);
+  --color-medium-brown: var(--lf-medium-brown);
+  --color-caramel: var(--lf-caramel);
+  --color-caramel-ink: var(--lf-caramel-ink);
+  --color-caramel-soft: var(--lf-caramel-soft);
+  --color-caramel-soft-ink: var(--lf-caramel-soft-ink);
+  --color-terracotta: var(--lf-terracotta);
+  --color-primary-fixed: var(--lf-primary-fixed);
+  --color-primary-fixed-ink: var(--lf-primary-fixed-ink);
+  --color-warm-border: var(--lf-border);
+  --color-warm-border-strong: var(--lf-border-strong);
+  --color-ink-primary: var(--lf-text-primary);
+  --color-ink-secondary: var(--lf-text-secondary);
+  --color-ink-variant: var(--lf-text-variant);
+  --color-ink-muted: var(--lf-text-muted);
+  --color-semantic-success: var(--lf-success);
+  --color-success-surface: var(--lf-success-bg);
+  --color-success-ink: var(--lf-success-ink);
+  --color-semantic-warning: var(--lf-warning);
+  --color-warning-surface: var(--lf-warning-bg);
+  --color-warning-ink: var(--lf-warning-ink);
+  --color-semantic-error: var(--lf-error);
+  --color-danger-hover: var(--lf-error-hover);
+  --color-error-strong: var(--lf-error-strong);
+  --color-error-container: var(--lf-error-bg);
+  --color-on-error-container: var(--lf-error-text);
+
+  --shadow-paper-card: var(--lf-shadow-card);
+
+  --font-sans: "Vazirmatn", "Inter", system-ui, sans-serif;
+  --font-en: "Inter", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+@layer base {
+  html {
+    direction: rtl;
+    background-color: var(--lf-bg);
+    color: var(--lf-text-primary);
+    font-family: var(--lf-font-fa);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+    min-height: 100dvh;
+    background-color: var(--lf-bg);
+    color: var(--lf-text-primary);
+    font-family: var(--lf-font-fa);
+    overflow-x: clip;
+  }
+
+  /* Material Symbols Outlined baseline alignment */
+  .material-symbols-outlined {
+    font-family: "Material Symbols Outlined";
+    font-weight: 400;
+    font-style: normal;
+    line-height: 1;
+    letter-spacing: normal;
+    text-transform: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    white-space: nowrap;
+    word-wrap: normal;
+    direction: ltr;
+    -webkit-font-smoothing: antialiased;
+    user-select: none;
+    flex-shrink: 0;
+  }
+}
