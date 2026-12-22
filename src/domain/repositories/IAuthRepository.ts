@@ -1,4 +1,4 @@
-import type {AuthSessionState} from '../entities/User';
+import type {AuthSessionState, UserProfile, Workspace} from '../entities/User';
 
 export interface AuthIntentResult {
   readonly accepted: boolean;
@@ -12,6 +12,11 @@ export interface AuthIntentResult {
 
 export interface IAuthRepository {
   getCurrentSession(): Promise<AuthSessionState>;
+  restoreLocalSession(): Promise<AuthSessionState>;
+  saveLocalGuestSession(
+    profile: UserProfile,
+    workspace: Workspace,
+  ): Promise<AuthSessionState>;
   previewSignIn(email: string): Promise<AuthIntentResult>;
   previewSignUp(displayName: string, email: string): Promise<AuthIntentResult>;
   previewPasswordReset(email: string): Promise<AuthIntentResult>;

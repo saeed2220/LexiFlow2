@@ -5,19 +5,29 @@ import {
   Button,
   LtrText,
   MaterialIcon,
+  StateNotice,
   useAppContainer,
 } from '../../../shared';
 
 export function GuestEntryCard() {
   const navigate = useNavigate();
-  const {enterGuestPreview} = useAppContainer();
+  const {enterGuestPreview, sessionStatus} = useAppContainer();
   const [isEntering, setIsEntering] = useState(false);
+  const [entryErrorFa, setEntryErrorFa] = useState<string | null>(null);
 
   const handleEnterGuest = async (): Promise<void> => {
     setIsEntering(true);
-    await enterGuestPreview();
-    setIsEntering(false);
-    navigate(APP_ROUTES.DASHBOARD);
+    setEntryErrorFa(null);
+    try {
+      await enterGuestPreview();
+      navigate(APP_ROUTES.DASHBOARD);
+    } catch {
+      setEntryErrorFa(
+        'ایجاد یا بازیابی نشست مهمان در حافظه محلی مرورگر با خطا مواجه شد.',
+      );
+    } finally {
+      setIsEntering(false);
+    }
   };
 
   return (
@@ -46,20 +56,28 @@ export function GuestEntryCard() {
       </div>
 
       <p className="text-xs sm:text-sm leading-relaxed text-ink-variant">
-        مشاهده فضای کار و ساختار{' '}
+        استفاده از فضای کار محلی{' '}
         <LtrText className="font-semibold">LexiFlow2</LtrText> بدون نیاز به ساخت
-        حساب کاربری. (ذخیره‌سازی دائمی محلی{' '}
+        حساب کاربری با ذخیره‌سازی محلی{' '}
         <LtrText mono className="text-xs">
           IndexedDB
         </LtrText>{' '}
-        در فاز بعدی فعال می‌شود.)
+        در همین مرورگر.
       </p>
+
+      {entryErrorFa !== null && (
+        <StateNotice
+          tone="error"
+          title="خطا در نشست مهمان"
+          message={entryErrorFa}
+        />
+      )}
 
       <Button
         variant="secondary"
         size="lg"
         fullWidth
-        disabled={isEntering}
+        disabled={isEntering || sessionStatus === 'loading'}
         onClick={() => void handleEnterGuest()}
       >
         <span>شروع یادگیری فوری</span>

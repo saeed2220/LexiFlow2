@@ -1,5 +1,5 @@
-import type {ReactNode} from 'react';
-import {Link, NavLink} from 'react-router-dom';
+import {useState, type FormEvent, type ReactNode} from 'react';
+import {Link, NavLink, useNavigate} from 'react-router-dom';
 import {
   APP_ROUTES,
   cn,
@@ -25,6 +25,13 @@ const DESKTOP_NAV_ITEMS: ReadonlyArray<NavItemConfig> = [
     labelEn: 'Import Center',
     to: APP_ROUTES.IMPORT,
     icon: 'add_circle',
+  },
+  {
+    id: 'queue',
+    labelFa: 'فهرست رونوشت‌ها',
+    labelEn: 'Transcript Queue',
+    to: APP_ROUTES.QUEUE,
+    icon: 'subtitles',
   },
   {
     id: 'library',
@@ -79,7 +86,19 @@ export function DashboardShellLayout({
   children,
   pageTitleFa,
 }: DashboardShellLayoutProps) {
-  const {session} = useAppContainer();
+  const {session, sessionStatus} = useAppContainer();
+  const navigate = useNavigate();
+  const [headerSearchQuery, setHeaderSearchQuery] = useState('');
+
+  const handleHeaderSearchSubmit = (event: FormEvent) => {
+    event.preventDefault();
+    const trimmed = headerSearchQuery.trim();
+    if (trimmed.length > 0) {
+      navigate(`${APP_ROUTES.LIBRARY}?q=${encodeURIComponent(trimmed)}`);
+      return;
+    }
+    navigate(APP_ROUTES.LIBRARY);
+  };
 
   return (
     <div className="min-h-dvh bg-cream text-ink-primary flex flex-col">
@@ -132,13 +151,15 @@ export function DashboardShellLayout({
                 className="text-[18px] text-primary-brown"
               />
               <span className="text-xs font-semibold text-deep-brown truncate">
-                {session.mode === 'guest'
-                  ? 'حالت مهمان (پیش‌نمایش)'
-                  : 'زیرساخت پایه'}
+                {sessionStatus === 'loading'
+                  ? 'در حال بازیابی نشست...'
+                  : session.mode === 'guest'
+                    ? session.workspace?.name ?? 'مهمان (ذخیره محلی)'
+                    : 'نشست غیرفعال'}
               </span>
             </div>
-            <span className="text-[11px] px-2 py-0.5 rounded-full bg-ivory border border-warm-border text-primary-brown font-semibold">
-              فاز ۱.۱
+            <span className="text-[11px] font-semibold text-primary-brown shrink-0">
+              {session.mode === 'guest' ? 'نسخه محلی' : 'آفلاین'}
             </span>
           </div>
 
@@ -173,7 +194,10 @@ export function DashboardShellLayout({
             </div>
           </div>
 
-          <div className="hidden lg:flex items-center gap-3 flex-1 max-w-md">
+          <form
+            onSubmit={handleHeaderSearchSubmit}
+            className="hidden lg:flex items-center gap-2 flex-1 max-w-md"
+          >
             <div className="relative w-full">
               <MaterialIcon
                 name="search"
@@ -181,15 +205,34 @@ export function DashboardShellLayout({
               />
               <input
                 type="search"
-                readOnly
-                aria-label="جستجوی واژگان (در فازهای بعدی)"
-                placeholder="جستجوی واژگان و دسته‌ها (در فازهای بعدی)..."
-                className="w-full ps-10 pe-4 py-2 rounded-xl bg-ivory border border-warm-border text-xs text-ink-variant placeholder:text-ink-secondary cursor-default focus:outline-none"
+                value={headerSearchQuery}
+                onChange={(event) => setHeaderSearchQuery(event.target.value)}
+                aria-label="جستجوی واژگان"
+                placeholder="جستجوی واژگان در کتابخانه (Enter)..."
+                className="w-full ps-10 pe-4 py-2 rounded-xl bg-ivory border border-warm-border text-xs text-ink-primary placeholder:text-ink-secondary focus:outline-none focus:ring-2 focus:ring-caramel/35"
               />
             </div>
-          </div>
+          </form>
 
-          <div className="flex items-center gap-2 sm:gap-3 shrink-0">
+          <div className="flex items-center gap-1.5 sm:gap-3 shrink-0">
+            <Link
+              to={APP_ROUTES.REVIEW}
+              aria-label="مرور و تمرین"
+              title="مرور و تمرین"
+              className="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-xl bg-ivory hover:bg-beige border border-warm-border text-primary-brown transition-colors"
+            >
+              <MaterialIcon name="quiz" className="text-[20px]" />
+            </Link>
+
+            <Link
+              to={APP_ROUTES.SETTINGS}
+              aria-label="تنظیمات و حریم خصوصی"
+              title="تنظیمات و حریم خصوصی"
+              className="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-xl bg-ivory hover:bg-beige border border-warm-border text-deep-brown transition-colors"
+            >
+              <MaterialIcon name="settings" className="text-[20px]" />
+            </Link>
+
             <Link
               to={APP_ROUTES.IMPORT}
               className="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-primary-brown hover:bg-deep-brown text-ivory text-xs font-semibold shadow-sm transition-colors"
@@ -207,7 +250,11 @@ export function DashboardShellLayout({
                 className="text-[18px] text-primary-brown"
               />
               <span>
-                {session.mode === 'guest' ? 'حالت مهمان' : 'ورود / مهمان'}
+                {sessionStatus === 'loading'
+                  ? 'در حال بررسی...'
+                  : session.mode === 'guest'
+                    ? 'حالت مهمان'
+                    : 'ورود / مهمان'}
               </span>
             </Link>
           </div>

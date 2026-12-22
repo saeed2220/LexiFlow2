@@ -11,6 +11,7 @@ export interface ReviewLog {
   readonly id: string;
   readonly workspaceId: string;
   readonly flashcardId: string;
+  readonly schedulingEpoch: number;
   readonly grade: ReviewGrade;
   readonly reviewedAtIso: string;
   readonly durationMs: number | null;

@@ -1,4 +1,5 @@
 import {useState} from 'react';
+import emptyDeckNotebookImg from '../../../assets/images/empty_deck_notebook_tea_1796324982909.jpg';
 import {LtrText, MaterialIcon} from '../../../shared';
 
 export function EditorialWelcomeCard() {
@@ -16,8 +17,9 @@ export function EditorialWelcomeCard() {
             />
           ) : (
             <img
-              src="/src/assets/images/empty_deck_notebook_tea_1796324982909.jpg"
+              src={emptyDeckNotebookImg}
               alt="دفترچه یادداشت کاغذ گرم و قلم برنجی در فضای آرام مطالعه"
+              referrerPolicy="no-referrer"
               onError={() => setImageFailed(true)}
               className="w-full h-full object-cover"
             />

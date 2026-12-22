@@ -1,12 +1,20 @@
 import {createContext, useContext} from 'react';
-import type {ApplicationContainer} from '../../application';
-import type {AuthSessionState} from '../../domain';
+import type {
+  ApplicationContainer,
+  SessionHydrationStatus,
+} from '../../application';
+import type {AuthSessionState, StorageErrorCode} from '../../domain';
 
 export interface PresentationSessionContextValue {
   readonly container: ApplicationContainer;
   readonly session: AuthSessionState;
+  readonly sessionStatus: SessionHydrationStatus;
+  readonly sessionErrorCode: StorageErrorCode | 'UNKNOWN_ERROR' | null;
+  readonly sessionErrorMessageFa: string | null;
+  readonly hydrateSession: () => Promise<void>;
   readonly enterGuestPreview: () => Promise<void>;
   readonly resetSessionPreview: () => Promise<void>;
+  readonly selectActiveWorkspace: (workspaceId: string) => Promise<void>;
 }
 
 export const AppContainerContext =

@@ -1,11 +1,14 @@
 import type {CefrLevel} from '../value-objects/CefrLevel';
 import type {ArchiveMetadata} from '../value-objects/FsrsCardState';
 
-export type VocabularyCategory =
-  | 'word'
-  | 'phrasal-verb'
-  | 'idiom'
-  | 'collocation';
+export const VOCABULARY_CATEGORIES = [
+  'word',
+  'phrasal-verb',
+  'idiom',
+  'collocation',
+] as const;
+
+export type VocabularyCategory = (typeof VOCABULARY_CATEGORIES)[number];
 
 /**
  * Represents one semantic vocabulary unit linked to a LexicalForm.

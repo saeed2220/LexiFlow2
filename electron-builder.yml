@@ -1,0 +1,37 @@
+appId: com.lexiflow2.desktop
+productName: LexiFlow2
+copyright: Copyright © 2026 LexiFlow2
+asar: true
+
+directories:
+  output: release
+  buildResources: electron/resources
+
+files:
+  - dist/**/*
+  - dist-electron/**/*
+  - electron/resources/icon.ico
+  - electron/resources/icon.png
+  - package.json
+
+win:
+  target:
+    - target: nsis
+      arch:
+        - x64
+  icon: electron/resources/icon.ico
+  artifactName: LexiFlow2-Setup.exe
+
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  allowElevation: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: LexiFlow2
+  deleteAppDataOnUninstall: false
+  installerIcon: electron/resources/icon.ico
+  uninstallerIcon: electron/resources/icon.ico
+  installerHeaderIcon: electron/resources/icon.ico
+  artifactName: LexiFlow2-Setup.exe

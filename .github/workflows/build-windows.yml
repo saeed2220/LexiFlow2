@@ -1,0 +1,110 @@
+name: Build Windows Desktop Installer
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: read
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    timeout-minutes: 25
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@v2
+
+      - name: Install dependencies from lockfile
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          if (Test-Path bun.lock) {
+            bun install --frozen-lockfile
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          } elseif (Test-Path package-lock.json) {
+            npm ci
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          } else {
+            throw "No lockfile found (expected bun.lock or package-lock.json)."
+          }
+
+      - name: Typecheck application
+        run: npm run lint
+
+      - name: Typecheck Electron main process
+        run: npm run electron:typecheck
+
+      - name: Run ESLint
+        run: npm run lint:eslint
+
+      - name: Run automated tests
+        run: npm test
+
+      - name: Build web PWA and Electron main bundle
+        run: npm run desktop:build
+
+      - name: Verify production build outputs
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          foreach ($path in @('dist/index.html', 'dist/sw.js', 'dist-electron/main.cjs')) {
+            if (-not (Test-Path $path)) {
+              throw "Missing required build output: $path"
+            }
+            if ((Get-Item $path).Length -le 0) {
+              throw "Build output is empty: $path"
+            }
+          }
+
+      - name: Package Windows NSIS installer (LexiFlow2-Setup.exe)
+        run: npx electron-builder --win nsis --publish never
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+
+      - name: Verify installer PE header and generate SHA-256 checksum
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $installer = "release/LexiFlow2-Setup.exe"
+          if (-not (Test-Path $installer)) {
+            throw "Expected installer not found at $installer"
+          }
+          $item = Get-Item $installer
+          if ($item.Length -le 0) {
+            throw "Installer file is empty: $installer"
+          }
+          $stream = [System.IO.File]::OpenRead($item.FullName)
+          try {
+            $b0 = $stream.ReadByte()
+            $b1 = $stream.ReadByte()
+          } finally {
+            $stream.Close()
+          }
+          if ($b0 -ne 0x4D -or $b1 -ne 0x5A) {
+            throw "Installer does not have a valid Windows PE (MZ) header: $installer"
+          }
+          $hash = (Get-FileHash -Path $installer -Algorithm SHA256).Hash.ToLower()
+          "$hash  LexiFlow2-Setup.exe" | Out-File -FilePath "release/LexiFlow2-Setup.exe.sha256" -Encoding ascii
+          Write-Host "Verified $installer ($($item.Length) bytes) SHA256=$hash"
+
+      - name: Upload LexiFlow2-Setup.exe artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: LexiFlow2-Windows-Installer
+          if-no-files-found: error
+          retention-days: 30
+          path: |
+            release/LexiFlow2-Setup.exe
+            release/LexiFlow2-Setup.exe.sha256

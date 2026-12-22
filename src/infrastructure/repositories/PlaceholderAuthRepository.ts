@@ -2,10 +2,12 @@ import type {
   AuthIntentResult,
   AuthSessionState,
   IAuthRepository,
+  UserProfile,
+  Workspace,
 } from '../../domain';
 
 /**
- * Memory-only presentation placeholder repository for Phase 1.1 foundation.
+ * Memory-only presentation placeholder repository for Phase 1 / Stage 2.1.
  * Does NOT persist credentials, tokens, or guest records to IndexedDB or Supabase.
  */
 export class PlaceholderAuthRepository implements IAuthRepository {
@@ -17,6 +19,23 @@ export class PlaceholderAuthRepository implements IAuthRepository {
   };
 
   public async getCurrentSession(): Promise<AuthSessionState> {
+    return this.session;
+  }
+
+  public async restoreLocalSession(): Promise<AuthSessionState> {
+    return this.session;
+  }
+
+  public async saveLocalGuestSession(
+    profile: UserProfile,
+    workspace: Workspace,
+  ): Promise<AuthSessionState> {
+    this.session = {
+      mode: 'guest',
+      profile,
+      workspace,
+      isPresentationDemo: true,
+    };
     return this.session;
   }
 

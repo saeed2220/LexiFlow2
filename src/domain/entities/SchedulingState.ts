@@ -9,6 +9,7 @@ export interface SchedulingState {
   readonly workspaceId: string;
   readonly flashcardId: string;
   readonly algorithm: 'fsrs-6';
+  readonly schedulingEpoch: number;
   readonly snapshot: FsrsSchedulingSnapshot;
   readonly updatedAtIso: string;
 }
